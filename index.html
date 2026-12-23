@@ -600,6 +600,15 @@ body{background:var(--bg)}
 .g-faq{background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:7px}
 .g-q{font-weight:700;font-size:14px;line-height:1.4;color:#292524}
 .g-a{font-size:13px;line-height:1.55;color:#6b645c;margin-top:3px}
+/* 指南页入场：恢复旧 sec-card 的 cardUp（改版换 g-* 类名时漏挂）；切页时卡片逐张升起，整页不位移 */
+#page-guide>*{animation:cardUp .45s cubic-bezier(.32,.72,0,1) both}
+#page-guide>*:nth-child(2){animation-delay:.04s}
+#page-guide>*:nth-child(3){animation-delay:.08s}
+#page-guide>*:nth-child(4){animation-delay:.12s}
+#page-guide>*:nth-child(5){animation-delay:.16s}
+#page-guide>*:nth-child(6){animation-delay:.2s}
+#page-guide>*:nth-child(n+7){animation-delay:.24s}
+@media(prefers-reduced-motion:reduce){#page-guide>*{animation:none}}
 @media(prefers-color-scheme:dark){
 .g-head .g-sub{color:#a09d96}
 .g-step,.g-dl,.g-faq{background:#252320;box-shadow:0 1px 4px rgba(0,0,0,.35)}
