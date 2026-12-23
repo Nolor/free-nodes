@@ -3,7 +3,7 @@ name: 节点数据更新
 on:
   schedule:
     # 每小时一次，取第 17 分（避开整点拥堵）。
-    # 上游节奏：19 源里 11 个每日、5 个每 6 小时、2 个每小时（2026-12-14 核），采集定为约每 6 小时一轮。
+    # 上游节奏各源不一（23 源，2026-12-24），采集定为约每 6 小时一轮。
     # GitHub 的 cron 经常延迟甚至整轮丢弃；每 2 小时触发 + 5 小时新鲜度闸门，
     # 丢一槽最多晚 2 小时补上，又不会重复采集（数据 <5 小时就跳过本轮）。
     - cron: '17 */2 * * *'
@@ -76,7 +76,7 @@ jobs:
           age=$(( (now - last) / 60 ))
           echo "距上次数据更新：${age} 分钟"
           if [ $((now - last)) -lt 18000 ]; then
-            echo "数据够新（<120 分钟），跳过本次"
+            echo "数据够新（<5 小时），跳过本次"
             echo "skip=true" >> $GITHUB_OUTPUT
           else
             echo "skip=false" >> $GITHUB_OUTPUT
@@ -109,11 +109,11 @@ jobs:
 
       - name: 采集并重建页面
         if: steps.gate.outputs.skip != 'true'
-        # 单源 150s 预算 × 15 源 / 6 并发，最坏约 6 分钟。给到 15 分钟：
+        # 单源 150s 预算 × 23 源 / 6 并发，最坏约 6 分钟。给到 15 分钟：
         # 卡死时宁可这步失败、保留上一轮数据，也不要挂到 workflow 上限
         timeout-minutes: 15
         env:
-          # 查「源最后提交时间」要打 14 次 GitHub API：带 token 5000/小时，不带只有 60
+          # 查「源最后提交时间」要打约 23 次 GitHub API：带 token 5000/小时，不带只有 60
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 collector.py && python3 run_ledger.py mark collect
 
