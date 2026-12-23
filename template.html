@@ -1,0 +1,1277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17171C" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="免费节点网：三协议分组、一键复制与二维码导入。">
+<title>免费节点网</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://noses.cc.cd/">
+<meta property="og:title" content="免费节点网">
+<meta property="og:description" content="免费节点网：三协议分组、一键复制与二维码导入。">
+<meta property="og:image" content="https://noses.cc.cd/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://noses.cc.cd/og.png">
+<style>
+/* ═══════════════ 设计系统 token（Cohere 2026 + 动效规范 v1.0）═══════════════
+   方向：白画布为主面；near-black 主按钮与深色面；soft-stone 产品卡；
+   列表行之间用 1px 规则线分隔，不用卡片盒子；基本无阴影，只用边框与表面交替做层次。
+   动效 token：进入 ease-out、退出 ease-in、页内移动 ease-in-out；
+   时长按规范 §04：反馈 120ms、图标 200ms、卡片 300ms、弹层 400ms、页面 300ms。 */
+:root{
+  color-scheme:light dark;
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#EEECE7;
+  --ink:#212121; --ink-2:#616161; --ink-3:#75757A; --line:#E5E7EB; --hairline:#D9D9DD;
+  /* --ink-3 浅色原 #93939F 在白底上只有 3.0:1，未选中 tab 文字、内核、分隔符都偏淡；
+     改 #75757A 后 4.58:1，过 WCAG AA 4.5:1；深色下仍用 #8A8A93（深底上 5.2:1） */
+  --accent:#17171C; --accent-soft:rgba(23,23,28,.12); --accent-line:rgba(23,23,28,.16);
+  --coral:#FF7759; --coral-soft:#FFAD9B; --link:#1863DC; --focus:#4C6EE6;
+  --logo-bg:#17171C; --logo-ink:#FFFFFF;
+  /* 协议辅助色：小圆点/小标签用，不做大面积装饰 */
+  --c-clash:#8B84D6; --c-v2ray:#69B99A; --c-singbox:#FF7759;
+  --ok:#5FA981; --warn:#D9954B; --bad:#D97070;
+  /* ok/warn 文字色比原版略深一档：状态 pill 与降级 badge 都是彩色淡底，
+     原 #3E7C5E/#A66724 在淡底上只有 4.4/3.7:1，加深后 pill 上 5.2/5.6:1、badge 上 5.1:1 */
+  --ok-ink:#35704F; --warn-ink:#8A5410; --bad-ink:#B14C4C;
+  /* 状态标签淡底：文字色不变，只加一层同色淡底，层级比纯文字高一级 */
+  --ok-soft:rgba(95,169,129,.13); --warn-soft:rgba(217,149,75,.14); --bad-soft:rgba(217,112,112,.13);
+  /* Hallmark F2：散落的字面量收进 token（只换写法，值不变） */
+  --warn-badge-bg:rgba(217,149,75,.18); --warn-badge-line:rgba(217,149,75,.5);
+  --warn-note-bg:rgba(217,149,75,.12); --warn-note-line:rgba(217,149,75,.3);
+  --overlay-scrim:rgba(24,27,26,.45);
+  --qr-bg:#fff; --qr-ring:oklch(0 0 0 / .1); --qr-ring-d:oklch(1 0 0 / .12);
+  --r-card:16px; --r-sub:8px;
+  --e-out:cubic-bezier(.22,.61,.36,1);
+  --e-in:cubic-bezier(.42,0,1,1);
+  --e-move:cubic-bezier(.65,0,.35,1);
+  --t-press:120ms; --t-icon:200ms; --t-card:300ms; --t-sheet:400ms; --t-page:300ms;
+  /* 间距刻度（4pt）：--sp-1/2/3/4/6；--sp-2.5:10px 仅用于指南页行间分隔（特例） */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-6:24px; --sp-2.5:10px;
+  --sp:16px;
+  --font:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+/* 弹层专用配色（定义在 .overlay 上，详情与二维码两层共用）：
+   浅色：白画布 + soft-stone 内卡；深色：deep-green 色带 + 更深的绿内卡 */
+.overlay{
+  --d-bg:#FFFFFF; --d-surface:#EEECE7; --d-ink:#212121; --d-ink-2:#616161;
+  --d-btn:#17171C; --d-btn-ink:#FFFFFF; --d-line:#E5E7EB;
+}
+/* 深色模式：near-black 底 + deep-green / dark-navy 色带，coral 点缀保留 */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#17171C; --surface:#1E1E23; --surface-2:#071829;
+    --ink:#F2F2F0; --ink-2:#A9A9B0; --ink-3:#8A8A93; --line:#2C2C33; --hairline:#33333A;
+    --accent:#FFFFFF; --accent-soft:rgba(255,255,255,.16); --accent-line:rgba(255,255,255,.18);
+    --coral:#FF7759; --coral-soft:#FFAD9B; --link:#8AB4FF; --focus:#4C6EE6;
+    --logo-bg:#FFFFFF; --logo-ink:#17171C;
+    --ok:#6FCB98; --warn:#E8A85F; --bad:#E88484;
+    --ok-ink:#7DD3A6; --warn-ink:#E8A85F; --bad-ink:#E88484;
+    --ok-soft:rgba(111,203,152,.15); --warn-soft:rgba(232,168,95,.16); --bad-soft:rgba(232,132,132,.16);
+    --warn-badge-bg:rgba(232,168,95,.18); --warn-badge-line:rgba(232,168,95,.55);
+  }
+  .overlay{
+    --d-bg:#003C33; --d-surface:#0A2E28; --d-ink:#FFFFFF; --d-ink-2:#A9C6BB;
+    --d-btn:#FFFFFF; --d-btn-ink:#17171C; --d-line:rgba(255,255,255,.14);
+  }
+  /* 深色下警告底用暖琥珀，避免浅色那套偏黄底在深底上发灰 */
+  .degraded-badge{background:var(--warn-badge-bg);border-color:var(--warn-badge-line)}
+  .qr-c{outline-color:var(--qr-ring-d)}
+}
+/* 去掉浏览器默认的点按高亮（安卓 Chrome 点按时整块变蓝的方框）：
+   站内每个可点元素已有自己的按压反馈（行变色、图标缩放、pill 淡入），不需要浏览器再叠一层蓝框 */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+/* 图标描边按文字粗细渲染：不随 viewBox 缩放变细（better-ui icons.md） */
+svg :is(path,rect,circle){vector-effect:non-scaling-stroke}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
+  font-size:14px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));
+}
+.num{font-variant-numeric:tabular-nums}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+
+/* ── 页面容器 ── */
+.wrap{max-width:720px;margin:0 auto;padding:0 var(--sp)}
+.page[hidden]{display:none!important}
+/* 切 tab 不播整页动画：整页 transform 在部分安卓浏览器上合成撕裂、双页重影（2026-12-14 用户录屏实测）；内容即时切换，只留底栏胶囊滑动 */
+
+/* ── 顶栏 ── */
+header{padding:16px 2px 10px}
+.brand{display:flex;align-items:center;gap:9px}
+.brand .logo{
+  width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+  background:var(--logo-bg);color:var(--logo-ink);flex:none;
+}
+.brand .logo svg{width:16px;height:16px}
+.brand h1{font-size:20px;font-weight:500;letter-spacing:-.4px;margin:0;line-height:1.2}
+.brand .tag{font-family:var(--mono);font-size:11px;letter-spacing:.28px;color:var(--ink-2);margin-left:2px;align-self:flex-end;padding-bottom:3px}
+.head-meta{margin-top:8px;font-size:12px;color:var(--ink-2);display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.head-meta .dot{width:5px;height:5px;border-radius:50%;background:var(--ok);flex:none}
+.head-meta b{color:var(--ink);font-weight:600}
+.head-hint{margin-top:6px;font-size:12px;color:var(--ink-2)}
+.head-hint b{color:var(--ink);font-weight:600}
+.hero{margin:4px 0 16px;padding:26px 22px 22px;border-radius:20px;color:#f5f5f2;background:linear-gradient(135deg,#17171c 0%,#23232e 55%,#2e2a4a 100%)}
+.hero .brand .logo{background:#f5f5f2;color:#17171c}
+.hero h1{font-size:34px;letter-spacing:-1px;color:#fff}
+.hero .tag{color:#b9b9c4}
+.hero .hero-sub{margin:10px 0 0;font-size:14px;line-height:1.65;color:#d8d8e0;max-width:34em}
+.hero .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.hero .hb{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap}
+.hero .hb i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4ade80;margin-right:6px}
+.hero .head-hint{color:#b9b9c4;margin-top:14px}
+.hero .head-hint b{color:#fff}
+@media(max-width:379px){.hero{padding:20px 16px 18px}.hero h1{font-size:28px}}
+
+@media (max-width:459px){.head-meta .sep{display:none}.g-core{display:none}.g-collapse{margin-left:auto}}
+.head-meta .sep{color:var(--ink-3)}
+/* P1：降级发布标记——本轮因审计隔离/缩水恢复而未全量更新时显示。
+   降级是异常态：加粗、加深底色、加 "!" 标记、靠右对齐，不能淹没在灰色文字里。
+   注意：display 覆盖了 [hidden] 的默认隐藏，必须显式补回 [hidden]{display:none} */
+.degraded-badge{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:11px;font-weight:600;color:var(--warn-ink);background:var(--warn-badge-bg);border:1px solid var(--warn-badge-line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.degraded-badge[hidden]{display:none}
+.degraded-badge::before{content:"!";font-size:11px;font-weight:800;line-height:1}
+
+/* 概览条已撤（2026-12-03）：与顶栏「数据更新」重复，数字/标签基线也难对齐；只留顶栏一个时间 */
+@media (max-width:419px){
+  /* 降级 badge 窄屏换行时左对齐独占一行，不与 meta 文字形成锯齿右缘 */
+  .degraded-badge{margin-left:0}
+}
+
+/* ── 协议分组 ── */
+.group{margin-bottom:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:4px 14px 10px;scroll-margin-top:72px}
+/* 新鲜度圆点：只用颜色区分，不带文字；绿/橙/红三档与状态色共用同一套色值 */
+.fresh-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.fresh-dot.ok{background:var(--ok)}
+.fresh-dot.warn{background:var(--warn)}
+.fresh-dot.bad{background:var(--bad)}
+.g-head{display:flex;align-items:center;gap:8px;padding:8px 2px;color:var(--ink);min-height:52px}
+.g-name,.g-count,.g-collapse{white-space:nowrap}
+@media (max-width:559px){.g-head{gap:6px}}
+.g-collapse{margin-left:2px;min-height:44px;padding:0 6px 0 10px;border:0;background:none;color:var(--ink-2);
+  font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:2px;border-radius:10px}
+.g-collapse:active{background:var(--surface-2)}
+.g-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.g-head.clash .g-dot{background:var(--c-clash)}
+.g-head.v2ray .g-dot{background:var(--c-v2ray)}
+.g-head.singbox .g-dot{background:var(--c-singbox)}
+.g-title{font-size:14px;font-weight:500;letter-spacing:-.2px}
+/* 分组名加组颜色细框：圆点 + 标题一起框住，区别各组；整组大框已撤 */
+.g-name{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:2px 10px 2px 8px}
+.g-head.clash .g-name{border-color:var(--c-clash)}
+.g-head.v2ray .g-name{border-color:var(--c-v2ray)}
+.g-head.singbox .g-name{border-color:var(--c-singbox)}
+/* 胶囊里面也上一层同色淡底（10%），不支持 color-mix 的旧浏览器自动回退到只有边框 */
+.g-head.clash .g-name{background:color-mix(in srgb,var(--c-clash) 10%,transparent)}
+.g-head.v2ray .g-name{background:color-mix(in srgb,var(--c-v2ray) 10%,transparent)}
+.g-head.singbox .g-name{background:color-mix(in srgb,var(--c-singbox) 10%,transparent)}
+/* 条数做成淡底 pill，与标题文字分层 */
+.g-count{font-size:12px;color:var(--ink-2);font-weight:500;background:var(--surface-2);border-radius:999px;padding:2px 8px}
+.g-core{margin-left:auto;font-size:12px;color:var(--ink-2);white-space:nowrap}
+.g-chev{width:14px;height:14px;color:var(--ink-3);transition:transform var(--t-icon) var(--e-out)}
+.group.collapsed .g-chev{transform:rotate(-90deg)}
+
+/* ── 订阅列表：Cohere research-table 式规则分隔列表，无卡片盒子 ── */
+.plist{
+  overflow:hidden;
+  transition:height var(--t-card) var(--e-move),opacity var(--t-card) var(--e-out);
+}
+/* 空分组：组里 0 条时只剩个分组头，给一行空态，不留白卡 */
+.plist .empty{padding:12px 2px;font-size:12px;color:var(--ink-2)}
+/* 折叠：高度实测过渡 + 行按 20ms 交错淡出（列表档 20–40ms） */
+.group.collapsed .plist{opacity:0}
+.group.collapsed .row{opacity:0;transition-delay:calc(var(--ri,0)*20ms)}
+.row{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--hairline);transition:background var(--t-press) var(--e-out),opacity var(--t-card) var(--e-out)}
+.row:last-child{border-bottom:0}
+/* 左侧整块是「看详情」按钮：可点范围、指针、键盘焦点都明确，不靠猜 */
+.r-main{flex:1 1 auto;min-width:0;text-align:left;background:none;border:0;padding:6px 2px;color:inherit;min-height:56px;border-radius:10px}
+.r-main:active{background:var(--surface-2)}
+.row.dim .r-name,.row.dim .r2{opacity:.72}
+.r1{display:flex;align-items:center;gap:8px;min-height:36px}
+/* 窄屏压缩标签的规则已删除：根因（名字定宽 52%）已由 .r-name 弹性宽度解决，全站只有一套 pill 规格 */
+.r-name{font-size:14px;font-weight:500;letter-spacing:-.2px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
+/* 状态标签只剩一种：已隔离（安全标签）；圆点保留 */
+.r-status{font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;flex:none;color:var(--ink-2);padding:2px 8px;border-radius:999px}
+.r-status i{width:6px;height:6px;border-radius:50%;flex:none}
+.r-status.bad{color:var(--bad-ink);background:var(--bad-soft)} .r-status.bad i{background:var(--bad)}
+.r-acts{display:flex;flex-direction:column;gap:6px;flex:none}
+/* 复制/二维码带文字标签，不再是纯图标猜谜 */
+.rbtn{
+  min-width:82px;min-height:40px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  font-size:13px;font-weight:600;transition:transform var(--t-press) var(--e-out),background var(--t-press) var(--e-out),color var(--t-press) var(--e-out),border-color var(--t-press) var(--e-out);
+}
+.rbtn[data-act="copy"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.rbtn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--t-icon) var(--e-out),opacity var(--t-icon) var(--e-out)}
+.rbtn:active{background:var(--surface-2);transform:translateY(1px)}
+.rbtn.copied{color:var(--ok-ink)}
+.rbtn.copied svg{animation:pop var(--t-icon) var(--e-out)}
+/* hover 只在 hover-capable 设备上（better-ui）：触屏 :hover 会粘滞成选中态 */
+@media (hover:hover){
+  .g-collapse:hover{background:var(--surface-2)}
+  .r-main:hover .r-name{text-decoration:underline;text-underline-offset:3px}
+  .rbtn:hover{border-color:var(--ink-3)}
+  .rbtn[data-act="copy"]:hover{filter:brightness(1.12)}
+  .tab:hover{color:var(--ink-2)}
+  .dm-btn:hover{filter:brightness(1.06)}
+  .dm-btn.ghost:hover{border-color:var(--d-ink-2)}
+  .dm-close:hover{border-color:var(--d-ink-2)}
+  .qr-x:hover{color:var(--d-ink)}
+}
+.r-badge{font-size:11px;font-weight:700;flex:none;padding:2px 8px;border-radius:999px;color:var(--ok-ink);background:var(--ok-soft)}
+.r-detail{margin-left:2px;flex:none;font-size:12px;font-weight:600;color:var(--ink-3);white-space:nowrap}
+.r2{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:3px}
+.r2 .r-tag{color:var(--ink);font-weight:500}
+.r2 .sep{color:var(--ink-3)}
+.r2 b{color:var(--ink);font-weight:600}
+
+/* ── 底部导航 ── */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  display:grid;grid-template-columns:repeat(2,1fr);
+  background:var(--surface);
+  border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.tab{
+  position:relative;z-index:1;
+  min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:none;border:0;color:var(--ink-3);font-size:12px;font-weight:600;
+  transition:color .15s var(--e-out);
+}
+.tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--t-icon) var(--e-out)}
+.tab.active{color:var(--accent);font-weight:700}
+.tab:active svg{transform:scale(.9)}
+/* 选中指示：一只 56×32 的滑动 pill（M3 指示尺寸），由 JS 按选中图标的实际位置定位，
+   只改 transform（合成层，不触发布局），250ms ease-in-out 平滑滑到选中项；
+   pill 就是图标本身的大小、盖在图标正上方，几何上不可能溢出屏幕边；
+   文字颜色 + 加粗同步变，选中态共三个信号（mobile-ux 技能 navigation §2：至少两个信号） */
+.tab-ic{display:grid;place-items:center}
+.tab-pill{position:absolute;left:0;top:0;border-radius:18px;background:var(--accent-soft);pointer-events:none;z-index:0;transition:transform .25s var(--e-move)}
+
+/* ── Toast ── */
+.toast{
+  position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);
+  background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;
+  border:1px solid transparent; /* 阴影在 forced-colors 下会被去掉，透明边框留一条边 */
+  font-size:13px;font-weight:600;z-index:90;
+  opacity:0;pointer-events:none;transition:opacity .18s var(--e-out),transform .18s var(--e-out);
+  max-width:calc(100vw - 32px);text-align:center; /* 窄屏允许换行，不裁关键文案 */
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── 遮罩 + 详情弹层（独立暖米白）── */
+.overlay[hidden]{display:none!important}
+.dmodal:focus,.qr-sheet:focus{outline:none}
+.overlay{
+  position:fixed;inset:0;z-index:60;background:var(--overlay-scrim);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity var(--t-sheet) var(--e-out);
+}
+.overlay.show{opacity:1;pointer-events:auto}
+/* 退出：ease-in 快速加速退出，比进入快 */
+.overlay:not(.show){transition:opacity .2s var(--e-in)}
+.dmodal{
+  width:100%;max-width:520px;background:var(--d-bg);color:var(--d-ink);
+  border-radius:22px 22px 0 0;border:1px solid var(--d-line);
+  transform:translateY(100%);transition:transform var(--t-sheet) var(--e-out);
+  max-height:88vh;overflow-y:auto;overscroll-behavior:contain;
+}
+.overlay.show .dmodal{transform:translateY(0)}
+.overlay:not(.show) .dmodal{transition:transform .25s var(--e-in)}
+.dm-head{display:flex;align-items:flex-start;gap:10px;padding:16px 16px 12px;position:sticky;top:0;background:var(--d-bg);z-index:1;border-bottom:1px solid var(--d-line)}
+.dm-head .grip{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:3px;background:var(--d-line)}
+.dm-title{font-size:17px;font-weight:500;letter-spacing:-.3px;line-height:1.25}
+.dm-status{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;margin-left:8px;vertical-align:2px;padding:2px 8px;border-radius:999px}
+.dm-status i{width:6px;height:6px;border-radius:50%}
+.dm-status.bad{color:var(--bad-ink);background:var(--bad-soft)} .dm-status.bad i{background:var(--bad)}
+.dm-sub{font-size:12px;color:var(--d-ink-2);margin-top:3px}
+.dm-close{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--d-line);background:var(--d-surface);color:var(--d-ink);display:grid;place-items:center;flex:none;font-size:16px;transition:transform var(--t-press) var(--e-out)}
+.dm-close:active{transform:translateY(1px)}
+.dm-body{padding:0 16px 8px}
+.dm-card{background:var(--d-surface);border-radius:var(--r-sub);padding:2px 12px}
+.dm-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--d-line)}
+.dm-row:last-child{border-bottom:0}
+.dm-row .k{width:66px;flex:none;white-space:nowrap;font-size:12px;font-weight:600;color:var(--d-ink-2)}
+.dm-row .v{font-size:13px;font-weight:600;flex:1;min-width:0}
+/* 链接只露一行省略号：用户要的是复制按钮，不是读完整网址 */
+.dm-row .v .url{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-row .v a{color:var(--link);text-decoration:none}
+.dm-row .v .sub{font-weight:500;color:var(--d-ink-2);font-size:12px}
+.dm-row .v .sub.blk{display:block;margin-top:4px;font-family:var(--font)}
+.dm-row .v.mono{font-size:12px;font-weight:500;font-family:var(--mono)}
+.dm-row .v.sub{font-weight:500;color:var(--d-ink-2);font-size:12px}
+/* P6：备用通道小按钮——Cohere button-pill-outline：透明底 + 1px 规则线描边 pill，
+   与主「复制订阅」near-black 实心按钮分层 */
+.ch-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:58px;padding:8px 12px;border:1px solid var(--d-line);border-radius:30px;background:var(--d-bg);color:var(--d-ink);font-size:12px;font-weight:600;flex:none;transition:transform var(--t-press) var(--e-out),border-color var(--t-press) var(--e-out)}
+.ch-btn:active{transform:translateY(1px)}
+@media (hover:hover){ .ch-btn:hover{border-color:var(--d-ink)} }
+.dm-row .v .sub{display:block;margin-top:2px}
+.dm-note{font-size:12px;color:var(--d-ink-2);line-height:1.6;margin:12px 0 4px;text-wrap:pretty}
+.dm-warn{color:var(--ink-3);font-size:11px;margin:10px 2px 4px;text-wrap:pretty}
+.dm-acts{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;background:var(--d-bg);border-top:1px solid var(--d-line)}
+/* 主按钮：Cohere button-primary——near-black pill（深色下反白），32px 圆角 */
+.dm-btn{
+  min-height:44px;border-radius:32px;border:1px solid transparent;padding:12px 24px;
+  background:var(--d-btn);color:var(--d-btn-ink);font-size:14px;font-weight:500;
+  transition:transform var(--t-press) var(--e-out);display:flex;align-items:center;justify-content:center;gap:5px;
+}
+.dm-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dm-btn:active{transform:translateY(1px)}
+.dm-btn.done svg{animation:pop var(--t-icon) var(--e-out)}
+.dm-btn.ghost{background:transparent;color:var(--d-ink);border-color:var(--d-line)}
+
+/* ── 二维码弹层 ── */
+.qr-sheet{
+  position:relative;
+  width:100%;max-width:340px;background:var(--d-bg);color:var(--d-ink);
+  border-radius:22px;border:1px solid var(--d-line);padding:16px;text-align:center;
+  transform:translateY(10px) scale(.96);transition:transform var(--t-sheet) var(--e-out);
+}
+.overlay.show .qr-sheet{transform:none}
+.overlay:not(.show) .qr-sheet{transition:transform .25s var(--e-in)}
+.qr-sheet h3{font-size:17px;margin:0 0 14px;font-weight:500;letter-spacing:-.2px}
+.qr-sheet .qr-c{width:220px;height:220px;max-width:100%;background:var(--qr-bg);border-radius:8px;padding:12px;margin:0 auto;display:block;outline:1px solid var(--qr-ring);outline-offset:-1px}
+.qr-sheet .qr-tip{font-size:12px;color:var(--d-ink-2);margin:14px 0 0}
+.qr-sheet .qr-copy{margin-top:14px;width:100%;min-height:46px}
+.qr-sheet .qr-x{position:absolute;top:14px;right:16px;width:46px;height:46px;border:0;background:none;color:var(--d-ink-2);font-size:18px}
+
+/* ── 内容页通用块（轻量：细边框，不用大阴影）── */
+.sec-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:16px;margin-bottom:12px}
+.sec-card h2{font-size:15px;margin:0 0 12px;font-weight:600;letter-spacing:-.2px}
+.sec-card p{font-size:13px;color:var(--ink-2);margin:0 0 8px;line-height:1.7;text-wrap:pretty}
+.sec-card p:last-child{margin-bottom:0}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.step{display:flex;gap:12px;padding:var(--sp-2.5) 0;border-bottom:0}
+.step:last-child{border-bottom:0}
+.step .i{width:24px;height:24px;border-radius:8px;background:var(--surface-2);color:var(--ink);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.step b{font-size:13px;font-weight:600}
+.step p{font-size:12px;color:var(--ink-2);margin:2px 0 0;line-height:1.6;overflow-wrap:break-word}
+/* 客户端下载行 / 问答行：与 .step 同一套间距节奏（10px 上下、hairline 分隔），三张卡片对齐 */
+.dl-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:var(--sp-2.5) 0;border-bottom:0}
+.dl-row:last-of-type{border-bottom:0}
+/* 文字列必须 min-width:0：flex 子项默认 min-width:auto，平台名一长就把「下载」顶到卡片边上，320px 宽屏必溢出 */
+.dl-row>div{min-width:0}
+.step>div{min-width:0}
+.dl-row b{font-size:13px;font-weight:600}
+.dl-row p{font-size:12px;color:var(--ink-2);margin:2px 0 0;line-height:1.6;overflow-wrap:break-word}
+.dl-link{color:var(--ink);text-decoration:none;font-size:12px;font-weight:600;flex:none;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;display:inline-flex;align-items:center;background:var(--surface)}
+.dl-link:active{background:var(--surface-2)}
+.sec-card .dl-note{margin:12px 0 0}
+.qa{padding:var(--sp-2.5) 0;border-bottom:0}
+.qa:last-of-type{border-bottom:0}
+.qa summary{font-size:13px;font-weight:600;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:32px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"›";margin-left:auto;color:var(--ink-3);font-size:16px;transition:transform var(--t-icon) var(--e-out)}
+.qa[open] summary::after{transform:rotate(90deg)}
+.qa b{font-size:13px;font-weight:600}
+.qa p{font-size:13px;color:var(--ink-2);margin:4px 0 2px;line-height:1.7}
+.page-h{font-size:17px;font-weight:600;letter-spacing:-.3px;margin:6px 0 14px}
+.brand .brand-name{font-size:20px;font-weight:500;letter-spacing:-.4px;line-height:1.2}
+.foot-disc{font-size:12px;color:var(--ink-2);text-align:center;line-height:1.7;padding:14px 6px 8px;text-wrap:balance}
+.foot-disc .nb{white-space:nowrap}
+
+/* ── 动效（规范 v1.0 §04/§06）── */
+@keyframes pageIn{from{transform:translateX(var(--enter-x,0))}to{transform:translateX(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+/* 首屏入场：主体先动，次级随后；交错跨度 200ms，不超过 500ms 上限。
+   只在首次加载播一次（html.entered 后不再重播），切 tab 只播 pageIn */
+html:not(.entered) header{animation:rise var(--t-card) var(--e-out) both}
+html:not(.entered) #groups .group{animation:rise var(--t-card) var(--e-out) both}
+html:not(.entered) #groups .group:nth-child(1){animation-delay:.12s}
+html:not(.entered) #groups .group:nth-child(2){animation-delay:.16s}
+html:not(.entered) #groups .group:nth-child(3){animation-delay:.2s}
+html:not(.entered) .foot-disc{animation:rise var(--t-card) var(--e-out) .24s both}
+/* 详情弹层内：信息行在弹层过半后按 20–40ms 交错入场 */
+.overlay.show .dm-card .dm-row{animation:rise var(--t-card) var(--e-out) both}
+.overlay.show .dm-card .dm-row:nth-child(1){animation-delay:140ms}
+.overlay.show .dm-card .dm-row:nth-child(2){animation-delay:180ms}
+.overlay.show .dm-card .dm-row:nth-child(3){animation-delay:220ms}
+.overlay.show .dm-card .dm-row:nth-child(4){animation-delay:260ms}
+.overlay.show .dm-card .dm-row:nth-child(5){animation-delay:300ms}
+.overlay.show .dm-card .dm-row:nth-child(6){animation-delay:340ms}
+.overlay.show .dm-card .dm-row:nth-child(7){animation-delay:380ms}
+.overlay.show .dm-card .dm-row:nth-child(8){animation-delay:420ms}
+/* View Transitions 进行中：关掉 CSS 过渡，避免与快照动画叠加 */
+html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media (min-width:560px){
+  .wrap{max-width:680px}
+  body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .r-acts{flex-direction:row}
+  .overlay{align-items:center}
+  .dmodal{border-radius:22px;max-height:86vh}
+  .dm-head .grip{display:none}
+  /* 桌面/平板：底部导航收为浮动胶囊，避免全宽拉伸成空洞布局（任务书 P23 四-4） */
+  .tabbar{
+    left:50%;right:auto;width:max-content;bottom:14px;
+    transform:translateX(-50%);
+    grid-template-columns:none;grid-auto-flow:column;
+    border-radius:30px;border:1px solid var(--line);
+    padding:4px 8px;
+  }
+  .tab{flex-direction:row;gap:8px;padding:0 18px;min-height:48px;font-size:12px;border-radius:16px}
+}
+/* 桌面：不简单拉伸手机布局——列表区加宽、行内信息横向展开（任务书 P23 四-4） */
+/* ≥720px 行改为三列式 Grid（名字 | 节点数 | 更新时间），数字右对齐成表；
+   r2 用 display:contents：只改 CSS，不改 JS 生成的 DOM，.sep 本来就 display:none。
+   行上下 padding 随 ③-3 一并收为 10px（与移动端一致） */
+@media (min-width:720px){
+  .r1{min-height:0}
+}
+@media (min-width:1024px){
+  .wrap{max-width:880px}
+  header{padding-top:28px}
+}
+@media (min-width:1440px){
+  .wrap{max-width:960px}
+}
+
+/* ── Claude DESIGN.md 风格（2026-12-14 用户选定奶油头图）：奶油画布/珊瑚主色/衬线标题 ── */
+:root{--bg:#faf9f5;--surface:#fffdf8;--surface-2:#efe9de;--ink:#141413;--ink-2:#3d3d3a;--ink-3:#6c6a64;--line:#e6dfd8;--hairline:#e6dfd8;--accent:#cc785c;--accent-soft:rgba(204,120,92,.14);--accent-line:rgba(204,120,92,.35)}
+@media(prefers-color-scheme:dark){:root{--bg:#181715;--surface:#252320;--surface-2:#1f1e1b;--ink:#faf9f5;--ink-2:#d8d2c8;--ink-3:#a09d96;--line:#35322c;--hairline:#35322c;--accent:#cc785c;--accent-soft:rgba(204,120,92,.22);--accent-line:rgba(204,120,92,.45)}}
+body{background:var(--bg)}
+.hero{background:#efe9de;border:1px solid #e6dfd8;border-radius:16px;color:#141413}
+.hero h1{color:#141413;font-family:Georgia,'Noto Serif SC','Songti SC',serif;font-weight:500;font-size:38px}
+.hero .tag{color:#6c6a64}
+.hero .hero-sub{color:#3d3d3a}
+.hero .hb{background:#fffdf8;color:#3d3d3a;border:1px solid #e6dfd8}
+.hero .head-hint{color:#6c6a64}
+.hero .head-hint b{color:#141413}
+.hero .brand .logo{background:#cc785c;color:#fff}
+@media(prefers-color-scheme:dark){.hero{background:#252320;border-color:#35322c;color:#faf9f5}.hero h1{color:#faf9f5}.hero .hero-sub{color:#d8d2c8}.hero .hb{background:#1f1e1b;color:#d8d2c8;border-color:#35322c}.hero .head-hint{color:#a09d96}.hero .head-hint b{color:#faf9f5}}
+.sec-card h2,.g-name,.page-h{font-family:Georgia,'Noto Serif SC','Songti SC',serif;font-weight:500;letter-spacing:-.3px}
+.rbtn[data-act="copy"]{background:#cc785c;border-color:#cc785c;color:#fff}
+.rbtn[data-act="copy"]:active{background:#a9583e}
+
+.hero .vp-main{margin:16px 0 0;font-family:Georgia,'Noto Serif SC','Songti SC',serif;font-size:24px;line-height:1.35;font-weight:500;color:#141413}
+.hero .vp-sub{margin:10px 0 0;font-size:13.5px;line-height:1.6;color:#6c6a64}
+.hero .badges{margin-top:16px}
+.hero .head-hint{margin-top:14px}
+@media(prefers-color-scheme:dark){.hero .vp-main{color:#faf9f5}.hero .vp-sub{color:#a09d96}}
+
+/* ── B版编辑排版打磨（2026-12-14 用户选定）：原有动画不动，补头图/卡片入场交错 ── */
+:root{--c-clash:#b08968;--c-v2ray:#7d9b76;--c-singbox:#cc785c}
+.r-badge{background:rgba(204,120,92,.14)!important;color:#a9583e!important}
+@keyframes heroUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero .brand,.hero .vp-main,.hero .vp-sub,.hero .badges,.hero .head-hint{animation:heroUp .45s cubic-bezier(.32,.72,0,1) both}
+.hero .vp-main{animation-delay:.05s}.hero .vp-sub{animation-delay:.1s}.hero .badges{animation-delay:.15s}.hero .head-hint{animation-delay:.2s}
+@keyframes cardUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sec-card{animation:cardUp .5s cubic-bezier(.32,.72,0,1) both}
+.sec-card:nth-of-type(2){animation-delay:.06s}.sec-card:nth-of-type(3){animation-delay:.12s}
+@media(hover:hover){.row{transition:background .18s}.row:hover{background:rgba(204,120,92,.05)}}
+:focus-visible{outline:2px solid #cc785c;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.hero .brand,.hero .vp-main,.hero .vp-sub,.hero .badges,.hero .head-hint,.sec-card{animation:none}}
+
+
+.hero{padding:28px 24px 24px;border-radius:20px}.hero .brand{align-items:baseline;gap:12px}.hero h1{font-size:34px;line-height:1}
+.hero .tag{font-size:12px;letter-spacing:1px}.hero .vp-main{margin-top:24px;font-size:29px;line-height:1.35}
+.hero .vp-sub{margin-top:12px;font-size:13.5px;color:#8a8578}.hero .badges{margin-top:20px}
+.hero .hb{font-weight:500;font-size:12px;padding:6px 12px;background:transparent}
+.hero .head-hint{margin-top:16px;font-size:12px;color:#8a8578}
+.sec-card{border-radius:20px;padding:6px 18px}.g-head{border-bottom:1px solid var(--line)}
+.row{padding:16px 2px!important}.rbtn{padding:9px 16px!important;font-size:13.5px!important}
+.r-meta{font-size:12.5px!important;line-height:1.6!important}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ 首页 ═══════════ -->
+<!-- 顶栏在首页内部：切 tab 时整页（含顶栏）按方向滑入滑出，恢复原来那套过渡 -->
+<main class="page wrap" id="page-home">
+  <header class="hero">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 8-8M4 12a8 8 0 0 0 8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M16 6a8 8 0 0 1 4 6M16 18a8 8 0 0 0 4-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <h1>Nodes</h1>
+      <span class="tag">免费节点订阅索引</span>
+    </div>
+    <p class="vp-main"><span id="heroNodes">加载中…</span> 个节点<br>每 6 小时验一遍</p>
+    <p class="vp-sub"><span id="heroSrcs">加载中…</span> 个订阅源持续采集，只留能连通的</p>
+    <div class="badges"><span class="hb"><i></i>数据更新 <b id="upd">加载中…</b></span><span class="degraded-badge" id="degradedBadge" hidden></span></div>
+    <p class="head-hint">选协议分组，点<b>「复制」</b>导入。国内直连可能导入失败，建议挂代理更新，或点开详情复制备用链接导入。</p>
+  </header>
+  <div id="groups"><p id="loadHint" style="text-align:center;color:var(--ink-3,#8a7f72);padding:32px 0">正在加载节点列表…</p></div>
+<script>setTimeout(function(){var h=document.getElementById("loadHint");if(h){h.textContent="加载失败，请刷新页面重试";["heroNodes","heroSrcs","upd"].forEach(function(i){var e=document.getElementById(i);if(e&&e.textContent==="加载中…")e.textContent="—";});}},8000);</script>
+  <p class="foot-disc"><span class="nb">本站仅收录第三方公开发布的订阅链接，</span><span class="nb">不生产节点、不改写原始链接。</span><br><span class="nb">请遵守当地法律法规，违规使用后果自负。</span></p>
+</main>
+
+<!-- ═══════════ 使用指南 ═══════════ -->
+<main class="page wrap" id="page-guide" hidden>
+  <div class="sec-card">
+    <h2>新手四步</h2>
+    <div class="step"><span class="i">1</span><div><b>先装一个客户端</b><p>在下面「客户端下载」里选一个装好。手机推荐 FlClash、v2rayNG 或 Hiddify；电脑推荐 Clash Verge Rev 或 v2rayN。记住它属于哪一系：Clash 系、V2Ray 系还是 Sing-box 系，下一步要对上。</p></div></div>
+    <div class="step"><span class="i">2</span><div><b>回首页复制同系的链接</b><p>回首页，找到和你客户端同一系的分组，点条目右侧「复制」。按钮变成「已复制」就是成功了，链接不要改动、不要自己打开。</p></div></div>
+    <div class="step"><span class="i">3</span><div><b>把链接导入客户端</b><p>Clash Verge Rev / FlClash / Clash Meta：打开「订阅」或「配置」页，点 + 或粘贴框，粘贴链接后点导入，等节点列表出现。</p><p>v2rayNG：点右上角 + →「从剪贴板导入」。v2rayN：点「订阅分组」→「订阅分组设置」→ 添加，粘贴链接保存，再点「更新订阅」。</p><p>Sing-box：打开 Profiles，点 + 选 Remote，粘贴链接保存。Hiddify：点 + →「从剪贴板添加」。</p></div></div>
+    <div class="step"><span class="i">4</span><div><b>启用并连接</b><p>点选刚导入的配置，在节点列表里挑一个延迟低的节点，再打开连接开关（Clash 系叫「系统代理」或启动按钮）。第一次连接会弹 VPN 授权，点「允许」。</p></div></div>
+  </div>
+  <div class="sec-card">
+    <h2>客户端下载</h2>
+    <div class="dl-row"><div><b>Clash Verge Rev</b><p>Clash 系 · 桌面三平台</p></div><a class="dl-link" href="https://github.com/clash-verge-rev/clash-verge-rev/releases/latest" target="_blank" rel="noopener">下载 ↗</a></div>
+    <div class="dl-row"><div><b>FlClash</b><p>Clash 系 · 全平台</p></div><a class="dl-link" href="https://github.com/chen08209/FlClash/releases/latest" target="_blank" rel="noopener">下载 ↗</a></div>
+    <div class="dl-row"><div><b>Clash Meta for Android</b><p>Clash 系 · Android</p></div><a class="dl-link" href="https://github.com/MetaCubeX/ClashMetaForAndroid/releases/latest" target="_blank" rel="noopener">下载 ↗</a></div>
+    <div class="dl-row"><div><b>v2rayN</b><p>V2Ray 系 · Windows / Linux</p></div><a class="dl-link" href="https://github.com/2dust/v2rayN/releases/latest" target="_blank" rel="noopener">下载 ↗</a></div>
+    <div class="dl-row"><div><b>v2rayNG</b><p>V2Ray 系 · Android</p></div><a class="dl-link" href="https://github.com/2dust/v2rayNG/releases/latest" target="_blank" rel="noopener">下载 ↗</a></div>
+    <div class="dl-row"><div><b>Sing-box</b><p>Sing-box 系 · 全平台</p></div><a class="dl-link" href="https://github.com/SagerNet/sing-box/releases/latest" target="_blank" rel="noopener">下载 ↗</a></div>
+    <div class="dl-row"><div><b>Hiddify</b><p>通用 · 全平台</p></div><a class="dl-link" href="https://github.com/hiddify/hiddify-app/releases/latest" target="_blank" rel="noopener">下载 ↗</a></div>
+  </div>
+  <div class="sec-card">
+    <h2>常见问题</h2>
+    <div class="qa"><b>导入失败，客户端提示格式不对？</b><p>多半是协议没对上：Clash 系链接只能进 Clash 系客户端，V2Ray、Sing-box 同理。回首页确认你复制的是同系分组的链接，再重新复制一次导入。</p></div>
+    <div class="qa"><b>导入成功了，但节点连不上？</b><p>免费节点失效快，单个连不上很正常。在客户端里先「更新订阅」拿到最新节点，再测速挑延迟低的用；整组都不行就换首页另一条订阅导入。</p></div>
+    <div class="qa"><b>订阅链接在浏览器里打不开？</b><p>不用打开。订阅链接是给客户端读的，直接复制后粘贴到客户端导入就行。在国内导入时下载失败的，点条目进详情，换「推荐链接」或「备用链接」再试，内容都一样。</p></div>
+    <div class="qa"><b>节点多久更新一次？</b><p>本站约每 6 小时采集一次，条目上标的是来源自己的更新时间，有的来源一天才更新一次。客户端里可以打开订阅的自动更新，或隔几天手动点一次「更新订阅」。</p></div>
+    <div class="qa"><b>二维码扫不出来？</b><p>链接太长时二维码放不下，扫码失败就改用「复制」按钮粘贴导入，效果一样。</p></div>
+  </div>
+</main>
+
+<!-- ═══════════ 底部导航 ═══════════ -->
+<nav class="tabbar" role="navigation" aria-label="主导航">
+  <span class="tab-pill" aria-hidden="true"></span>
+  <button class="tab active" type="button" data-page="home" aria-current="page"><span class="tab-ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>首页</button>
+  <button class="tab" type="button" data-page="guide"><span class="tab-ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zM4 5.5v16"/><path d="M9 7.5h7M9 11h7"/></svg></span>使用指南</button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ═══════════ 详情弹层 ═══════════ -->
+<div class="overlay" id="dmOverlay" hidden>
+  <div class="dmodal" role="dialog" aria-modal="true" aria-labelledby="dmTitle" tabindex="-1">
+    <div class="dm-head">
+      <span class="grip" aria-hidden="true"></span>
+      <div><span class="dm-title" id="dmTitle">—</span><span class="dm-status" id="dmStatus"></span><div class="dm-sub" id="dmSub">—</div></div>
+      <button class="dm-close" id="dmClose" type="button" aria-label="关闭详情">✕</button>
+    </div>
+    <div class="dm-body" id="dmBody"></div>
+    <div class="dm-acts">
+      <button class="dm-btn" id="dmCopy" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>复制订阅</button>
+      <button class="dm-btn ghost" id="dmQr" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/></svg>二维码</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 二维码弹层 ═══════════ -->
+<div class="overlay" id="qrOverlay" hidden>
+  <div class="qr-sheet" role="dialog" aria-modal="true" aria-labelledby="qrTitle" tabindex="-1">
+    <button class="qr-x" id="qrClose" type="button" aria-label="关闭二维码">✕</button>
+    <h3 id="qrTitle">—</h3>
+    <canvas class="qr-c" id="qrCanvas" role="img" aria-label="订阅链接二维码"></canvas>
+    <p class="qr-tip" id="qrTip">手机相机扫一下 · 存图请长按或截图</p>
+    <button class="dm-btn ghost qr-copy" id="qrCopy" type="button">复制订阅链接</button>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const DATA = __DATA__;
+const GOVERNANCE = __GOVERNANCE__;
+const PICKS = __PICKS__;
+
+  const QR = (() => {
+    // GF(256) 指数 / 对数表
+    const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+    for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x = (x << 1) ^ (x & 0x80 ? 0x11d : 0); }
+    for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+    const mul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
+
+    // 版本 → [数据码字, 每块纠错码字, 块数]；CAP = 字节模式容量
+    const V = [null, [19, 7, 1], [34, 10, 1], [55, 15, 1], [80, 20, 1], [108, 26, 1], [136, 18, 2]];
+    const CAP = [0, 17, 32, 53, 78, 106, 134];
+    const ALIGN = [null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34]];
+
+    // 生成多项式除法：余数就是纠错码字
+    function rs(data, n) {
+      let g = [1];
+      for (let i = 0; i < n; i++) {
+        const ng = new Array(g.length + 1).fill(0);
+        for (let j = 0; j < g.length; j++) { ng[j] ^= g[j]; ng[j + 1] ^= mul(g[j], EXP[i]); }
+        g = ng;
+      }
+      const buf = data.concat(new Array(n).fill(0));
+      for (let i = 0; i < data.length; i++) {
+        const f = buf[i];
+        if (!f) continue;
+        for (let j = 0; j < g.length; j++) buf[i + j] ^= mul(g[j], f);
+      }
+      return buf.slice(data.length);
+    }
+
+    function encode(text) {
+      const bytes = Array.from(new TextEncoder().encode(text));
+      let ver = 1;
+      while (ver < 6 && CAP[ver] < bytes.length) ver++;
+      if (CAP[ver] < bytes.length) return null;
+      const [nData, nEc, nBlk] = V[ver];
+
+      // 位流：模式 0100 → 8 位长度 → 数据 → 终止符 → 补齐 → 填充码字
+      const bits = [];
+      const put = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      put(4, 4); put(bytes.length, 8);
+      bytes.forEach(b => put(b, 8));
+      for (let i = Math.min(4, nData * 8 - bits.length); i > 0; i--) bits.push(0);
+      while (bits.length % 8) bits.push(0);
+      const data = [];
+      for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+      for (let i = 0; data.length < nData; i++) data.push(i % 2 ? 0x11 : 0xEC);
+
+      // 分块编码后交错
+      const per = nData / nBlk, dblk = [], eblk = [];
+      for (let b = 0; b < nBlk; b++) {
+        const d = data.slice(b * per, (b + 1) * per);
+        dblk.push(d); eblk.push(rs(d, nEc));
+      }
+      const out = [];
+      for (let i = 0; i < per; i++) dblk.forEach(d => out.push(d[i]));
+      for (let i = 0; i < nEc; i++) eblk.forEach(d => out.push(d[i]));
+      return { ver, size: 17 + 4 * ver, data: out };
+    }
+
+    // 功能图形就位后的空矩阵，fn 标记「已占用、不参与掩码」
+    function skeleton(ver, size) {
+      const g = Array.from({ length: size }, () => new Array(size).fill(0));
+      const fn = Array.from({ length: size }, () => new Array(size).fill(false));
+      const set = (r, c, v) => { g[r][c] = v; fn[r][c] = true; };
+
+      for (const [r0, c0] of [[0, 0], [0, size - 7], [size - 7, 0]]) {
+        for (let r = -1; r < 8; r++) for (let c = -1; c < 8; c++) {
+          const R = r0 + r, C = c0 + c;
+          if (R < 0 || R >= size || C < 0 || C >= size) continue;
+          const on = r >= 0 && r < 7 && c >= 0 && c < 7 &&
+                     (r === 0 || r === 6 || c === 0 || c === 6 || (r > 1 && r < 5 && c > 1 && c < 5));
+          set(R, C, on ? 1 : 0);            // 7×7 回字 + 一圈浅色分隔带
+        }
+      }
+      for (let i = 8; i < size - 8; i++) { set(6, i, i % 2 ? 0 : 1); set(i, 6, i % 2 ? 0 : 1); }
+
+      for (const r of ALIGN[ver]) for (const c of ALIGN[ver]) {
+        if (fn[r][c]) continue;             // 压在定位角上的跳过
+        for (let dr = -2; dr < 3; dr++) for (let dc = -2; dc < 3; dc++)
+          set(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) === 1 ? 0 : 1);
+      }
+      for (let i = 0; i < 9; i++) { if (!fn[8][i]) set(8, i, 0); if (!fn[i][8]) set(i, 8, 0); }
+      for (let i = 0; i < 8; i++) {
+        if (!fn[8][size - 1 - i]) set(8, size - 1 - i, 0);
+        if (!fn[size - 1 - i][8]) set(size - 1 - i, 8, 0);
+      }
+      set(size - 8, 8, 1);                  // 固定深色模块
+      return { g, fn };
+    }
+
+    function build(m) {
+      const { size, data } = m;
+      const { g, fn } = skeleton(m.ver, size);
+
+      // 数据填格：右下角起，两列一组，蛇形上下
+      let bit = 0;
+      const next = () => {
+        const v = bit < data.length * 8 ? (data[bit >> 3] >> (7 - (bit & 7))) & 1 : 0;
+        bit++;
+        return v;
+      };
+      let up = true;
+      for (let col = size - 1; col > 0; col -= 2) {
+        if (col === 6) col--;               // 跳过第 6 列定时线
+        for (let i = 0; i < size; i++) {
+          const row = up ? size - 1 - i : i;
+          for (let j = 0; j < 2; j++) {
+            const c = col - j;
+            if (!fn[row][c]) g[row][c] = next();
+          }
+        }
+        up = !up;
+      }
+
+      const MASKS = [
+        (r, c) => (r + c) % 2 === 0,
+        r => r % 2 === 0,
+        (r, c) => c % 3 === 0,
+        (r, c) => (r + c) % 3 === 0,
+        (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+        (r, c) => (r * c) % 2 + (r * c) % 3 === 0,
+        (r, c) => ((r * c) % 2 + (r * c) % 3) % 2 === 0,
+        (r, c) => ((r + c) % 2 + (r * c) % 3) % 2 === 0
+      ];
+
+      // 格式信息：01 = 纠错 L，BCH(15,5) 后异或 0x5412
+      const fmt = mask => {
+        const d = (1 << 3) | mask;
+        let v = d << 10;
+        for (let i = 14; i >= 10; i--) if ((v >> i) & 1) v ^= 0x537 << (i - 10);
+        return ((d << 10) | v) ^ 0x5412;
+      };
+      const stamp = (a, bits15) => {
+        for (let i = 0; i < 15; i++) {
+          const b = (bits15 >> i) & 1;
+          if (i < 8) a[8][size - 1 - i] = b; else if (i < 9) a[8][7] = b; else a[8][14 - i] = b;
+        }
+        for (let i = 0; i < 15; i++) {
+          const b = (bits15 >> i) & 1;
+          if (i < 6) a[i][8] = b; else if (i < 8) a[i + 1][8] = b; else a[size - 15 + i][8] = b;
+        }
+      };
+
+      // 四条惩罚规则挑掩码：连续同色、2×2 同色块、疑似定位图形、深浅失衡
+      const penalty = a => {
+        let p = 0, dark = 0;
+        const runOf = get => {
+          let run = 1;
+          for (let i = 1; i < size; i++) {
+            if (get(i) === get(i - 1)) run++;
+            else { if (run >= 5) p += 3 + run - 5; run = 1; }
+          }
+          if (run >= 5) p += 3 + run - 5;
+        };
+        for (let r = 0; r < size; r++) { runOf(i => a[r][i]); runOf(i => a[i][r]); }
+        for (let r = 0; r < size - 1; r++) for (let c = 0; c < size - 1; c++) {
+          const v = a[r][c];
+          if (v === a[r][c + 1] && v === a[r + 1][c] && v === a[r + 1][c + 1]) p += 3;
+        }
+        for (let r = 0; r < size; r++) {
+          let row = '', col = '';
+          for (let c = 0; c < size; c++) { row += a[r][c]; col += a[c][r]; dark += a[r][c]; }
+          p += 40 * (row.split('10111010000').length - 1) + 40 * (row.split('00001011101').length - 1);
+          p += 40 * (col.split('10111010000').length - 1) + 40 * (col.split('00001011101').length - 1);
+        }
+        p += 10 * Math.floor(Math.abs(dark * 100 / (size * size) - 50) / 5);
+        return p;
+      };
+
+      let best = null, bestScore = Infinity;
+      for (let k = 0; k < 8; k++) {
+        const t = g.map(row => row.slice());
+        for (let r = 0; r < size; r++) for (let c = 0; c < size; c++)
+          if (!fn[r][c] && MASKS[k](r, c)) t[r][c] ^= 1;
+        stamp(t, fmt(k));
+        const sc = penalty(t);
+        if (sc < bestScore) { bestScore = sc; best = t; }
+      }
+      return best;
+    }
+
+    function draw(canvas, text) {
+      const m = encode(text);
+      if (!m) return false;
+      const g = build(m), size = g.length, quiet = 4, total = size + quiet * 2;
+      // 面板内容宽 294（336 - 边框 - 内边距）。这里用 floor 而不是 round：
+      // round 会让某些版本算出 296/315，超过 294 被 max-width 压一次，
+      // 非整数缩放反而糊；floor 保证每张都放得下且模块是整数像素
+      const scale = Math.max(3, Math.floor(294 / total));
+      canvas.width = canvas.height = total * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#000';
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++)
+        if (g[r][c]) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+      return true;
+    }
+
+    return { draw };
+  })();
+
+  /* ═══════════ 展示名映射（前端独立字段，不动 sources.yaml 的 name / ID / URL）═══════════
+     两个 ermaozi 来源用 sub 副标签区分；repo 为完整 GitHub 地址（详情用）。 */
+  const DISPLAY = {
+    'https://blog.ermao.net/sub/reachable/clash/ermao.net':        {name:'ermaozi', repo:'https://github.com/ermaozi/get_subscribe'},
+    'https://blog.ermao.net/sub/clash/ermao.net':                  {name:'ermaozi',      repo:'https://github.com/ermaozi/get_subscribe'},
+    'https://blog.ermao.net/sub/v2ray/ermao.net':                  {name:'ermaozi',          repo:'https://github.com/ermaozi/get_subscribe'},
+    'https://radarhub.top/clash.yaml':                             {name:'radarhub',          repo:''},
+    'https://radarhub.top/sing-box.json':                          {name:'radarhub',          repo:''},
+    'https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml': {name:'anaer',          repo:'https://github.com/anaer/Sub'},
+    'https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/clashmeta.yaml':{name:'Barabama',repo:'https://github.com/Barabama/FreeNodes'},
+    'https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub':{name:'Pawdroid',repo:'https://github.com/Pawdroid/Free-servers'},
+    'https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt':{name:'ALIILAPRO',repo:'https://github.com/ALIILAPRO/v2rayNG-Config'},
+    'https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub':{name:'v2rayfree',repo:'https://github.com/free-nodes/v2rayfree'},
+    'https://raw.githubusercontent.com/free18/v2ray/main/v.txt':   {name:'free18',          repo:'https://github.com/free18/v2ray'},
+    'https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/all_sub.txt':{name:'v2ray-configs',repo:'https://github.com/MatinGhanbari/v2ray-configs'},
+    'https://raw.githubusercontent.com/bzfq21/proxy-singbox/main/singbox-config.json':{name:'bzfq21',repo:'https://github.com/bzfq21/proxy-singbox'},
+    'https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/sing-box.json':{name:'awesome-vpn',repo:'https://github.com/awesome-vpn/awesome-vpn'},
+    'https://raw.githubusercontent.com/Andrejewild/hiddify-singbox-configs-ru/main/sub.txt':{name:'Andrejewild',repo:'https://github.com/Andrejewild/hiddify-singbox-configs-ru'},
+    'https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml':{name:'Au1rxx',repo:'https://github.com/Au1rxx/free-vpn-subscriptions'},
+    'https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/verified.yaml':{name:'LeilaoMi',repo:'https://github.com/LeilaoMi/AutoMergePublicNodes-Optimized'},
+    'https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt':{name:'FreeHarbor',repo:'https://github.com/Leechuihui/FreeHarbor'},
+    'https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt':{name:'zixf',repo:'https://github.com/chenzhihan1751-cyber/node-sub-zixf'},
+    'https://raw.githubusercontent.com/Danialsamadi/v2go/main/AllConfigsSub.txt':{name:'v2go',repo:'https://github.com/Danialsamadi/v2go'},
+    'https://raw.githubusercontent.com/cxddgtb/dljdsjq/main/output/easy_proxy_nodes.txt':{name:'cxddgtb',repo:'https://github.com/cxddgtb/dljdsjq'},
+    'https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/singBox.json':{name:'Ruk1ng001',repo:'https://github.com/Ruk1ng001/freeSub'},
+    'https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/sing-box.yml':{name:'daily_free_vpn',repo:'https://github.com/cbusifabcap/daily_free_vpn'}
+  };
+  const KEYS = {clash:'clash', v2ray:'v2ray', singbox:'singbox'};
+  const GROUP_CLASS = ['clash','v2ray','singbox'];
+  function disp(it){
+    const d = DISPLAY[it.url];
+    if (d) return d;
+    // 兜底：从 URL 猜一个可读名，但绝不改 url 本身
+    // raw.githubusercontent.com/<owner>/<repo>/… 用 owner 当名，别用整串域名
+    let n = 'source';
+    try {
+      const u = new URL(it.url);
+      if (u.hostname === 'raw.githubusercontent.com') {
+        const owner = u.pathname.split('/').filter(Boolean)[0];
+        n = owner || 'github';
+      } else {
+        n = u.hostname.replace(/^www\./,'');
+      }
+    } catch(e){}
+    return {name:n, repo:''};
+  }
+  function ageText(h){
+    if (h === null || h === undefined) return '—';
+    if (h < 0.5) return '刚刚';
+    if (h < 1) return Math.round(h*60)+' 分钟前';
+    if (h < 30) return Math.round(h)+' 小时前';
+    return Math.floor(h/24)+' 天前';
+  }
+  /* 新鲜度：6h 内绿、6–24h 橙、24h 以上红（本站 2 小时采集一轮，24h 全绿等于没状态） */
+  function freshCls(h){
+    if (h === null || h === undefined) return '';
+    if (h <= 6) return 'ok';
+    if (h <= 24) return 'warn';
+    return 'bad';
+  }
+  function freshLabel(h){
+    if (h === null || h === undefined) return '';
+    if (h <= 6) return '6小时内更新';
+    if (h <= 24) return '6至24小时前更新';
+    return '1天以上未更新';
+  }
+
+  /* ── 减少动画 / 低性能降级 ── */
+  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LOW = (navigator.hardwareConcurrency && navigator.hardwareConcurrency<=2)
+           || (navigator.deviceMemory && navigator.deviceMemory<=2);
+  if (REDUCE || LOW) document.documentElement.classList.add('no-motion');
+  if (LOW) {
+    const s=document.createElement('style');
+    s.textContent='*{animation:none!important;transition-duration:.01ms!important}';
+    document.head.appendChild(s);
+  }
+
+  /* ── Toast ── */
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>toastEl.classList.remove('show'), 2000);
+  }
+
+  /* ── 复制（含降级）── */
+  async function copyText(text, okMsg){
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta=document.createElement('textarea');
+        ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        const ok=document.execCommand('copy'); ta.remove();
+        if(!ok) throw new Error('execCommand failed');
+      }
+      toast(okMsg || '已复制订阅链接');
+      return true;
+    } catch(e){
+      toast('复制失败，请在详情中长按链接手动复制');
+      return false;
+    }
+  }
+
+  (function headState(){
+    const st = DATA.stats || {};
+    /* 顶栏时间唯一口径：DATA.updated（概览条已撤，不再另设时间） */
+    const updVal = DATA.updated || st.checked_at || '—';
+    /* 顶栏时间显示完整年月日：数据只给“月-日 时:分”，补当年年份（数据每 3 小时刷新，年份即当年） */
+    const updFull = /^\d{2}-\d{2} \d{2}:\d{2}$/.test(updVal) ? new Date().getFullYear()+'-'+updVal : updVal;
+    document.getElementById('upd').textContent = updFull;
+    const hn=document.getElementById('heroNodes'), hsrc=document.getElementById('heroSrcs');
+    if(hn && DATA.stats) hn.textContent = Number(DATA.stats.dedup||0).toLocaleString('en-US');
+    if(hsrc && DATA.stats) hsrc.textContent = DATA.stats.sources;
+    /* P1：降级发布标记。degraded 只在隔离/缩水恢复的轮次为 true，干净轮次不显示 */
+    const dg = st.degraded || {};
+    if (dg.degraded) {
+      const b = document.getElementById('degradedBadge');
+      b.hidden = false;
+      b.textContent = dg.reason === 'shrink_protection'
+        ? '降级发布：已恢复上一版数据'
+        : '降级发布：已剔除 ' + (dg.removed || 0) + ' 条异常节点';
+      b.title = '本轮审计发现异常内容，异常节点已剔除、其余照常发布；数据仍可用';
+    }
+  })();
+
+  /* ── 首页分组与卡片 ── */
+  const groupsEl = document.getElementById('groups');
+  const frag = document.createDocumentFragment();
+  DATA.groups.forEach((g, gi) => {
+    const cls = GROUP_CLASS[gi] || 'clash';
+    /* 组内按综合评级排序（流水线 grade_score），同分比新鲜度；排序口径写在分组头上 */
+    const items = g.items.slice().sort((a,b)=>
+      ((b.grade_score||0)-(a.grade_score||0)) || ((a.age_h??999)-(b.age_h??999)));
+    const sec = document.createElement('section');
+    sec.className = 'group '+cls;
+    sec.id = 'group-'+cls;
+    const head = document.createElement('div');
+    head.className='g-head '+cls;
+    head.innerHTML = '<span class="g-name"><span class="g-dot"></span><span class="g-title"></span></span>'
+      +'<span class="g-count"></span><span class="g-core"></span>'
+      +'<button type="button" class="g-collapse" aria-expanded="true"><span class="g-collapse-t">收起</span>'
+      +'<svg class="g-chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+    head.querySelector('.g-title').textContent = g.title==='sing-box 系' ? 'Sing-box 系' : g.title;
+    head.querySelector('.g-count').textContent = items.length+' 条';
+    head.querySelector('.g-core').textContent = g.kern || '';
+    const collapseBtn = head.querySelector('.g-collapse');
+    collapseBtn.addEventListener('click',()=>{
+      const collapsed = sec.classList.toggle('collapsed');
+      collapseBtn.setAttribute('aria-expanded', String(!collapsed));
+      collapseBtn.querySelector('.g-collapse-t').textContent = collapsed ? '展开' : '收起';
+      /* 实测高度动画（规范 §04）：从当前视觉高度接管，不重置回初始位置 */
+      const startH = list.getBoundingClientRect().height;
+      list.style.height = startH+'px';
+      void list.offsetHeight;
+      list.style.height = collapsed ? '0px' : list.scrollHeight+'px';
+    });
+    sec.appendChild(head);
+
+    const list = document.createElement('div');
+    list.className='plist';
+    /* 展开动画结束后清掉内联高度，恢复自然高度；折叠时保留 0 */
+    list.addEventListener('transitionend',e=>{
+      if(e.target!==list||e.propertyName!=='height') return;
+      if(!sec.classList.contains('collapsed')) list.style.height='';
+    });
+    items.forEach((it, ii) => {
+      const d = disp(it);
+      const isolated = it.src_state==='isolated';
+      const row = document.createElement('article');
+      row.className='row '+cls+(isolated ? ' dim':'');
+      row._it = it; row._d = d;
+      row.style.setProperty('--ri', ii); /* 折叠时行按 20ms 交错淡出的序号 */
+      // 左侧整块是详情按钮：新鲜度圆点 + 名称 + 首选/评级 + 详情提示；右侧是带文字的复制/二维码
+      const main=document.createElement('button');
+      main.type='button'; main.className='r-main'; main.dataset.act='detail';
+      main.setAttribute('aria-label','查看 '+d.name+' 详情');
+      const r1=document.createElement('div'); r1.className='r1';
+      const name=document.createElement('span'); name.className='r-name'; name.textContent=d.name;
+      const fc=freshCls(it.age_h);
+      if (fc){ const dot=document.createElement('span'); dot.className='fresh-dot '+fc; dot.title=freshLabel(it.age_h); dot.setAttribute('aria-label', freshLabel(it.age_h)); r1.appendChild(dot); }
+      r1.appendChild(name);
+      /* 首选/评级/隔离徽章放第二行：名字行只留名字，长名（daily_free_vpn）不被挤成省略号 */
+      const badges=[];
+      if (ii===0 && !isolated && (it.age_h??999)<=24){
+        const bd=document.createElement('span'); bd.className='r-badge'; bd.textContent='首选'; badges.push(bd);
+      }
+      if (isolated){ const status=document.createElement('span'); status.className='r-status bad';
+        status.innerHTML='<i></i>'; status.appendChild(document.createTextNode('已隔离'));
+        badges.push(status); }
+      const det=document.createElement('span'); det.className='r-detail'; det.textContent='详情 ›'; r1.appendChild(det);
+      const acts=document.createElement('div'); acts.className='r-acts';
+      const copyBtn=document.createElement('button');
+      copyBtn.type='button'; copyBtn.className='rbtn'; copyBtn.setAttribute('aria-label','复制 '+d.name+' 订阅链接');
+      copyBtn.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span>';
+      copyBtn.dataset.act='copy';
+      const qrBtn=document.createElement('button');
+      qrBtn.type='button'; qrBtn.className='rbtn'; qrBtn.setAttribute('aria-label','查看 '+d.name+' 二维码');
+      qrBtn.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/></svg><span>二维码</span>';
+      qrBtn.dataset.act='qr';
+      acts.append(copyBtn, qrBtn);
+      // 第二行：来源特点（tag）+ 节点数 + 来源更新时间，口径写清
+      const r2=document.createElement('div'); r2.className='r2 num';
+      badges.forEach(b=>r2.appendChild(b));
+      if (it.tag){ const tg=document.createElement('span'); tg.className='r-tag'; tg.textContent=it.tag; r2.appendChild(tg);
+        const s0=document.createElement('span'); s0.className='sep'; s0.textContent='·'; r2.appendChild(s0); }
+      const cnt = (it.count===null||it.count===undefined) ? '—' : it.count;
+      const r2a=document.createElement('span');
+      const countValue=document.createElement('b'); countValue.textContent=String(cnt);
+      r2a.append(countValue, document.createTextNode(' 节点')); r2.appendChild(r2a);
+      const sep=document.createElement('span'); sep.className='sep'; sep.textContent='·'; r2.appendChild(sep);
+      const age=document.createElement('span'); age.textContent='源更新 '+ageText(it.age_h); r2.appendChild(age);
+      main.append(r1, r2);
+      row.append(main, acts);
+      // 整行点击打开详情（按钮除外）
+      row.addEventListener('click', e=>{
+        if (e.target.closest('[data-act="copy"]')) {
+          const ru=recommendedUrl(it, cls);
+          copyText(ru, '已复制 '+d.name+(ru!==it.url?' 推荐订阅链接（jsDelivr）':' 订阅链接'));
+          const b=e.target.closest('.rbtn');
+          if (!b._copied) b._copied=b.innerHTML;
+          b.classList.add('copied');
+          b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>已复制</span>';
+          clearTimeout(b._copyT);
+          b._copyT=setTimeout(()=>{ b.classList.remove('copied'); b.innerHTML=b._copied; },1200);
+          return;
+        }
+        if (e.target.closest('[data-act="qr"]')) {
+          openQr(recommendedUrl(it, cls), d.name+' 订阅二维码', e.target.closest('.rbtn'));
+          return;
+        }
+        if (e.target.closest('[data-act="detail"]')) openDetail(it, d, cls, row);
+      });
+      list.appendChild(row);
+    });
+    if (items.length===0){
+      const em=document.createElement('div'); em.className='empty'; em.textContent='该分组暂无来源';
+      list.appendChild(em);
+    }
+    sec.appendChild(list);
+    frag.appendChild(sec);
+  });
+  var _lh=document.getElementById('loadHint');if(_lh)_lh.remove();groupsEl.appendChild(frag);
+  /* ── 详情弹层 ── */
+  const dmOverlay=document.getElementById('dmOverlay');
+  const dmTitle=document.getElementById('dmTitle'), dmSub=document.getElementById('dmSub');
+  const dmBody=document.getElementById('dmBody'), dmClose=document.getElementById('dmClose');
+  const dmCopy=document.getElementById('dmCopy'), dmQr=document.getElementById('dmQr');
+  let cur=null, lastFocus=null;
+
+  function row(k, vHtml, mono){
+    const r=document.createElement('div'); r.className='dm-row';
+    const kk=document.createElement('span'); kk.className='k'; kk.textContent=k;
+    const vv=document.createElement('div'); vv.className='v'+(mono?' mono':''); vv.innerHTML=vHtml;
+    r.append(kk,vv); return r;
+  }
+  /* 链接行：标签 + 一行省略的地址 + 说明 + 自己的复制按钮，复制哪条一目了然 */
+  function linkRow(k, url, note, copyMsg, hideCopy){
+    const r=document.createElement('div'); r.className='dm-row';
+    const kk=document.createElement('span'); kk.className='k'; kk.textContent=k;
+    const vv=document.createElement('div'); vv.className='v mono';
+    const u=document.createElement('span'); u.className='url'; u.textContent=url; u.title=url; vv.appendChild(u);
+    if(note){ const n=document.createElement('span'); n.className='sub'; n.textContent=note; vv.appendChild(n); }
+    const b=document.createElement('button'); b.type='button'; b.className='ch-btn'; b.textContent='复制'; if(hideCopy) b.hidden=true;
+    b.setAttribute('aria-label','复制'+k);
+    b.addEventListener('click',()=>copyText(url,copyMsg));
+    r.append(kk,vv); if(!hideCopy) r.append(b); return r;
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  /* P6：订阅双通道。raw.githubusercontent.com/<user>/<repo>/<branch>/<path>
+     可换 jsDelivr（cdn.jsdelivr.net/gh/<user>/<repo>@<branch>/<path>）与
+     ghproxy（ghproxy.net/<原地址>）两个备用地址；非 GitHub 源（博客、radarhub
+     等）没有等价通道，只给原地址。纯字符串映射，不改订阅内容本身。 */
+  function altChannels(url){
+    const m = /^https:\/\/raw\.githubusercontent\.com\/([^\/]+)\/([^\/]+)\/([^\/]+)\/(.+)$/.exec(url || '');
+    if (!m) return null;
+    return {
+      jsdelivr: 'https://cdn.jsdelivr.net/gh/' + m[1] + '/' + m[2] + '@' + m[3] + '/' + m[4],
+      ghproxy: 'https://ghproxy.net/' + url
+    };
+  }
+  /* singbox 组推荐导入链接：GitHub raw 主地址国内常打不开、导入直接失败，
+     jsDelivr 镜像可直连（2026-12-14 实测 awesome-vpn）；其余组仍用主地址。
+     卡片复制、二维码、详情复制都走这里，保证用户拿到的是能导入的链接。 */
+  function recommendedUrl(it, cls){
+    if (cls==='singbox'){ const alt=altChannels(it.url); if (alt) return alt.jsdelivr; }
+    return it.url;
+  }
+  /* View Transitions 共享元素：行名 → 弹层标题（规范 §07 Web 优先检查 VT） */
+  let vtN=0;
+  function openDetail(it, d, cls, fromRow){
+    cur={it,d,cls};
+    lastFocus=document.activeElement;
+    dmTitle.textContent=d.name;
+    // 安全标签（顶部）：只显示已隔离，其余情况隐藏
+    const stEl=document.getElementById('dmStatus');
+    const isolated = it.src_state==='isolated';
+    stEl.style.display = isolated ? '' : 'none';
+    if (isolated){ stEl.className='dm-status bad'; stEl.innerHTML='<i></i>已隔离'; }
+    const gname = cls==='clash'?'Clash 系':cls==='v2ray'?'V2Ray 系':'Sing-box 系';
+    dmSub.textContent=gname+' · '+(it.count??'—')+' 节点 · 源更新 '+ageText(it.age_h)
+;
+    dmBody.replaceChildren();
+    /* P7 治理数据仍用于下方的停用原因行 */
+    const gov=(GOVERNANCE.by_source_id&&GOVERNANCE.by_source_id[it.sid])
+           ||(GOVERNANCE.sources&&GOVERNANCE.sources[d.name])||null;
+    // 信息卡：订阅地址 / 备用链接 / 直连 / 客户端 / 更新时间 / 停用原因
+    const box=document.createElement('div'); box.className='dm-card';
+    /* P6：备用通道。GitHub 源给 jsDelivr 与 ghproxy 两个等价地址，主地址打不开时点任一按钮复制备用链接，内容相同。
+       singbox 组例外（2026-12-14）：raw 主地址国内常打不开、导入直接失败，jsDelivr 镜像提为推荐链接放最前面，
+       主地址降为次选并注明，ghproxy 保留为另一个备用通道。 */
+    const alt=altChannels(it.url);
+    const rec=(cls==='singbox'&&alt)?alt.jsdelivr:null;
+    if (rec){
+      box.appendChild(linkRow('推荐链接',rec,'jsDelivr 镜像，国内可直连','已复制推荐订阅链接（jsDelivr）'));
+      box.appendChild(linkRow('主地址',it.url,'GitHub 原地址，可能打不开','已复制主地址订阅链接'));
+      box.appendChild(linkRow('备用链接',alt.ghproxy,'ghproxy 通道，内容相同','已复制 ghproxy 备用链接'));
+    } else {
+      box.appendChild(linkRow('订阅链接',it.url,'','已复制订阅链接', !alt));
+      if (alt){
+        box.appendChild(linkRow('备用链接',alt.jsdelivr,'jsDelivr 镜像，备用通道','已复制 jsDelivr 备用链接'));
+        box.appendChild(linkRow('备用链接',alt.ghproxy,'ghproxy 通道，内容相同','已复制 ghproxy 备用链接'));
+      }
+    }
+    if (!(it.note && /国内|代理|直连/.test(it.note))) box.appendChild(row('国内更新','<span class="sub">'+(it.cnbad?'可能需要代理才能更新':'可直连更新')+'</span>'));
+    box.appendChild(row('客户端','<span class="sub">'+(it.ok&&it.ok.length?it.ok.map(esc).join('、'):'按分组内核选择')+'</span>'));
+    if (it.tag) box.appendChild(row('特点','<span class="sub">'+esc(it.tag)+(it.freq?' · '+esc(it.freq):'')+'</span>'));
+    /* P7：被自动标记停用的源，在详情卡里写清原因（只标不删，见 sources.yaml 注释） */
+    if (gov&&gov.auto_disabled)
+      box.appendChild(row('停用原因',esc(gov.auto_disabled_reason||'连续多轮解析为 0，已标记停用')));
+    dmBody.appendChild(box);
+    /* note 与推荐链接说明重复时不重复念一遍 */
+    if (it.note && !(rec && it.note.includes('jsDelivr'))){ const p=document.createElement('p'); p.className='dm-note'; p.textContent=it.note; dmBody.appendChild(p); }
+    const w=document.createElement('div'); w.className='dm-warn';
+    w.textContent='免费节点仅供学习测试，稳定性与安全性无法保证，请遵守当地法律法规。';
+    /* 底部主按钮写清复制的是哪条 */
+    dmCopy.lastChild.textContent = rec ? '复制推荐链接' : '复制订阅链接';
+    dmBody.appendChild(w);
+    /* 展开：优先 View Transitions（共享元素行名 → 标题），不支持则回退现有上滑；
+       关闭沿原路返回（CSS 反向滑出），不在 VT 里做，避免新旧快照缺元素 */
+    const rowName = fromRow ? fromRow.querySelector('.r-name') : null;
+    const showNow = ()=>{
+      /* 旧快照已拍完：清掉行名的转场名，新快照里只剩弹层标题一个 dm-title，
+         否则同名重复、转场被浏览器中止（2026-12-14 实测控制台报错） */
+      if (rowName) rowName.style.viewTransitionName='';
+      dmOverlay.hidden=false;
+      dmOverlay.classList.add('show');
+      document.documentElement.style.overflow='hidden';
+      dmOverlay.querySelector('.dmodal').focus({preventScroll:true});
+    };
+    let vtDone=false;
+    if (!REDUCE && rowName && document.startViewTransition){
+      dmTitle.style.viewTransitionName='dm-title';
+      rowName.style.viewTransitionName='dm-title';
+      document.documentElement.classList.add('vt');
+      try {
+        const vt=document.startViewTransition(showNow);
+        vtN++;
+        vt.finished.finally(()=>{
+          if (--vtN<=0){ vtN=0; document.documentElement.classList.remove('vt'); }
+          else return; /* 还有更新的转场在跑：名字留给它，别中途清掉 */
+          dmTitle.style.viewTransitionName='';
+          rowName.style.viewTransitionName='';
+        });
+        vtDone=true;
+      } catch(e){
+        document.documentElement.classList.remove('vt');
+        dmTitle.style.viewTransitionName='';
+        rowName.style.viewTransitionName='';
+        vtDone=false;
+      }
+    }
+    if (!vtDone){
+      dmOverlay.hidden=false;
+      requestAnimationFrame(()=>dmOverlay.classList.add('show'));
+      document.documentElement.style.overflow='hidden';
+      dmOverlay.querySelector('.dmodal').focus({preventScroll:true});
+    }
+  }
+  function closeDetail(){
+    if (dmOverlay.hidden) return;
+    dmOverlay.classList.remove('show');
+    document.documentElement.style.overflow='';
+    /* 中途重开时旧定时器不再把刚打开的弹层藏起来 */
+    setTimeout(()=>{ if(!dmOverlay.classList.contains('show')) dmOverlay.hidden=true; }, REDUCE?0:340);
+    cur=null;
+    if (lastFocus) lastFocus.focus({preventScroll:true});
+  }
+  dmClose.addEventListener('click',closeDetail);
+  dmOverlay.addEventListener('click',e=>{ if(e.target===dmOverlay) closeDetail(); });
+  dmCopy.addEventListener('click',()=>{
+    if(!cur) return;
+    const ru=recommendedUrl(cur.it, cur.cls);
+    copyText(ru,'已复制 '+cur.d.name+(ru!==cur.it.url?' 推荐订阅链接（jsDelivr）':' 订阅链接'));
+    if (!dmCopy._orig) dmCopy._orig=dmCopy.innerHTML;
+    dmCopy.classList.add('done');
+    dmCopy.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>已复制';
+    clearTimeout(dmCopy._t);
+    dmCopy._t=setTimeout(()=>{ dmCopy.classList.remove('done'); dmCopy.innerHTML=dmCopy._orig; },1200);
+  });
+
+  /* ── 二维码（复用 QR 编码器）── */
+  const qrOverlay=document.getElementById('qrOverlay');
+  const qrTitle=document.getElementById('qrTitle'), qrCanvas=document.getElementById('qrCanvas');
+  const qrTip=document.getElementById('qrTip'), qrClose=document.getElementById('qrClose'), qrCopy=document.getElementById('qrCopy');
+  let qrUrl=null, qrBack=null;
+  function closeQr(){
+    if (qrOverlay.hidden) return;
+    qrOverlay.classList.remove('show');
+    /* 中途重开时旧定时器不再把刚打开的弹层藏起来 */
+    setTimeout(()=>{ if(!qrOverlay.classList.contains('show')) qrOverlay.hidden=true; }, REDUCE?0:300);
+    if (qrBack) qrBack.focus({preventScroll:true});
+  }
+  function openQr(url, title, back){
+    qrUrl=url; qrBack=back||document.activeElement;
+    qrTitle.textContent=title||'订阅二维码';
+    qrTip.textContent='手机相机扫一下 · 存图请长按或截图';
+    qrOverlay.hidden=false;
+    qrCanvas.hidden=false;
+    if(!QR.draw(qrCanvas, url)){ qrCanvas.hidden=true; qrTip.textContent='链接过长，二维码装不下，请用复制按钮'; }
+    /* 从触发按钮位置展开：缩放原点定到按钮中心（规范 2.6 控件展开） */
+    const sheet=qrOverlay.querySelector('.qr-sheet');
+    if (back && back.getBoundingClientRect && sheet){
+      const r=back.getBoundingClientRect(), s=sheet.getBoundingClientRect();
+      sheet.style.transformOrigin=((r.left+r.width/2)-s.left)+'px '+((r.top+r.height/2)-s.top)+'px';
+    } else if (sheet) sheet.style.transformOrigin='';
+    requestAnimationFrame(()=>qrOverlay.classList.add('show'));
+    sheet.focus({preventScroll:true});
+  }
+  dmQr.addEventListener('click',()=>{ if(cur) openQr(recommendedUrl(cur.it, cur.cls), cur.d.name+' 订阅二维码', dmQr); });
+  qrClose.addEventListener('click',closeQr);
+  qrOverlay.addEventListener('click',e=>{ if(e.target===qrOverlay) closeQr(); });
+  qrCopy.addEventListener('click',()=>{ if(qrUrl) copyText(qrUrl,'已复制订阅链接'); });
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape') return;
+    if(!qrOverlay.hidden) closeQr();
+    else if(!dmOverlay.hidden) closeDetail();
+  });
+
+  /* ── 底部导航 ── */
+  const tabs=document.querySelectorAll('.tab');
+  const pages={home:document.getElementById('page-home'),guide:document.getElementById('page-guide')};
+  const tabPill=document.querySelector('.tab-pill');
+  /* 滑动指示 pill：按选中 tab 的图标实际位置定位（offset 读数，不触发布局抖动）；
+     只改 transform，浏览器用合成层平滑滑过去；中途再点就从当前位置接管，不重置（规范 §05） */
+  let pillLockUntil=0;
+  function placePill(animate){
+    if(!animate && performance.now()<pillLockUntil) return;
+    const tab=document.querySelector('.tab.active');
+    if(!tabPill||!tab) return;
+    /* pill 盖住整个 tab（图标+文字一起），不再只包图标、文字露在外面像错位 */
+    const w=tab.offsetWidth-24, h=tab.offsetHeight-12;
+    const x=tab.offsetLeft+12, y=tab.offsetTop+6;
+    if(!animate) tabPill.style.transition='none';
+    tabPill.style.width=w+'px'; tabPill.style.height=h+'px';
+    tabPill.style.transform='translate('+x+'px,'+y+'px)';
+    if(!animate){ void tabPill.offsetWidth; tabPill.style.transition=''; }
+  }
+  placePill(false); /* 首屏直接落位，不播滑入 */
+  /* 布局一变就重新落位（视口变化、字体加载、横竖屏等）：只读位置不改尺寸，不会循环触发 */
+  if('ResizeObserver' in window){
+    const nav=document.querySelector('.tabbar');
+    if(nav) new ResizeObserver(()=>placePill(false)).observe(nav);
+  }
+  let pillRaf=0;
+  window.addEventListener('resize',()=>{ if(pillRaf) return; pillRaf=requestAnimationFrame(()=>{ pillRaf=0; placePill(false); }); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>placePill(false));
+  function go(page){
+    Object.keys(pages).forEach(k=>{ pages[k].hidden = k!==page; });
+    tabs.forEach(t=>{
+      const on=t.dataset.page===page;
+      t.classList.toggle('active',on);
+      if(on) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current');
+    });
+    pillLockUntil=performance.now()+350;
+    placePill(true); /* 指示 pill 平滑滑到选中项（规范 §02.7：指示器平滑移动、背景胶囊连续） */
+    window.scrollTo(0,0);
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>go(t.dataset.page)));
+  /* 首屏入场播完后标记，之后切 tab 不再重播入场动画 */
+  setTimeout(()=>document.documentElement.classList.add('entered'), 700);
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://noses.cc.cd/sitemap.xml

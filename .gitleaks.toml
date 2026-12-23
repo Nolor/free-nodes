@@ -1,0 +1,63 @@
+# P8：gitleaks 密钥扫描配置
+#
+# CI（.github/workflows/secret-scan.yml）用 gitleaks-action 跑
+# `gitleaks detect`，默认加载仓库根目录的本文件。
+# [extend] useDefault = true：沿用 gitleaks 默认规则集，只追加放行项，
+# 不手写规则——默认规则随 gitleaks 升级自动更新，不会悄悄漏规则。
+#
+# allowlist 只放行「仓库里确实存在的测试假值」，每条都对应 tests/ 或
+# audit_privacy.py 里的离线 fixture（见下方注释），不放行任何真实格式
+# 的随机密钥。regexTarget = "line"：按整行匹配——gitleaks 规则截取的
+# secret 片段长短不一，按行放行才不依赖截取口径。
+[extend]
+useDefault = true
+
+[allowlist]
+description = "测试样例里的假凭据（离线 fixture，无真实效力）"
+regexTarget = "line"
+regexes = [
+  # audit_privacy.py TEST_TOKEN_PREFIX 涉及的测试假值（自测里拼出假 token 用）
+  # 精确 fixture 字面量（收紧后）：只放行仓库里确实存在的测试假值，
+  # 每条带边界断言——真 token 恰好以前缀开头时不再被整行放行。
+  '''ghp_1234([^A-Za-z0-9]|$)''',
+  '''ghp_abcdef([^A-Za-z0-9]|$)''',
+  '''ghp_1234567890([^A-Za-z0-9]|$)''',
+  '''ghp_abcdefghij([^A-Za-z0-9]|$)''',
+  '''ghp_B1qkHAL8TEST([^A-Za-z0-9]|$)''',
+  '''ghp_abcdefghijklmnopqrstuvwxyz0123([^A-Za-z0-9]|$)''',
+  '''ghp_abcdefghijklmnopqrstuvwxyz012345([^A-Za-z0-9]|$)''',
+  '''ghp_123456789012345678901234567890123456([^A-Za-z0-9]|$)''',
+  # tests/test_audit_privacy.py 里拼出的假 token：
+  # "ghp_" + "A" * 36 / "Y" * 40 / "Z" * 40（字面量或拼接均覆盖）
+  '''ghp_[AYZ]{36,}''',
+  # tests/test_netsafe_redaction.py、tests/test_redaction_output_boundaries.py
+  # 里的假 GitHub token 字面量（36 位 a-z0-9 顺序串，无真实效力）
+  '''ghp_abcdefghijklmnopqrstuvwxyz012345''',
+  # tests/test_netsafe_redaction.py 里的 URL 编码版假 token
+  '''ghp_%2561bcdefghijklmnopqrstuvwxyz012345''',
+  # tests/test_audit_privacy.py 里的假凭据字段值
+  '''fixture-(api-key|access-key|client-secret)-value-123456''',
+  # tests/test_nodes_parse_boundaries.py、test_nodes_parse_opaque_quarantine.py
+  # 里的示例 UUID（RFC 4122 文档示例值）
+  '''123e4567-e89b-12d3-a456-426614174000''',
+  # tests/test_audit_privacy.py 安全样例里的 62 位顺序字母数字串
+  '''abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789''',
+  # tests/test_audit_privacy.py 高熵 Bearer / URL-safe 假 token
+  '''A7xP2mQ9vL4cN8rT1yK6bD3''',
+  '''Az9_Ab7-CD4_ef6-Gh2_Ij8-Kl5_Mn3-Pq1_Rs0''',
+  # tests/test_netsafe_redaction.py、test_redaction_output_boundaries.py
+  # 里的假 URL token（顺序字母串）
+  '''aB3dE5gH7jK9mN2pQ4rT6vW8xY0zC1''',
+  '''AbCdEfGhIjKlMnOpQrStUvWx1''',
+  '''AbCdEfGhIjKlMnOpQrStUvWxYz''',
+  # tests/test_netsafe_redaction.py 里的 JWT 形状假值
+  '''eyJhbGciOiJIUzI1NiJ9\.eyJzdWIiOiIxMjM0NTY3ODkwIn0\.signatureSECRET123456''',
+  # tests/test_redaction_output_boundaries.py 里的假 Slack token
+  '''xoxb-not-a-real-test-fixture''',
+  # audit_privacy.py 自测里的假 URL query token（token= 后 18 位顺序串）
+  '''token=abcdefgh12345678''',
+  # .github/workflows/daily.yml 里 mihomo 缓存 key 的 SHA-256 摘要：
+  # 校验和不是凭据。按 mihomo-v<版本>-<64 位 hex> 形放行，版本升级换
+  # 摘要后仍适用。
+  '''mihomo-v[0-9.]+-[0-9a-f]{64}''',
+]
