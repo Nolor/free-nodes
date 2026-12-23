@@ -570,12 +570,12 @@ body{background:var(--bg)}
 .hero .brand .logo svg{width:28px;height:28px;display:block}
 .hero h1{font-size:36px;line-height:1}
 .hero .tag{font-size:13px;letter-spacing:1px}
-.hero .vp-main{margin-top:14px;font-size:21px;line-height:1.28;white-space:nowrap}
-.hero .badges{margin-top:14px}
-.hero .hb{font-size:12.5px;font-weight:600;padding:7px 12px;background:#faf9f5;border:1px solid #e6dfd8}
-.hero .vp-sub{margin:0 0 0 auto;font-size:12.5px;color:#8a8578;white-space:nowrap}
-.hero .head-hint{margin-top:12px;font-size:11.5px;line-height:1.55;white-space:nowrap}
-@media(max-width:379px){.hero{padding:14px 16px 12px}.hero h1{font-size:32px}.hero .tag{font-size:11px}.hero .vp-main{font-size:19px}.hero .head-hint{font-size:11px}}
+.hero .vp-main{margin-top:14px;font-size:clamp(17px,5.4vw,21px);line-height:1.28}
+.hero .badges{margin-top:14px;row-gap:6px}
+.hero .hb{font-size:clamp(11px,3.2vw,12.5px);font-weight:600;padding:7px 10px;background:#faf9f5;border:1px solid #e6dfd8;max-width:100%}
+.hero .vp-sub{margin:0 0 0 auto;font-size:clamp(11px,3.2vw,12.5px);color:#8a8578;text-align:right}
+.hero .head-hint{margin-top:12px;font-size:clamp(11px,3vw,11.5px);line-height:1.55}
+@media(max-width:379px){.hero{padding:14px 16px 12px}.hero h1{font-size:32px}.hero .tag{font-size:11px}}
 @media(prefers-color-scheme:dark){.hero{--hero-bg:#252320}.hero .hb{background:#1f1e1b;border-color:#35322c}.hero .vp-sub{color:#a09d96}}
 
 /* ═══ 2026-12-24 指南页改版定版（紧凑13px+官方图标+FAQ5问核查修订）═══ */
