@@ -1,0 +1,231 @@
+{
+ "schema": 2,
+ "updated": "2026-12-24 03:01",
+ "formats": [
+  "clash",
+  "singbox",
+  "uri",
+  "b64"
+ ],
+ "groups": [
+  {
+   "key": "all",
+   "label": "全部节点",
+   "count": 18201,
+   "files": {
+    "clash": {
+     "file": "all.yaml",
+     "verified": 18201
+    },
+    "singbox": {
+     "file": "all.json",
+     "verified": 18201
+    },
+    "uri": {
+     "file": "all.txt",
+     "verified": 18201
+    },
+    "b64": {
+     "file": "all.b64",
+     "verified": 18201
+    }
+   }
+  },
+  {
+   "key": "best",
+   "label": "优选（本轮通过，不在连续失败中）",
+   "count": 200,
+   "files": {
+    "clash": {
+     "file": "best.yaml",
+     "verified": 200
+    },
+    "singbox": {
+     "file": "best.json",
+     "verified": 200
+    },
+    "uri": {
+     "file": "best.txt",
+     "verified": 200
+    },
+    "b64": {
+     "file": "best.b64",
+     "verified": 200
+    }
+   }
+  },
+  {
+   "key": "verified",
+   "label": "验证通过（稳定 + 本轮通过）",
+   "count": 0,
+   "note": "无符合条件的节点"
+  },
+  {
+   "key": "stable",
+   "label": "稳定（测过 ≥3 次、成功率 ≥80%）",
+   "count": 0,
+   "note": "无符合条件的节点"
+  },
+  {
+   "key": "lowlat",
+   "label": "低延迟（≤300ms）",
+   "count": 0,
+   "note": "无符合条件的节点"
+  },
+  {
+   "key": "fast",
+   "label": "高速（≥1000KB/s）",
+   "count": 0,
+   "note": "无符合条件的节点"
+  },
+  {
+   "key": "hk",
+   "label": "香港",
+   "count": 0,
+   "note": "无符合条件的节点"
+  },
+  {
+   "key": "tw",
+   "label": "中国台湾",
+   "count": 1,
+   "files": {
+    "clash": {
+     "file": "tw.yaml",
+     "verified": 1
+    },
+    "singbox": {
+     "file": "tw.json",
+     "verified": 1
+    },
+    "uri": {
+     "file": "tw.txt",
+     "verified": 1
+    },
+    "b64": {
+     "file": "tw.b64",
+     "verified": 1
+    }
+   }
+  },
+  {
+   "key": "jp",
+   "label": "日本",
+   "count": 13,
+   "files": {
+    "clash": {
+     "file": "jp.yaml",
+     "verified": 13
+    },
+    "singbox": {
+     "file": "jp.json",
+     "verified": 13
+    },
+    "uri": {
+     "file": "jp.txt",
+     "verified": 13
+    },
+    "b64": {
+     "file": "jp.b64",
+     "verified": 13
+    }
+   }
+  },
+  {
+   "key": "sg",
+   "label": "新加坡",
+   "count": 11,
+   "files": {
+    "clash": {
+     "file": "sg.yaml",
+     "verified": 11
+    },
+    "singbox": {
+     "file": "sg.json",
+     "verified": 11
+    },
+    "uri": {
+     "file": "sg.txt",
+     "verified": 11
+    },
+    "b64": {
+     "file": "sg.b64",
+     "verified": 11
+    }
+   }
+  },
+  {
+   "key": "us",
+   "label": "美国",
+   "count": 88,
+   "files": {
+    "clash": {
+     "file": "us.yaml",
+     "verified": 88
+    },
+    "singbox": {
+     "file": "us.json",
+     "verified": 88
+    },
+    "uri": {
+     "file": "us.txt",
+     "verified": 88
+    },
+    "b64": {
+     "file": "us.b64",
+     "verified": 88
+    }
+   }
+  },
+  {
+   "key": "kr",
+   "label": "韩国",
+   "count": 3,
+   "files": {
+    "clash": {
+     "file": "kr.yaml",
+     "verified": 3
+    },
+    "singbox": {
+     "file": "kr.json",
+     "verified": 3
+    },
+    "uri": {
+     "file": "kr.txt",
+     "verified": 3
+    },
+    "b64": {
+     "file": "kr.b64",
+     "verified": 3
+    }
+   }
+  },
+  {
+   "key": "eu",
+   "label": "欧洲",
+   "count": 71,
+   "files": {
+    "clash": {
+     "file": "eu.yaml",
+     "verified": 71
+    },
+    "singbox": {
+     "file": "eu.json",
+     "verified": 71
+    },
+    "uri": {
+     "file": "eu.txt",
+     "verified": 71
+    },
+    "b64": {
+     "file": "eu.b64",
+     "verified": 71
+    }
+   }
+  }
+ ],
+ "failed": [],
+ "not_implemented": {
+  "streaming": "需要流媒体解锁检测，P6 未实现",
+  "ai": "需要 AI 服务可用性检测，P6 未实现"
+ }
+}

@@ -1,0 +1,182 @@
+{
+  "schema_version": 2,
+  "build_id": "20261224T0301-7bb4fb59ca",
+  "generated_at": "2026-12-24T03:01:27+08:00",
+  "timezone": "Asia/Shanghai (+08:00)",
+  "data_basis_ts": 1798052460,
+  "counts": {
+    "nodes_total": 18201,
+    "dedup": 18201,
+    "tested": 1200,
+    "real_ok": 206,
+    "real_ok_pct": 17.2,
+    "groups": {
+      "all": 18201,
+      "best": 200,
+      "verified": 0,
+      "stable": 0,
+      "lowlat": 0,
+      "fast": 0,
+      "hk": 0,
+      "tw": 1,
+      "jp": 13,
+      "sg": 11,
+      "us": 88,
+      "kr": 3,
+      "eu": 71
+    },
+    "picks": {
+      "stable": 0,
+      "lowlat": 0,
+      "fast": 0,
+      "best": 200,
+      "verified": 0
+    }
+  },
+  "artifacts": {
+    "index_html": {
+      "path": "index.html",
+      "desc": "内嵌 DATA 的页面",
+      "sha256": "1b2298ebe0097d739c85ee3dd8b30b83acae81dc97a1e81051728e72c5a4ec68",
+      "bytes": 99359,
+      "updated_raw": "12-24 02:51",
+      "updated_ts": 1798051860
+    },
+    "nodes": {
+      "path": "data/nodes.json",
+      "desc": "节点库",
+      "sha256": "408cfad74485f7f75c41c35b9cbedc1d7d928942ff272bb48ad533da42b73f81",
+      "bytes": 4101116,
+      "updated_raw": "12-24 02:51",
+      "updated_ts": 1798051860
+    },
+    "nodecheck": {
+      "path": "data/nodecheck.json",
+      "desc": "真握手检测",
+      "sha256": "b908301d532fe90ad8a65dd212c66167df9fd7d84633f7b71a2b134e049d4188",
+      "bytes": 154164,
+      "updated_raw": "2026-12-24 03:01",
+      "updated_ts": 1798052460
+    },
+    "scores": {
+      "path": "data/node_scores.json",
+      "desc": "源评分与标签",
+      "sha256": "d741269442954597f64c79d3777c5b30ba89d474ebc1420d9df7e3fad7bfb128",
+      "bytes": 251851,
+      "updated_raw": "2026-12-24 03:01",
+      "updated_ts": 1798052460
+    },
+    "picks": {
+      "path": "data/picks.json",
+      "desc": "四类优选榜单",
+      "sha256": "300c0e09c5fd25c9c077e6a36b11243a5403247397f647f343cb813e928e261b",
+      "bytes": 57855,
+      "updated_raw": "2026-12-24 03:01",
+      "updated_ts": 1798052460
+    },
+    "subscriptions": {
+      "path": "data/subscriptions.json",
+      "desc": "多格式订阅清单",
+      "sha256": "683e293714fd6930e756ac3d1a2f1e4011c966ff35c0fdffec32742ed9d0e370",
+      "bytes": 3715,
+      "updated_raw": "2026-12-24 03:01",
+      "updated_ts": 1798052460
+    },
+    "status": {
+      "path": "data/status.json",
+      "desc": "源抓取状态",
+      "sha256": "17ea929b9224659c27ec9403f1b47aa3ddb53f50fd6d2cecdecd5da8ef7cf058",
+      "bytes": 2630,
+      "updated_raw": "12-24 02:51",
+      "updated_ts": 1798051860
+    },
+    "governance": {
+      "path": "data/source_governance.json",
+      "desc": "来源治理",
+      "sha256": "2733053e12f3b4c50e5d3106bdcef596e8e948d2b8a5170fb7c164f32bdbb49a",
+      "bytes": 71376,
+      "updated_raw": "2026-12-24 03:01",
+      "updated_ts": 1798052460
+    },
+    "trend": {
+      "path": "data/trend.json",
+      "desc": "日趋势",
+      "sha256": "53219fa6e37af8ddf1b62fa1f4210e84c6259f126bb02273f98768bbb55d7a6e",
+      "bytes": 1828,
+      "updated_raw": "2026-12-24 03:01",
+      "updated_ts": 1798052460
+    },
+    "degraded": {
+      "path": "data/degraded.json",
+      "desc": "降级标记（P1）",
+      "sha256": "ac4dad738911726a16654af9ecb4dc7abddd1df405646e9cc59c891488a6e890",
+      "bytes": 162,
+      "updated_raw": "2026-12-24 03:01",
+      "updated_ts": 1798052460
+    },
+    "health": {
+      "path": "data/health.json",
+      "desc": "健康状态（含降级标记）",
+      "sha256": "5d825ca2808a6b01379826b33ece0200c86df4e526ef5d2fefeb57b3bd120334",
+      "bytes": 11372,
+      "updated_raw": null,
+      "updated_ts": null
+    },
+    "audit_report": {
+      "path": "data/audit_report.json",
+      "desc": "脱敏审计报告",
+      "sha256": "263f00fd4da693133b13430cf59c9c858b582f2c7c9601090ea18159f6678692",
+      "bytes": 60,
+      "updated_raw": "2026-12-24 03:01",
+      "updated_ts": 1798052460
+    }
+  },
+  "pipeline": {
+    "run_id": "51411493395",
+    "started_at": "2026-12-24T02:51:08+08:00",
+    "stages_ok": [
+      "collect",
+      "detect",
+      "governance",
+      "picks",
+      "render",
+      "score",
+      "subs"
+    ],
+    "stage_count": 7,
+    "expected_stages": [
+      "collect",
+      "detect",
+      "score",
+      "governance",
+      "picks",
+      "subs",
+      "render"
+    ],
+    "complete": true,
+    "errors": []
+  },
+  "compatibility": {
+    "note": "订阅路径、文件名与四种格式保持不变；manifest 只做校验，不改任何产物。",
+    "formats": [
+      "clash",
+      "singbox",
+      "uri",
+      "b64"
+    ],
+    "groups_inherit": [
+      "all",
+      "best",
+      "stable",
+      "lowlat",
+      "fast",
+      "hk",
+      "tw",
+      "jp",
+      "sg",
+      "us",
+      "kr",
+      "eu"
+    ]
+  }
+}
