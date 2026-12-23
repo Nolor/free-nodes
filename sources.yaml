@@ -22,7 +22,7 @@
 # 由 collector.py 每轮写入 data/sources_stats.json，避免提交时大面积 diff。
 # ─────────────────────────────────────────────────────────────────────
 version: 1
-updated: "2026-12-02"
+updated: "2026-12-24"
 
 # ── 来源质量分与自动停用（P7，governance.py 实现，只读本配置）─────────
 #   ewma_alpha: 质量分 EWMA 平滑系数。新分 = (1-alpha)×旧分 + alpha×本轮分，
@@ -73,7 +73,7 @@ sources:
       tag: 推荐 · 只含可连节点
       note: 只留连得上的，成功率高
       ok: [Clash]
-      no: [v2rayNG]
+      "no": [v2rayNG]
       freq: 每日更新
     note: 上游会先自测再发布，是「少而可用」路线；页面地址走作者 CDN，raw 只作镜像。
 
@@ -91,7 +91,7 @@ sources:
       tag: 带规则分流
       note: 自带分流规则，开箱即用
       ok: [Clash]
-      no: []
+      "no": []
       freq: 6 小时更新
       cn: true
     note: 站点无开源仓库、无许可证声明；国内直连常不通，需代理才能更新。
@@ -111,7 +111,7 @@ sources:
       tag: 全量节点
       note: 含未测速节点，量最大
       ok: [Clash]
-      no: []
+      "no": []
       freq: 每日更新
     note: 2026-12-02 用户决定停用（只保留可连版）：与 ermao-clash-reachable 同仓库不同文件，地址级比对可连版 230 个唯一地址 100% 被本源包含，页面同名易混且重复计数；保留登记防止重复接入，恢复只需把 enabled 改回 true。
 
@@ -130,7 +130,7 @@ sources:
       tag: 超大合集
       note: 2000 条以上，最全也最杂
       ok: [Clash]
-      no: []
+      "no": []
       freq: 每日更新
     note: 仓库无 LICENSE；含少量回环地址（127.0.0.53），已在解析层过滤。
 
@@ -149,7 +149,7 @@ sources:
       tag: 多源合并
       note: 几个日更仓库合成，已去重
       ok: [Clash]
-      no: []
+      "no": []
       freq: 每日更新
     note: 该仓库有多个近义文件（merged.yaml / clashnode.yaml / freeclashnode.yaml），只取 clashmeta.yaml 其一，避免自我重复。2026-12-14 停用：内容 161 小时（约 6.7 天）未更新，超过五天线。2026-12-17 恢复启用：上游 12-15、12-16 已恢复日更，核对重叠 46.4%、独立新增 589，用户批准，先观察一轮 effective 与可用率。
 
@@ -167,7 +167,7 @@ sources:
       tag: 五级验证 · 量大
       note: 上游自测五轮再发布，量最大
       ok: [Clash]
-      no: []
+      "no": []
       freq: 每小时更新
     note: 2026-12-02 审核通过：解析 1885 条、唯一 1074，协议+地址口径独立新增 451 条（74%）；数据文件最近提交 2026-12-02 09:26，每小时更新；同批 sing-box/v2ray 三件套只接 clash 一份。
 
@@ -185,7 +185,7 @@ sources:
       tag: 真测精选 · 量小求稳
       note: 海外真测 + 海内可达的精选
       ok: [Clash]
-      no: []
+      "no": []
       freq: 每 6 小时更新
     note: 2026-12-02 审核通过：解析 38 条、独立新增 14 条（37%）；量小但独立度高、真测精选；数据文件最近提交 2026-12-01 10:40，约每天更新 1-2 次；同仓库 global.yaml 是 verified 的超集，只接 verified 一份。
 
@@ -205,7 +205,7 @@ sources:
       tag: 推荐 · 精选稳定
       note: 量少质高，失效慢
       ok: [v2rayNG, 小火箭]
-      no: [Clash]
+      "no": [Clash]
       freq: 6 小时更新
     note: 主文件 sub 仅约 2 KB（十几条），偏「精选」而非铺量；仓库无 LICENSE。
 
@@ -224,7 +224,7 @@ sources:
       tag: 每日抓取
       note: 每天抓全网机场并测连通
       ok: [v2rayNG, 小火箭]
-      no: [Clash]
+      "no": [Clash]
       freq: 每日更新
     note: 与 Clash 版同源同批节点，只是编码不同；两卡片并存是为了客户端适配，不是两份独立库存。
 
@@ -243,7 +243,7 @@ sources:
       tag: 全量最大
       note: 几千条，最多也最杂
       ok: [v2rayNG, 小火箭, Hiddify]
-      no: [Clash]
+      "no": [Clash]
       freq: 每日更新
     note: 单源占比过高（曾达库内 84%），是「铺量」路线的主要来源；含部分推广命名节点。
 
@@ -262,7 +262,7 @@ sources:
       tag: 老牌仓库
       note: 每小时更新一次
       ok: [v2rayNG, 小火箭]
-      no: [Clash]
+      "no": [Clash]
       freq: 每小时更新
     note: 原仓库 aiboboxx/v2rayfree 已迁移到 free-nodes/v2rayfree（README 与数据文件字节数完全一致），旧地址 301，已改用新地址。2026-12-14 停用：内容 151 小时（约 6.3 天）未更新，超过五天线，且 effective 仅 2、重复率 70.5%；上游恢复更新后再启用。
 
@@ -281,7 +281,7 @@ sources:
       tag: 每日分享
       note: 节点和机场一起发
       ok: [v2rayNG, 小火箭]
-      no: [Clash]
+      "no": [Clash]
       freq: 每日更新
     note: 同仓库另有 c.yaml（Clash 版），未接入，避免同源重复计数。
 
@@ -301,7 +301,7 @@ sources:
       tag: 多协议合集
       note: 近 4000 条，含 ss / vless / vmess
       ok: [v2rayNG, 小火箭]
-      no: [Clash]
+      "no": [Clash]
       freq: 每日更新
     note: >-
       审核：解析 3969 条、唯一 3848，与现有全源指纹并集比对后**真正新增 1764 条（46%）**，
@@ -321,7 +321,7 @@ sources:
       tag: 真实出口验证
       note: 上游宣称真实出口验证
       ok: [v2rayNG, 小火箭]
-      no: [Clash]
+      "no": [Clash]
       freq: 每 3 小时更新
     note: 2026-12-02 审核通过：解析 313 条、独立新增 181 条（60%）；数据文件最近提交 2026-12-02 09:43，每 3 小时更新；同仓库 best.txt 是 verified 的子集，只接 verified。
 
@@ -339,7 +339,7 @@ sources:
       tag: 多源聚合
       note: 9 个公开源聚合去重
       ok: [v2rayNG, 小火箭]
-      no: [Clash]
+      "no": [Clash]
       freq: 每日更新
     note: 2026-12-02 审核通过：解析 863 条、唯一 802，独立新增 536 条（67%）；数据文件最近提交 2026-12-01 10:37，11-28/29/30 与 12-01 均有提交，约每天更新 1-2 次（12-01 清单误记为 11-18 已纠正）；无许可证；同仓库 v2ray.txt 与 base64.txt 同一批，只接一份。
 
@@ -357,7 +357,7 @@ sources:
       tag: Xray 真测
       note: Go 重写，内嵌 Xray 真测
       ok: [v2rayNG, 小火箭]
-      no: [Clash]
+      "no": [Clash]
       freq: 每小时更新
     note: 2026-12-02 审核通过：解析 755 条、独立新增 513 条（83%）；数据文件最近提交 2026-12-01 23:50，每小时更新；按国家/协议分块文件只接 AllConfigsSub 一份。
 
@@ -376,7 +376,7 @@ sources:
       tag: 精选聚合
       note: 一千二百条精选链接，协议齐全
       ok: [v2rayNG, 小火箭]
-      no: [Clash]
+      "no": [Clash]
       freq: 6 小时更新
     note: 2026-12-14 按源治理规矩验证通过后接入（用户定验证通过直接加）：output/easy_proxy_nodes.txt 自述每 6 小时更新（最后提交 2026-12-13 05:56 UTC），1210 条 URI、与现有池重复率 33.9%、独有 787，节点名无凭据命中。仓库自述有 SingBox 订阅但 output 里实际只有 txt URI 列表、无 singbox JSON；全量 nodes.txt 6945 条量太大，只接精选版。
 
@@ -432,7 +432,7 @@ sources:
       tag: 带规则 · 与 Clash 同源
       note: 配置有效、节点可用，但只有一个 radarhub.top 地址、无官方镜像，国内直连可能下载失败；建议挂代理更新，或改用 awesome-vpn 的 jsDelivr 推荐链接导入
       ok: [sing-box, Hiddify]
-      no: [Clash]
+      "no": [Clash]
       freq: 6 小时更新
       cn: true
     note: 与 radarhub-clash 同一份节点、不同封装。二者在「独立节点比例」上算一个来源。2026-12-14 核查：无官方镜像，国内直连下载常失败，保留不停用，卡片已加提示。
@@ -452,7 +452,7 @@ sources:
       tag: 带规则 · 半小时构建
       note: 配置被新版 sing-box 拒（uTLS 指纹 unsafe），2026-12-14 停用待上游修
       ok: [sing-box, Hiddify]
-      no: [Clash]
+      "no": [Clash]
       freq: 30 分钟更新
     note: 仓库仅 8 星但构建频率高；无 LICENSE，配置里含规则集，属「可用但无背书」。2026-12-14 停用：五版配置均被 sing-box 1.14 校验拒绝（uTLS fingerprint：unsafe 等），上游 issue #1 自 2026-11-10 无回复；纳入每 3 天例行检查，上游修好（配置能被新版 sing-box 解析）再议恢复。
 
@@ -471,7 +471,7 @@ sources:
       tag: 每日聚合
       note: 每天重抓一遍，量不多；sing-box 导入请用详情里的 jsDelivr 推荐链接，主地址国内可能打不开
       ok: [sing-box, Hiddify]
-      no: [Clash]
+      "no": [Clash]
       freq: 每日更新
     note: 仓库另有 config/node_ledger.json（节点台账），可作为后续「来源可追溯」的参考实现。
 
@@ -489,7 +489,7 @@ sources:
       tag: 独立小源 · URI 订阅
       note: 十几条 vless 链接串，几乎不撞车；sing-box App 导不了，用 Hiddify/v2rayNG
       ok: [Hiddify, v2rayNG]
-      no: [sing-box, Clash]
+      "no": [sing-box, Clash]
       freq: 每日更新
     note: 体量很小但独立度高；2026-12-02 实测 sub.txt 为纯 URI 列表（# 注释头 + hysteria2:// 行），format 由 sing-box 改为 v2ray-plain；解析正常（health 18 条/17 可用）。2026-12-14 自 singbox 组移至 v2ray 组：官方明说订阅给 Happ/v2rayNG/Hiddify/Incy，无 sing-box 配置版，原 ok 标注误标。
 
@@ -508,7 +508,7 @@ sources:
       tag: 每日聚合
       note: 节点以 http/socks 为主，vmess/vless 等较少；导入请用详情里的 jsDelivr 推荐链接
       ok: [sing-box, Hiddify]
-      no: [Clash]
+      "no": [Clash]
       freq: 每日更新
     note: 2026-12-14 按源治理规矩验证通过后接入（用户定验证通过直接加）：singBox.json 每日更新（最后提交 2026-12-13 03:19 UTC），158 节点、与现有池重复率 21.6%、独有 87，sing-box 1.14.9 check 通过，节点名无凭据命中；无许可证。官方另有 gh-proxy.com 备用地址。
 
@@ -527,7 +527,7 @@ sources:
       tag: 每日聚合 · 量大
       note: 一千多节点，协议齐全；导入请用详情里的 jsDelivr 推荐链接
       ok: [sing-box, Hiddify]
-      no: [Clash]
+      "no": [Clash]
       freq: 每日更新
     note: 2026-12-14 按源治理规矩验证通过后接入（用户定验证通过直接加）：sub/sing-box.yml 扩展名是 yml、内容是 sing-box JSON，每日更新（最后提交 2026-12-13 17:50 UTC），1316 节点、与现有池重复率 72.1%（偏高，未过 80% 线）、独有 258，sing-box 1.14.9 check 通过，节点名无凭据命中；无许可证。同仓 sub/mihomo.yml 的 Clash 版 YAML 坏、mihomo 校验失败，不接。
 
@@ -547,13 +547,13 @@ sources:
       tag: 每日聚合 · 量大
       note: 四千余节点，协议齐全；导入请用详情里的 jsDelivr 推荐链接
       ok: [sing-box, Hiddify]
-      no: [Clash]
+      "no": [Clash]
       freq: 6 小时更新
     note: 2026-12-24 screen 实测后接入（用户批准）：sakha1370/OpenRay 的 output/converted/all_valid_proxies_singbox_config.json，为完整 sing-box 配置（含 dns/inbounds/route），声明 4613 条、解析 4021（http/socks 杂协议 577 条采集器自动拒）、独立新增 1342、地址重叠 47.4%、云机直出 TCP 可连抽样 84.0%，预计可用新增约 1127 条；约 6 小时一提交。无许可证声明，伊朗向项目；txt 版含杂协议不接，只接 sing-box 版。
 
   # ── 候选：已审核、暂不启用（enabled:false 不进采集也不上页面）──────
   # 保留在册是为了让「为什么不接」有据可查，避免下一轮重复调研。
-  # 结论对应的数据见 data/screening.json 与 docs/P2-screening.md。
+  # 结论见各候选条目的 note（审核记录未单独落盘）。
   - id: cand-nomorewalls-derivative
     name: AutoMergePublicNodes
     group: v2ray
