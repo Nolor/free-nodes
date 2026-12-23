@@ -180,6 +180,11 @@ def _decode_b64(s):
 
 def audit_text(text, rel):
     """返回命中项列表 [(类型, 已隐藏)]，绝不把秘密片段带出扫描器。"""
+    # 内嵌图片（客户端官方图标）是公开图片数据,base64 段会被高熵规则
+    # 误报成令牌（2026-12-24 图标内嵌后 367 处命中拦下发布）。
+    # 只剥 data:image 的载荷,其余文本照常全扫,不放宽任何规则。
+    text = re.sub(r"data:image/[A-Za-z0-9.+-]+;base64,[A-Za-z0-9+/=]+",
+                  "data:image", text)
     hits = []
     for m in URI_RE.finditer(text):
         hits.append(("节点URI", REDACTED))
