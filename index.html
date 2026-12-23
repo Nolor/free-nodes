@@ -123,9 +123,6 @@ header{padding:16px 2px 10px}
   /* 降级 badge 窄屏换行时左对齐独占一行，不与 meta 文字形成锯齿右缘 */
   .degraded-badge{margin-left:0}
 }
-
-/* ── 协议分组 ── */
-.group{margin-bottom:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:4px 14px 10px;scroll-margin-top:72px}
 .g-head{display:flex;align-items:center;gap:8px;padding:8px 2px;color:var(--ink);min-height:52px}
 @media (max-width:559px){.g-head{gap:6px}}
 
@@ -265,10 +262,6 @@ header{padding:16px 2px 10px}
 /* 首屏入场：主体先动，次级随后；交错跨度 200ms，不超过 500ms 上限。
    只在首次加载播一次（html.entered 后不再重播），切 tab 只播 pageIn */
 html:not(.entered) header{animation:rise var(--t-card) var(--e-out) both}
-html:not(.entered) #groups .group{animation:rise var(--t-card) var(--e-out) both}
-html:not(.entered) #groups .group:nth-child(1){animation-delay:.12s}
-html:not(.entered) #groups .group:nth-child(2){animation-delay:.16s}
-html:not(.entered) #groups .group:nth-child(3){animation-delay:.2s}
 html:not(.entered) .foot-disc{animation:rise var(--t-card) var(--e-out) .24s both}
 /* 详情弹层内：信息行在弹层过半后按 20–40ms 交错入场 */
 .overlay.show .dm-card .dm-row{animation:rise var(--t-card) var(--e-out) both}
