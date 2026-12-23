@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-24 06:01",
- "total": 1347,
+ "updated": "2026-12-24 06:40",
+ "total": 1363,
  "by_reason": {
   "不支持的协议类型": 343,
-  "非公网地址（回环/私有/保留网段）": 33,
+  "非公网地址（回环/私有/保留网段）": 32,
   "明文代理（流量与凭据均可被链路上任何人读取）": 581,
-  "凭据不是合法 UUID（vmess/vless 无法握手）": 353,
+  "凭据不是合法 UUID（vmess/vless 无法握手）": 369,
   "条目结构异常（不是对象或字段类型不对）": 35,
-  "缺少地址或端口": 2
+  "缺少地址或端口": 3
  },
  "sources": [
   {
@@ -38,11 +38,12 @@
   },
   {
    "src": "v2ray-configs",
-   "count": 96,
+   "count": 113,
    "by_reason": {
     "条目结构异常（不是对象或字段类型不对）": 28,
-    "凭据不是合法 UUID（vmess/vless 无法握手）": 66,
-    "非公网地址（回环/私有/保留网段）": 2
+    "凭据不是合法 UUID（vmess/vless 无法握手）": 83,
+    "缺少地址或端口": 1,
+    "非公网地址（回环/私有/保留网段）": 1
    }
   },
   {
@@ -122,13 +123,6 @@
    "by_reason": {
     "条目结构异常（不是对象或字段类型不对）": 1,
     "非公网地址（回环/私有/保留网段）": 1
-   }
-  },
-  {
-   "src": "FreeHarbor·verified",
-   "count": 1,
-   "by_reason": {
-    "凭据不是合法 UUID（vmess/vless 无法握手）": 1
    }
   },
   {
@@ -276,6 +270,51 @@
    "src": "尔毛子·可连Clash"
   },
   {
+   "kind": "uri",
+   "type": "# 📥 subscription link: https",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "ALIILAPRO"
+  },
+  {
+   "kind": "node",
+   "type": "vmess",
+   "name": "❤ ALIILAPRO (ALI.B) Official Config",
+   "server": "https://github.com/aliilapro/v2rayng-config",
+   "port": 443,
+   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
+   "src": "ALIILAPRO"
+  },
+  {
+   "kind": "node",
+   "type": "vmess",
+   "name": "🕒 Last Update: 2026-12-24 - 00:42 (IR-🇮🇷",
+   "server": "time.ir",
+   "port": 443,
+   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
+   "src": "ALIILAPRO"
+  },
+  {
+   "kind": "node",
+   "type": "vmess",
+   "name": "HK 🇭🇰 | @Raydikalx | 85A6BE",
+   "server": "0:0:0:0:0:ffff:8d0b:9561",
+   "port": 666,
+   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
+   "src": "ALIILAPRO"
+  },
+  {
+   "kind": "node",
+   "type": "vmess",
+   "name": "US 🇺🇸 | @Raydikalx | 61155A",
+   "server": "104.19.174.68",
+   "port": 8080,
+   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
+   "src": "ALIILAPRO"
+  },
+  {
    "kind": "clash",
    "type": "vmess",
    "name": "其他 092",
@@ -319,15 +358,6 @@
    "port": 83,
    "reason": "非公网地址（回环/私有/保留网段）",
    "src": "anaer"
-  },
-  {
-   "kind": "node",
-   "type": "vless",
-   "name": "RU-VLESS-847ms-772",
-   "server": "138.16.185.27",
-   "port": 443,
-   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
-   "src": "FreeHarbor·verified"
   },
   {
    "kind": "node",
@@ -376,33 +406,6 @@
   },
   {
    "kind": "uri",
-   "type": "#support-url: https",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "v2go"
-  },
-  {
-   "kind": "uri",
-   "type": "#profile-web-page-url: https",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "v2go"
-  },
-  {
-   "kind": "node",
-   "type": "ss",
-   "name": "v2go | 🇳🇱 NL | SS | 136",
-   "server": "",
-   "port": 0,
-   "reason": "缺少地址或端口",
-   "src": "v2go"
-  },
-  {
-   "kind": "uri",
    "type": "#profile-web-page-url: https",
    "name": "",
    "server": "",
@@ -445,69 +448,6 @@
    "port": 0,
    "reason": "条目结构异常（不是对象或字段类型不对）",
    "src": "v2ray-configs"
-  },
-  {
-   "kind": "uri",
-   "type": "# https",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "Morpheus·lite"
-  },
-  {
-   "kind": "node",
-   "type": "trojan",
-   "name": "🔄",
-   "server": "127.0.0.1",
-   "port": 1080,
-   "reason": "非公网地址（回环/私有/保留网段）",
-   "src": "Morpheus·lite"
-  },
-  {
-   "kind": "uri",
-   "type": "# 📥 subscription link: https",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "ALIILAPRO"
-  },
-  {
-   "kind": "node",
-   "type": "vmess",
-   "name": "❤ ALIILAPRO (ALI.B) Official Config",
-   "server": "https://github.com/aliilapro/v2rayng-config",
-   "port": 443,
-   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
-   "src": "ALIILAPRO"
-  },
-  {
-   "kind": "node",
-   "type": "vmess",
-   "name": "🕒 Last Update: 2026-12-24 - 00:12 (IR-🇮🇷",
-   "server": "time.ir",
-   "port": 443,
-   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
-   "src": "ALIILAPRO"
-  },
-  {
-   "kind": "node",
-   "type": "vmess",
-   "name": "HK 🇭🇰 | @Raydikalx | 85A6BE",
-   "server": "0:0:0:0:0:ffff:8d0b:9561",
-   "port": 666,
-   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
-   "src": "ALIILAPRO"
-  },
-  {
-   "kind": "node",
-   "type": "vmess",
-   "name": "US 🇺🇸 | @Raydikalx | 61155A",
-   "server": "104.19.174.68",
-   "port": 8080,
-   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
-   "src": "ALIILAPRO"
   },
   {
    "kind": "uri",
@@ -553,6 +493,51 @@
    "port": 443,
    "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
    "src": "cxddgtb"
+  },
+  {
+   "kind": "uri",
+   "type": "#support-url: https",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "v2go"
+  },
+  {
+   "kind": "uri",
+   "type": "#profile-web-page-url: https",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "v2go"
+  },
+  {
+   "kind": "node",
+   "type": "ss",
+   "name": "v2go | 🇳🇱 NL | SS | 136",
+   "server": "",
+   "port": 0,
+   "reason": "缺少地址或端口",
+   "src": "v2go"
+  },
+  {
+   "kind": "uri",
+   "type": "# https",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "Morpheus·lite"
+  },
+  {
+   "kind": "node",
+   "type": "trojan",
+   "name": "🔄",
+   "server": "127.0.0.1",
+   "port": 1080,
+   "reason": "非公网地址（回环/私有/保留网段）",
+   "src": "Morpheus·lite"
   },
   {
    "kind": "singbox",
