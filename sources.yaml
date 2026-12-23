@@ -398,6 +398,25 @@ sources:
       freq: 每日更新
     note: 2026-12-17 按源治理规矩核对通过后接入（用户批准）：NiREvil/vless 的 sub/cf-for-pattng.txt，547 条（vless 448/vmess 98/trojan 1）、与现池地址重叠 46.7%、独立新增 72 个地址，节点名无凭据命中，抽样 40/40 连通（海外视角），约每日更新。该仓库 clash-meta.yml/singbox.json 两份与现池重叠 95.1% 未接，只接这一份独立批次；547 条只落在 135 个地址上，先观察一轮 effective。
 
+
+  - id: morpheus-lite
+    name: Morpheus·lite
+    group: v2ray
+    url: https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt
+    mirrors:
+      - https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/lite.txt
+    type: aggregator
+    format: v2ray-plain
+    license: MIT
+    priority: 6
+    enabled: true
+    card:
+      tag: 精选 trojan
+      note: 三百条精选 trojan，独立度高、几乎不撞车
+      ok: [v2rayNG, 小火箭]
+      freq: 每日更新
+    note: 2026-12-24 screen 实测后接入（用户批准）：morpheusadam/v2ray-config 的 subs/bundles/lite.txt，300 条全 trojan、解析 299、与现池地址重叠仅 0.7%（真增量）、独立新增 299、云机直出 TCP 可连抽样 77.3%，预计可用新增约 231 条，略低于 screen 250 体量门槛但质量不稀释，用户定作小源接入；同仓 best.txt（2000 条）未测，暂不接。MIT 许可，当天多次提交。
+
   # ── sing-box 系 ─────────────────────────────────────────────────────
   - id: radarhub-singbox
     name: radarhub·singbox
@@ -511,6 +530,26 @@ sources:
       no: [Clash]
       freq: 每日更新
     note: 2026-12-14 按源治理规矩验证通过后接入（用户定验证通过直接加）：sub/sing-box.yml 扩展名是 yml、内容是 sing-box JSON，每日更新（最后提交 2026-12-13 17:50 UTC），1316 节点、与现有池重复率 72.1%（偏高，未过 80% 线）、独有 258，sing-box 1.14.9 check 通过，节点名无凭据命中；无许可证。同仓 sub/mihomo.yml 的 Clash 版 YAML 坏、mihomo 校验失败，不接。
+
+
+  - id: openray-singbox
+    name: OpenRay
+    group: singbox
+    url: https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/converted/all_valid_proxies_singbox_config.json
+    mirrors:
+      - https://cdn.jsdelivr.net/gh/sakha1370/OpenRay@main/output/converted/all_valid_proxies_singbox_config.json
+    type: aggregator
+    format: singbox-json
+    license: null
+    priority: 6
+    enabled: true
+    card:
+      tag: 每日聚合 · 量大
+      note: 四千余节点，协议齐全；导入请用详情里的 jsDelivr 推荐链接
+      ok: [sing-box, Hiddify]
+      no: [Clash]
+      freq: 6 小时更新
+    note: 2026-12-24 screen 实测后接入（用户批准）：sakha1370/OpenRay 的 output/converted/all_valid_proxies_singbox_config.json，为完整 sing-box 配置（含 dns/inbounds/route），声明 4613 条、解析 4021（http/socks 杂协议 577 条采集器自动拒）、独立新增 1342、地址重叠 47.4%、云机直出 TCP 可连抽样 84.0%，预计可用新增约 1127 条；约 6 小时一提交。无许可证声明，伊朗向项目；txt 版含杂协议不接，只接 sing-box 版。
 
   # ── 候选：已审核、暂不启用（enabled:false 不进采集也不上页面）──────
   # 保留在册是为了让「为什么不接」有据可查，避免下一轮重复调研。
