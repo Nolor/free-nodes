@@ -488,6 +488,80 @@ body{background:var(--bg)}
 .sec-card{border-radius:20px;padding:6px 18px}.g-head{border-bottom:1px solid var(--line)}
 .row{padding:16px 2px!important}.rbtn{padding:9px 16px!important;font-size:13.5px!important}
 .r-meta{font-size:12.5px!important;line-height:1.6!important}
+
+/* ═══ 2026-12-24 卡片区改版（B 定版）：tab 胶囊③ + B 卡片 + 详情①，头页/指南不动 ═══ */
+.seg{display:flex;gap:8px;margin:2px 0 12px}
+.seg>button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 0;font-size:15px;border:0;border-radius:999px;background:#efe9de;color:#78716c;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(60,40,20,.08);transition:background var(--t-press) var(--e-out),color var(--t-press) var(--e-out),box-shadow var(--t-press) var(--e-out)}
+.seg>button.on{background:#fff;color:#292524;font-weight:700;box-shadow:0 3px 10px rgba(60,40,20,.16),0 1px 3px rgba(60,40,20,.10)}
+.seg .pill{font-size:11px;font-weight:600;line-height:1;padding:3px 7px;border-radius:999px;background:#e2d9c8;color:#6c6558;font-variant-numeric:tabular-nums}
+.seg .on .pill{background:#f3ddd2;color:#b45a3c}
+.plist2[hidden]{display:none}
+.scard{background:#fff;border-radius:20px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(60,40,20,.06);animation:cardUp .45s cubic-bezier(.32,.72,0,1) both;animation-delay:calc(var(--ri,0)*30ms)}
+.scard.dim{opacity:.75}
+.sc-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0}
+.sc-name{font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:#292524}
+.sc-badge{font-size:12px;padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:2px;background:#f3ddd2;color:#b45a3c;font-weight:600}
+.sc-meta{font-size:12px;color:#8a8178;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
+.sc-acts{display:flex;gap:10px;margin-top:10px}
+.sc-btn{border:0;font-size:15px;border-radius:12px;height:42px;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform var(--t-press) var(--e-out),background var(--t-press) var(--e-out)}
+.sc-btn:active{transform:translateY(1px)}
+.sc-btn svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sc-copy{flex:1.7;background:#d18a6d;color:#fff;font-weight:700}
+.sc-copy:active{background:#c07a5c}
+.sc-copy.copied{background:#7d9b76}
+.sc-qr{flex:1;background:#efe9de;color:#57534e}
+.sc-dt{flex:1;background:#e6eee1;color:#4a6741;font-weight:600}
+@media(hover:hover){.sc-copy:hover{filter:brightness(1.05)}.sc-qr:hover,.sc-dt:hover{filter:brightness(.98)}.seg>button:hover{color:#292524}}
+/* 详情抽屉①：奶油底 + 白卡 + 珊瑚主按钮 + 鼠尾草绿点缀 */
+.overlay{--d-bg:#faf9f5;--d-surface:#fff;--d-ink:#292524;--d-ink-2:#8a8178;--d-btn:#d18a6d;--d-btn-ink:#fff;--d-line:#f0e9db}
+.dmodal{border-radius:26px 26px 0 0}
+.dm-head{border-bottom:0;padding:18px 20px 4px}
+.dm-head .grip{background:#ddd3c2}
+.dm-title{font-size:24px;font-weight:700}
+.dm-sub{font-size:13px;margin-top:5px;font-variant-numeric:tabular-nums}
+.dm-close{width:36px;height:36px;border:0;background:#efe9de;color:#57534e;font-size:15px}
+.dm-body{padding:6px 20px 4px}
+.dm-note{font-size:14px;color:#57534e;margin:8px 0 14px}
+.dm-card{border-radius:18px;padding:6px 16px;box-shadow:0 1px 3px rgba(60,40,20,.06)}
+.dm-row{gap:12px;padding:13px 0}
+.dm-row .k{width:62px;font-size:14px;color:#57534e}
+.dm-row .v{font-size:14px;font-weight:500}
+.dm-row .v.mono{font-size:13px}
+.dm-row .v .sub{font-size:12px;color:#a39a8d}
+.ch-btn{min-height:32px;min-width:0;padding:7px 14px;border:0;background:#e6eee1;color:#4a6741;font-size:13px}
+@media(hover:hover){.ch-btn:hover{background:#dbe7d3}}
+.dm-chip{display:inline-block;background:#e6eee1;color:#4a6741;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;margin:0 6px 4px 0}
+.dm-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7d9b76;margin-right:7px}
+.dm-dot.warn{background:#d9954b}
+.dm-warn{font-size:12px;color:#a39a8d;line-height:1.6;margin:16px 2px 14px}
+.dm-acts{gap:12px;padding:4px 20px calc(20px + env(safe-area-inset-bottom,0px));border-top:0}
+.dm-btn{min-height:50px;border-radius:14px;font-size:16px;font-weight:700}
+.dm-btn.ghost{background:#efe9de;color:#57534e;border-color:transparent;font-weight:500}
+.qr-sheet{border-radius:26px}
+@media(prefers-color-scheme:dark){
+.seg>button{background:#2b2823;color:#a09d96;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.3)}
+.seg>button.on{background:#3a362f;color:#faf9f5;box-shadow:0 3px 10px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.35)}
+.seg .pill{background:#3a362f;color:#a09d96}
+.seg .on .pill{background:rgba(204,120,92,.28);color:#e8a58c}
+.scard{background:#252320;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.sc-name{color:#faf9f5}
+.sc-badge{background:rgba(204,120,92,.24);color:#e8a58c}
+.sc-meta{color:#a09d96}
+.sc-qr{background:#2b2823;color:#d8d2c8}
+.sc-dt{background:rgba(125,155,118,.22);color:#a9c49e}
+.overlay{--d-bg:#201e1b;--d-surface:#2b2823;--d-ink:#faf9f5;--d-ink-2:#a09d96;--d-line:#35322c}
+.dm-head .grip{background:#4a463e}
+.dm-close{background:#2b2823;color:#d8d2c8}
+.dm-note{color:#d8d2c8}
+.dm-card{box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.dm-row .k{color:#d8d2c8}
+.dm-row .v .sub{color:#a09d96}
+.ch-btn{background:rgba(125,155,118,.22);color:#a9c49e}
+.dm-chip{background:rgba(125,155,118,.22);color:#a9c49e}
+.dm-warn{color:#a09d96}
+.dm-btn.ghost{background:#2b2823;color:#d8d2c8}
+}
+@media(prefers-reduced-motion:reduce){.scard{animation:none}}
 </style>
 </head>
 <body>
@@ -914,123 +988,97 @@ const GOVERNANCE = __GOVERNANCE__;
     }
   })();
 
-  /* ── 首页分组与卡片 ── */
+  /* ── 首页：协议 tab（胶囊③）+ B 卡片（2026-12-24 定版）── */
   const groupsEl = document.getElementById('groups');
-  const frag = document.createDocumentFragment();
+  const TAB_NAME = {clash:'Clash', v2ray:'V2Ray', singbox:'Sing-box'};
+  const seg = document.createElement('div');
+  seg.className='seg'; seg.setAttribute('role','tablist'); seg.setAttribute('aria-label','协议分组');
+  const panels=[];
   DATA.groups.forEach((g, gi) => {
     const cls = GROUP_CLASS[gi] || 'clash';
-    /* 组内按综合评级排序（流水线 grade_score），同分比新鲜度；排序口径写在分组头上 */
     const items = g.items.slice().sort((a,b)=>
       ((b.grade_score||0)-(a.grade_score||0)) || ((a.age_h??999)-(b.age_h??999)));
-    const sec = document.createElement('section');
-    sec.className = 'group '+cls;
-    sec.id = 'group-'+cls;
-    const head = document.createElement('div');
-    head.className='g-head '+cls;
-    head.innerHTML = '<span class="g-name"><span class="g-dot"></span><span class="g-title"></span></span>'
-      +'<span class="g-count"></span><span class="g-core"></span>'
-      +'<button type="button" class="g-collapse" aria-expanded="true"><span class="g-collapse-t">收起</span>'
-      +'<svg class="g-chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
-    head.querySelector('.g-title').textContent = g.title==='sing-box 系' ? 'Sing-box 系' : g.title;
-    head.querySelector('.g-count').textContent = items.length+' 条';
-    head.querySelector('.g-core').textContent = g.kern || '';
-    const collapseBtn = head.querySelector('.g-collapse');
-    collapseBtn.addEventListener('click',()=>{
-      const collapsed = sec.classList.toggle('collapsed');
-      collapseBtn.setAttribute('aria-expanded', String(!collapsed));
-      collapseBtn.querySelector('.g-collapse-t').textContent = collapsed ? '展开' : '收起';
-      /* 实测高度动画（规范 §04）：从当前视觉高度接管，不重置回初始位置 */
-      const startH = list.getBoundingClientRect().height;
-      list.style.height = startH+'px';
-      void list.offsetHeight;
-      list.style.height = collapsed ? '0px' : list.scrollHeight+'px';
+    const tab=document.createElement('button');
+    tab.type='button'; tab.setAttribute('role','tab');
+    tab.setAttribute('aria-selected', gi===0?'true':'false');
+    if (gi===0) tab.className='on';
+    tab.append(document.createTextNode(TAB_NAME[cls]||g.title));
+    const pill=document.createElement('span'); pill.className='pill'; pill.textContent=items.length;
+    tab.appendChild(pill);
+    tab.addEventListener('click',()=>{
+      seg.querySelectorAll('button').forEach((b,i)=>{
+        b.classList.toggle('on', i===gi);
+        b.setAttribute('aria-selected', i===gi?'true':'false');
+      });
+      panels.forEach((p,i)=>{ p.hidden = i!==gi; });
     });
-    sec.appendChild(head);
-
-    const list = document.createElement('div');
-    list.className='plist';
-    /* 展开动画结束后清掉内联高度，恢复自然高度；折叠时保留 0 */
-    list.addEventListener('transitionend',e=>{
-      if(e.target!==list||e.propertyName!=='height') return;
-      if(!sec.classList.contains('collapsed')) list.style.height='';
-    });
+    seg.appendChild(tab);
+    const list=document.createElement('div');
+    list.className='plist2'; list.setAttribute('role','tabpanel');
+    if (gi!==0) list.hidden=true;
     items.forEach((it, ii) => {
       const d = disp(it);
       const isolated = it.src_state==='isolated';
-      const row = document.createElement('article');
-      row.className='row '+cls+(isolated ? ' dim':'');
-      row._it = it; row._d = d;
-      row.style.setProperty('--ri', ii); /* 折叠时行按 20ms 交错淡出的序号 */
-      // 左侧整块是详情按钮：新鲜度圆点 + 名称 + 首选/评级 + 详情提示；右侧是带文字的复制/二维码
-      const main=document.createElement('button');
-      main.type='button'; main.className='r-main'; main.dataset.act='detail';
-      main.setAttribute('aria-label','查看 '+d.name+' 详情');
-      const r1=document.createElement('div'); r1.className='r1';
-      const name=document.createElement('span'); name.className='r-name'; name.textContent=d.name;
-      const fc=freshCls(it.age_h);
-      if (fc){ const dot=document.createElement('span'); dot.className='fresh-dot '+fc; dot.title=freshLabel(it.age_h); dot.setAttribute('aria-label', freshLabel(it.age_h)); r1.appendChild(dot); }
-      r1.appendChild(name);
-      /* 首选/评级/隔离徽章放第二行：名字行只留名字，长名（daily_free_vpn）不被挤成省略号 */
-      const badges=[];
+      const card=document.createElement('article');
+      card.className='scard '+cls+(isolated?' dim':'');
+      card.style.setProperty('--ri', Math.min(ii,8));
+      const top=document.createElement('div'); top.className='sc-top';
+      const name=document.createElement('div'); name.className='sc-name'; name.textContent=d.name;
       if (ii===0 && !isolated && (it.age_h??999)<=24){
-        const bd=document.createElement('span'); bd.className='r-badge'; bd.textContent='首选'; badges.push(bd);
+        const bd=document.createElement('span'); bd.className='sc-badge'; bd.textContent='首选'; name.appendChild(bd);
       }
-      if (isolated){ const status=document.createElement('span'); status.className='r-status bad';
-        status.innerHTML='<i></i>'; status.appendChild(document.createTextNode('已隔离'));
-        badges.push(status); }
-      const det=document.createElement('span'); det.className='r-detail'; det.textContent='详情 ›'; r1.appendChild(det);
-      const acts=document.createElement('div'); acts.className='r-acts';
+      if (isolated){
+        const st=document.createElement('span'); st.className='r-status bad';
+        st.innerHTML='<i></i>'; st.appendChild(document.createTextNode('已隔离')); name.appendChild(st);
+      }
+      const meta=document.createElement('span'); meta.className='sc-meta';
+      const cnt=(it.count===null||it.count===undefined)?'—':Number(it.count).toLocaleString('en-US');
+      meta.textContent=cnt+' 节点 · '+ageText(it.age_h);
+      top.append(name, meta);
+      const acts=document.createElement('div'); acts.className='sc-acts';
       const copyBtn=document.createElement('button');
-      copyBtn.type='button'; copyBtn.className='rbtn'; copyBtn.setAttribute('aria-label','复制 '+d.name+' 订阅链接');
-      copyBtn.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span>';
-      copyBtn.dataset.act='copy';
+      copyBtn.type='button'; copyBtn.className='sc-btn sc-copy'; copyBtn.dataset.act='copy';
+      copyBtn.setAttribute('aria-label','复制 '+d.name+' 订阅链接');
+      copyBtn.textContent='复制订阅';
       const qrBtn=document.createElement('button');
-      qrBtn.type='button'; qrBtn.className='rbtn'; qrBtn.setAttribute('aria-label','查看 '+d.name+' 二维码');
-      qrBtn.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/></svg><span>二维码</span>';
-      qrBtn.dataset.act='qr';
-      acts.append(copyBtn, qrBtn);
-      // 第二行：来源特点（tag）+ 节点数 + 来源更新时间，口径写清
-      const r2=document.createElement('div'); r2.className='r2 num';
-      badges.forEach(b=>r2.appendChild(b));
-      if (it.tag){ const tg=document.createElement('span'); tg.className='r-tag'; tg.textContent=it.tag; r2.appendChild(tg);
-        const s0=document.createElement('span'); s0.className='sep'; s0.textContent='·'; r2.appendChild(s0); }
-      const cnt = (it.count===null||it.count===undefined) ? '—' : it.count;
-      const r2a=document.createElement('span');
-      const countValue=document.createElement('b'); countValue.textContent=String(cnt);
-      r2a.append(countValue, document.createTextNode(' 节点')); r2.appendChild(r2a);
-      const sep=document.createElement('span'); sep.className='sep'; sep.textContent='·'; r2.appendChild(sep);
-      const age=document.createElement('span'); age.textContent='源更新 '+ageText(it.age_h); r2.appendChild(age);
-      main.append(r1, r2);
-      row.append(main, acts);
-      // 整行点击打开详情（按钮除外）
-      row.addEventListener('click', e=>{
+      qrBtn.type='button'; qrBtn.className='sc-btn sc-qr'; qrBtn.dataset.act='qr';
+      qrBtn.setAttribute('aria-label','查看 '+d.name+' 二维码');
+      qrBtn.textContent='二维码';
+      const dtBtn=document.createElement('button');
+      dtBtn.type='button'; dtBtn.className='sc-btn sc-dt'; dtBtn.dataset.act='detail';
+      dtBtn.setAttribute('aria-label','查看 '+d.name+' 详情');
+      dtBtn.textContent='详情';
+      acts.append(copyBtn, qrBtn, dtBtn);
+      card.append(top, acts);
+      card.addEventListener('click', e=>{
         if (e.target.closest('[data-act="copy"]')) {
           const ru=recommendedUrl(it, cls);
           copyText(ru, '已复制 '+d.name+(ru!==it.url?' 推荐订阅链接（jsDelivr）':' 订阅链接'));
-          const b=e.target.closest('.rbtn');
-          if (!b._copied) b._copied=b.innerHTML;
-          b.classList.add('copied');
-          b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>已复制</span>';
+          const b=e.target.closest('.sc-btn');
+          if (!b._copied) b._copied=b.textContent;
+          b.classList.add('copied'); b.textContent='已复制';
           clearTimeout(b._copyT);
-          b._copyT=setTimeout(()=>{ b.classList.remove('copied'); b.innerHTML=b._copied; },1200);
+          b._copyT=setTimeout(()=>{ b.classList.remove('copied'); b.textContent=b._copied; },1200);
           return;
         }
         if (e.target.closest('[data-act="qr"]')) {
-          openQr(recommendedUrl(it, cls), d.name+' 订阅二维码', e.target.closest('.rbtn'));
+          openQr(recommendedUrl(it, cls), d.name+' 订阅二维码', e.target.closest('.sc-btn'));
           return;
         }
-        if (e.target.closest('[data-act="detail"]')) openDetail(it, d, cls, row);
+        if (e.target.closest('[data-act="detail"]')) openDetail(it, d, cls, card);
       });
-      list.appendChild(row);
+      list.appendChild(card);
     });
     if (items.length===0){
       const em=document.createElement('div'); em.className='empty'; em.textContent='该分组暂无来源';
+      em.style.cssText='text-align:center;color:var(--ink-3);padding:24px 0;font-size:13px';
       list.appendChild(em);
     }
-    sec.appendChild(list);
-    frag.appendChild(sec);
+    panels.push(list);
   });
-  var _lh=document.getElementById('loadHint');if(_lh)_lh.remove();groupsEl.appendChild(frag);
+  var _lh=document.getElementById('loadHint');if(_lh)_lh.remove();
+  groupsEl.appendChild(seg);
+  panels.forEach(p=>groupsEl.appendChild(p));
   /* ── 详情弹层 ── */
   const dmOverlay=document.getElementById('dmOverlay');
   const dmTitle=document.getElementById('dmTitle'), dmSub=document.getElementById('dmSub');
@@ -1112,15 +1160,15 @@ const GOVERNANCE = __GOVERNANCE__;
         box.appendChild(linkRow('备用链接',alt.ghproxy,'ghproxy 通道，内容相同','已复制 ghproxy 备用链接'));
       }
     }
-    if (!(it.note && /国内|代理|直连/.test(it.note))) box.appendChild(row('国内更新','<span class="sub">'+(it.cnbad?'可能需要代理才能更新':'可直连更新')+'</span>'));
+    if (!(it.note && /国内|代理|直连/.test(it.note))) box.appendChild(row('国内更新','<span class="dm-dot'+(it.cnbad?' warn':'')+'"></span>'+(it.cnbad?'可能需要代理才能更新':'可直连更新')));
     box.appendChild(row('客户端','<span class="sub">'+(it.ok&&it.ok.length?it.ok.map(esc).join('、'):'按分组内核选择')+'</span>'));
-    if (it.tag) box.appendChild(row('特点','<span class="sub">'+esc(it.tag)+(it.freq?' · '+esc(it.freq):'')+'</span>'));
+    if (it.tag){ const chips=(it.tag+(it.freq?' · '+it.freq:'')).split('·').map(x=>x.trim()).filter(Boolean).map(x=>'<span class="dm-chip">'+esc(x)+'</span>').join(''); box.appendChild(row('特点',chips)); }
     /* P7：被自动标记停用的源，在详情卡里写清原因（只标不删，见 sources.yaml 注释） */
     if (gov&&gov.auto_disabled)
       box.appendChild(row('停用原因',esc(gov.auto_disabled_reason||'连续多轮解析为 0，已标记停用')));
-    dmBody.appendChild(box);
-    /* note 与推荐链接说明重复时不重复念一遍 */
+    /* note 放信息卡上方作描述（详情①版式）；与推荐链接说明重复时不重复念一遍 */
     if (it.note && !(rec && it.note.includes('jsDelivr'))){ const p=document.createElement('p'); p.className='dm-note'; p.textContent=it.note; dmBody.appendChild(p); }
+    dmBody.appendChild(box);
     const w=document.createElement('div'); w.className='dm-warn';
     w.textContent='免费节点仅供学习测试，稳定性与安全性无法保证，请遵守当地法律法规。';
     /* 底部主按钮写清复制的是哪条 */
@@ -1128,7 +1176,7 @@ const GOVERNANCE = __GOVERNANCE__;
     dmBody.appendChild(w);
     /* 展开：优先 View Transitions（共享元素行名 → 标题），不支持则回退现有上滑；
        关闭沿原路返回（CSS 反向滑出），不在 VT 里做，避免新旧快照缺元素 */
-    const rowName = fromRow ? fromRow.querySelector('.r-name') : null;
+    const rowName = fromRow ? fromRow.querySelector('.sc-name') : null;
     const showNow = ()=>{
       /* 旧快照已拍完：清掉行名的转场名，新快照里只剩弹层标题一个 dm-title，
          否则同名重复、转场被浏览器中止（2026-12-14 实测控制台报错） */
