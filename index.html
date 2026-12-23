@@ -59,12 +59,6 @@
   --font:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
-/* 弹层专用配色（定义在 .overlay 上，详情与二维码两层共用）：
-   浅色：白画布 + soft-stone 内卡；深色：deep-green 色带 + 更深的绿内卡 */
-.overlay{
-  --d-bg:#FFFFFF; --d-surface:#EEECE7; --d-ink:#212121; --d-ink-2:#616161;
-  --d-btn:#17171C; --d-btn-ink:#FFFFFF; --d-line:#E5E7EB;
-}
 /* 深色模式：near-black 底 + deep-green / dark-navy 色带，coral 点缀保留 */
 @media (prefers-color-scheme: dark){
   :root{
@@ -92,11 +86,6 @@
 html{-webkit-text-size-adjust:100%;scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 /* 图标描边按文字粗细渲染：不随 viewBox 缩放变细（better-ui icons.md） */
 svg :is(path,rect,circle){vector-effect:non-scaling-stroke}
-body{
-  margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
-  font-size:14px; line-height:1.55; -webkit-font-smoothing:antialiased;
-  padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));
-}
 .num{font-variant-numeric:tabular-nums}
 button{font-family:inherit;cursor:pointer}
 a{color:inherit}
@@ -120,15 +109,7 @@ header{padding:16px 2px 10px}
 .brand .tag{font-family:var(--mono);font-size:11px;letter-spacing:.28px;color:var(--ink-2);margin-left:2px;align-self:flex-end;padding-bottom:3px}
 .head-hint{margin-top:6px;font-size:12px;color:var(--ink-2)}
 .head-hint b{color:var(--ink);font-weight:600}
-.hero{margin:4px 0 16px;padding:26px 22px 22px;border-radius:20px;color:#f5f5f2;background:linear-gradient(135deg,#17171c 0%,#23232e 55%,#2e2a4a 100%)}
-.hero .brand .logo{background:#f5f5f2;color:#17171c}
-.hero h1{font-size:34px;letter-spacing:-1px;color:#fff}
-.hero .tag{color:#b9b9c4}
-.hero .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
-.hero .hb{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap}
 .hero .hb i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4ade80;margin-right:6px}
-.hero .head-hint{color:#b9b9c4;margin-top:14px}
-.hero .head-hint b{color:#fff}
 @media(max-width:379px){.hero{padding:20px 16px 18px}.hero h1{font-size:28px}}
 /* P1：降级发布标记——本轮因审计隔离/缩水恢复而未全量更新时显示。
    降级是异常态：加粗、加深底色、加 "!" 标记、靠右对齐，不能淹没在灰色文字里。
@@ -209,12 +190,6 @@ header{padding:16px 2px 10px}
 /* ── 遮罩 + 详情弹层（独立暖米白）── */
 .overlay[hidden]{display:none!important}
 .dmodal:focus,.qr-sheet:focus{outline:none}
-.overlay{
-  position:fixed;inset:0;z-index:60;background:var(--overlay-scrim);
-  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
-  display:flex;align-items:flex-end;justify-content:center;
-  opacity:0;pointer-events:none;transition:opacity var(--t-sheet) var(--e-out);
-}
 .overlay.show{opacity:1;pointer-events:auto}
 /* 退出：ease-in 快速加速退出，比进入快 */
 .overlay:not(.show){transition:opacity .2s var(--e-in)}
@@ -343,38 +318,17 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
 
 /* ── Claude DESIGN.md 风格（2026-12-14 用户选定奶油头图）：奶油画布/珊瑚主色/衬线标题 ── */
 :root{--bg:#faf9f5;--surface:#fffdf8;--surface-2:#efe9de;--ink:#141413;--ink-2:#3d3d3a;--ink-3:#6c6a64;--line:#e6dfd8;--hairline:#e6dfd8;--accent:#cc785c;--accent-soft:rgba(204,120,92,.14);--accent-line:rgba(204,120,92,.35)}
-@media(prefers-color-scheme:dark){:root{--bg:#181715;--surface:#252320;--surface-2:#1f1e1b;--ink:#faf9f5;--ink-2:#d8d2c8;--ink-3:#a09d96;--line:#35322c;--hairline:#35322c;--accent:#cc785c;--accent-soft:rgba(204,120,92,.22);--accent-line:rgba(204,120,92,.45)}}
-body{background:var(--bg)}
-.hero{background:#efe9de;border:1px solid #e6dfd8;border-radius:16px;color:#141413}
-.hero h1{color:#141413;font-family:Georgia,'Noto Serif SC','Songti SC',serif;font-weight:500;font-size:38px}
-.hero .tag{color:#6c6a64}
-.hero .hb{background:#fffdf8;color:#3d3d3a;border:1px solid #e6dfd8}
-.hero .head-hint{color:#6c6a64}
-.hero .head-hint b{color:#141413}
-.hero .brand .logo{background:#cc785c;color:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#181715;--surface:#252320;--surface-2:#1f1e1b;--ink:#faf9f5;--ink-2:#d8d2c8;--ink-3:#a09d96;--line:#35322c;--hairline:#35322c;--accent:#cc785c;--accent-soft:rgba(204,120,92,.22);--accent-line:rgba(204,120,92,.45)}}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}.hero .head-hint b{color:#141413}
 @media(prefers-color-scheme:dark){.hero{background:#252320;border-color:#35322c;color:#faf9f5}.hero h1{color:#faf9f5}.hero .hb{background:#1f1e1b;color:#d8d2c8;border-color:#35322c}.hero .head-hint{color:#a09d96}.hero .head-hint b{color:#faf9f5}}.page-h{font-family:Georgia,'Noto Serif SC','Songti SC',serif;font-weight:500;letter-spacing:-.3px}
-
-.hero .vp-main{margin:16px 0 0;font-family:Georgia,'Noto Serif SC','Songti SC',serif;font-size:24px;line-height:1.35;font-weight:500;color:#141413}
-.hero .vp-sub{margin:10px 0 0;font-size:13.5px;line-height:1.6;color:#6c6a64}
-.hero .badges{margin-top:16px}
-.hero .head-hint{margin-top:14px}
 @media(prefers-color-scheme:dark){.hero .vp-main{color:#faf9f5}.hero .vp-sub{color:#a09d96}}
 
 /* ── B版编辑排版打磨（2026-12-14 用户选定）：原有动画不动，补头图/卡片入场交错 ── */
 :root{--c-clash:#b08968;--c-v2ray:#7d9b76;--c-singbox:#cc785c}
 @keyframes heroUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .hero .brand,.hero .vp-main,.hero .vp-sub,.hero .badges,.hero .head-hint{animation:heroUp .45s cubic-bezier(.32,.72,0,1) both}
-.hero .vp-main{animation-delay:.05s}.hero .vp-sub{animation-delay:.1s}.hero .badges{animation-delay:.15s}.hero .head-hint{animation-delay:.2s}
 @keyframes cardUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 :focus-visible{outline:2px solid #cc785c;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){.hero .brand,.hero .vp-main,.hero .vp-sub,.hero .badges,.hero .head-hint{animation:none}}
-
-
-.hero{padding:28px 24px 24px;border-radius:20px}.hero .brand{align-items:baseline;gap:12px}.hero h1{font-size:34px;line-height:1}
-.hero .tag{font-size:12px;letter-spacing:1px}.hero .vp-main{margin-top:24px;font-size:29px;line-height:1.35}
-.hero .vp-sub{margin-top:12px;font-size:13.5px;color:#8a8578}.hero .badges{margin-top:20px}
-.hero .hb{font-weight:500;font-size:12px;padding:6px 12px;background:transparent}
-.hero .head-hint{margin-top:16px;font-size:12px;color:#8a8578}.g-head{border-bottom:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.hero .brand,.hero .vp-main,.hero .vp-sub,.hero .badges,.hero .head-hint{animation:none}}.g-head{border-bottom:1px solid var(--line)}
 
 /* ═══ 2026-12-24 卡片区改版（B 定版）：tab 胶囊③ + B 卡片 + 详情①，头页/指南不动 ═══ */
 .seg{display:flex;gap:8px;margin:2px 0 12px}
@@ -398,9 +352,7 @@ body{background:var(--bg)}
 .sc-copy.copied{background:#7d9b76}
 .sc-qr{flex:1;background:#efe9de;color:#57534e}
 .sc-dt{flex:1;background:#e6eee1;color:#4a6741;font-weight:600}
-@media(hover:hover){.sc-copy:hover{filter:brightness(1.05)}.sc-qr:hover,.sc-dt:hover{filter:brightness(.98)}.seg>button:hover{color:#292524}}
-/* 详情抽屉①：奶油底 + 白卡 + 珊瑚主按钮 + 鼠尾草绿点缀 */
-.overlay{--d-bg:#faf9f5;--d-surface:#fff;--d-ink:#292524;--d-ink-2:#8a8178;--d-btn:#d18a6d;--d-btn-ink:#fff;--d-line:#f0e9db}
+@media(hover:hover){.sc-copy:hover{filter:brightness(1.05)}.sc-qr:hover,.sc-dt:hover{filter:brightness(.98)}.seg>button:hover{color:#292524}}.overlay{--d-bg:#faf9f5;--d-surface:#fff;--d-ink:#292524;--d-ink-2:#8a8178;--d-btn:#d18a6d;--d-btn-ink:#fff;--d-line:#f0e9db;position:fixed;inset:0;z-index:60;background:var(--overlay-scrim);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity var(--t-sheet) var(--e-out)}
 .dmodal{border-radius:26px 26px 0 0}
 .dm-head{border-bottom:0;padding:18px 20px 4px}
 .dm-head .grip{background:#ddd3c2}
@@ -448,20 +400,8 @@ body{background:var(--bg)}
 .dm-warn{color:#a09d96}
 .dm-btn.ghost{background:#2b2823;color:#d8d2c8}
 }
-@media(prefers-reduced-motion:reduce){.scard{animation:none}}
-
-/* ═══ 2026-12-24 头图收紧定版 + logo 无底框节点环 ═══ */
-.hero{--hero-bg:#efe9de;margin:4px 0 14px;padding:16px 20px 14px;border-radius:20px}
-.hero .brand{align-items:center;gap:9px}
-.hero .brand .logo{width:28px;height:28px;background:transparent;color:#cc785c;border-radius:0}
-.hero .brand .logo svg{width:28px;height:28px;display:block}
-.hero h1{font-size:36px;line-height:1}
-.hero .tag{font-size:13px;letter-spacing:1px}
-.hero .vp-main{margin-top:14px;font-size:clamp(17px,5.4vw,21px);line-height:1.28}
-.hero .badges{margin-top:14px;row-gap:6px}
-.hero .hb{font-size:clamp(11px,3.2vw,12.5px);font-weight:600;padding:7px 10px;background:#faf9f5;border:1px solid #e6dfd8;max-width:100%}
-.hero .vp-sub{margin:0 0 0 auto;font-size:clamp(11px,3.2vw,12.5px);color:#8a8578;text-align:right}
-.hero .head-hint{margin-top:12px;font-size:clamp(11px,3vw,11.5px);line-height:1.55}
+@media(prefers-reduced-motion:reduce){.scard{animation:none}}.hero{margin:4px 0 14px;padding:16px 20px 14px;border-radius:20px;color:#141413;background:#efe9de;border:1px solid #e6dfd8;--hero-bg:#efe9de}.hero .brand{align-items:center;gap:9px}.hero .brand .logo{background:transparent;color:#cc785c;width:28px;height:28px;border-radius:0}
+.hero .brand .logo svg{width:28px;height:28px;display:block}.hero h1{font-size:36px;letter-spacing:-1px;color:#141413;font-family:Georgia,'Noto Serif SC','Songti SC',serif;font-weight:500;line-height:1}.hero .tag{color:#6c6a64;font-size:13px;letter-spacing:1px}.hero .vp-main{margin:16px 0 0;font-family:Georgia,'Noto Serif SC','Songti SC',serif;font-size:clamp(17px,5.4vw,21px);line-height:1.28;font-weight:500;color:#141413;animation-delay:.05s;margin-top:14px}.hero .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center;animation-delay:.15s;row-gap:6px}.hero .hb{font-size:clamp(11px,3.2vw,12.5px);font-weight:600;padding:7px 10px;border-radius:999px;background:#faf9f5;color:#3d3d3a;white-space:nowrap;border:1px solid #e6dfd8;max-width:100%}.hero .vp-sub{margin:0 0 0 auto;font-size:clamp(11px,3.2vw,12.5px);line-height:1.6;color:#8a8578;animation-delay:.1s;margin-top:12px;text-align:right}.hero .head-hint{color:#8a8578;margin-top:12px;animation-delay:.2s;font-size:clamp(11px,3vw,11.5px);line-height:1.55}
 @media(max-width:379px){.hero{padding:14px 16px 12px}.hero h1{font-size:32px}.hero .tag{font-size:11px}}
 @media(prefers-color-scheme:dark){.hero{--hero-bg:#252320}.hero .hb{background:#1f1e1b;border-color:#35322c}.hero .vp-sub{color:#a09d96}}
 
