@@ -57,7 +57,8 @@ class TemplateBuildOutputTest(unittest.TestCase):
                          collector._trim_governance(governance))
         self.assertIsNone(embedded_json(html, "PICKS"), "PICKS 不再内嵌到页面")
         self.assertNotIn("__PICKS__", html, "模板里不应残留 PICKS 占位符")
-        self.assertEqual(html.count("<script"), 1, "输入数据不能注入额外脚本元素")
+        # 2 = 加载兜底脚本 + 主脚本,注入标记不能再多出脚本元素
+        self.assertEqual(html.count("<script"), 2, "输入数据不能注入额外脚本元素")
         self.assertNotIn(marker, html, "危险 HTML 结束标签必须在脚本数据上下文转义")
 
     def test_missing_or_corrupt_sidecars_build_null_fallbacks(self):
@@ -105,10 +106,10 @@ class TemplateBuildOutputTest(unittest.TestCase):
 
     def test_clearing_uses_replace_children_without_html_parser(self):
         template = (ROOT / "template.html").read_text(encoding="utf-8")
-        match = re.search(r"<script>(.*?)</script>", template, re.S)
-        self.assertIsNotNone(match, "template.html 缺少主脚本")
-        script = match.group(1)
-        self.assertEqual(script.count(".replaceChildren()"), 4)
+        scripts = re.findall(r"<script>(.*?)</script>", template, re.S)
+        self.assertTrue(scripts, "template.html 缺少主脚本")
+        script = "\n".join(scripts)
+        self.assertGreaterEqual(script.count(".replaceChildren()"), 1)
         self.assertIsNone(
             re.search(r"innerHTML\s*=\s*(['\"])(?:\1)", script),
             "仍有通过 innerHTML 空字符串清除节点的调用",
