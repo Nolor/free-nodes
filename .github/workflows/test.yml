@@ -17,6 +17,8 @@ permissions:
 
 env:
   TZ: Asia/Shanghai
+  # 台账测试用离线 run_id,CI 的 GITHUB_RUN_ID 会让 mark() 误判不一致
+  GITHUB_RUN_ID: ''
 
 concurrency:
   group: test-${{ github.ref }}
