@@ -70,7 +70,19 @@ def load_enabled_urls(path):
         return None
 
 
-def build_numbers(health, nodes, nodecheck, enabled_urls=None):
+def load_source_names(path):
+    """sources.yaml 里 url -> 源 id（展示名，域名分不清谁是谁）。"""
+    try:
+        import yaml
+        with open(path, encoding="utf-8") as f:
+            doc = yaml.safe_load(f)
+        return {s["url"]: s.get("id") or s.get("name")
+                for s in (doc or {}).get("sources") or [] if s.get("url")}
+    except Exception:
+        return {}
+
+
+def build_numbers(health, nodes, nodecheck, enabled_urls=None, source_names=None):
     """从三份 JSON 算出状态表要用的数字；缺失字段时报缺不编数。"""
     if not isinstance(health, dict) or not health:
         raise ValueError("health.json 为空或不是对象")
@@ -131,11 +143,12 @@ def build_numbers(health, nodes, nodecheck, enabled_urls=None):
         "check_ok": ok,
         "check_tested": tested,
         "check_pct": pct,
-        "top_name": short_source(top_url),
+        "top_name": (source_names or {}).get(top_url) or short_source(top_url),
         "top_ok": top.get("ok", 0),
         "top_total": top.get("total", 0),
         "top_rate": top.get("rate", 0),
         "ranked": ranked,
+        "source_names": source_names or {},
     }
 
 
@@ -184,7 +197,7 @@ def build_report(n, health):
     for url, v in n["ranked"]:
         v = v if isinstance(v, dict) else {}
         lines.append(
-            f"| {short_source(url)} | {v.get('rate', 0)}% "
+            f"| {n['source_names'].get(url) or short_source(url)} | {v.get('rate', 0)}% "
             f"| {v.get('ok', 0)}/{v.get('total', 0)} | {v.get('seen', '')} |"
         )
     lines.append("")
@@ -244,7 +257,8 @@ def main(argv=None):
         nodes = load_json(args.nodes)
         nodecheck = load_json(args.nodecheck)
         n = build_numbers(health, nodes, nodecheck,
-                          load_enabled_urls(args.sources))
+                          load_enabled_urls(args.sources),
+                          load_source_names(args.sources))
         table = build_table(n)
         report = build_report(n, health)
         readme_changed = update_readme(args.readme, table)
