@@ -21,7 +21,8 @@ class SharedSourceProbeTests(unittest.TestCase):
             calls.append((list(urls), name))
             return b"trojan://pass@example.com:443#SharedNode\n"
 
-        with patch.object(collector, "fetch", side_effect=fake_fetch), \
+        with patch.object(collector, "_FETCHED", {}), \
+                patch.object(collector, "fetch", side_effect=fake_fetch), \
                 patch.object(collector, "probe_all", return_value={}):
             counts, _probes, fingerprints, addresses = collector.measure(items)
 
