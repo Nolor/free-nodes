@@ -4,159 +4,169 @@
   "rate": 92,
   "total": 24,
   "ok": 22,
-  "seen": "12-24 04:56",
+  "seen": "12-24 06:01",
   "fp": "11beff06003ad143889b8a5cd1ef42c8",
   "fp_ts": 1798051882,
-  "fp_age_h": 2.1
+  "fp_age_h": 3.2
  },
  "https://blog.ermao.net/sub/reachable/clash/ermao.net": {
   "streak_bad": 0,
   "rate": 100,
   "total": 24,
   "ok": 24,
-  "seen": "12-24 04:56",
+  "seen": "12-24 06:01",
   "fp": "f22ca61997f238734df60ccd3211baf7",
   "fp_ts": 1798051882,
-  "fp_age_h": 2.1
- },
- "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub": {
-  "streak_bad": 0,
-  "rate": 100,
-  "total": 6,
-  "ok": 6,
-  "seen": "12-24 04:56",
-  "fp": "e8a46a5c19f230c6bdcb9587fe7ab96b",
-  "fp_ts": 1798057393,
-  "fp_age_h": 0.6
- },
- "https://radarhub.top/clash.yaml": {
-  "streak_bad": 0,
-  "rate": 100,
-  "total": 24,
-  "ok": 24,
-  "seen": "12-24 04:56",
-  "fp": "d05a09d3bcdb108aeb89bdc0414dcdc2",
-  "fp_ts": 1798051882,
-  "fp_age_h": 2.1
- },
- "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/clashmeta.yaml": {
-  "streak_bad": 0,
-  "rate": 83,
-  "total": 24,
-  "ok": 20,
-  "seen": "12-24 04:56",
-  "fp": "842e269fa7d6b0b361b5bc249c5f8569",
-  "fp_ts": 1798051882,
-  "fp_age_h": 2.1
- },
- "https://blog.ermao.net/sub/v2ray/ermao.net": {
-  "streak_bad": 0,
-  "rate": 100,
-  "total": 24,
-  "ok": 24,
-  "seen": "12-24 04:56",
-  "fp": "d11829d50d32aa388a08ab58c3b804f9",
-  "fp_ts": 1798051882,
-  "fp_age_h": 2.1
+  "fp_age_h": 3.2
  },
  "https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/verified.yaml": {
   "streak_bad": 0,
   "rate": 100,
   "total": 8,
   "ok": 8,
-  "seen": "12-24 04:56",
+  "seen": "12-24 06:01",
   "fp": "e254167ca7c50a465d320d3d0c83b4b8",
   "fp_ts": 1798051882,
-  "fp_age_h": 2.1
+  "fp_age_h": 3.2
  },
- "https://raw.githubusercontent.com/free18/v2ray/main/v.txt": {
-  "streak_bad": 0,
-  "rate": 100,
-  "total": 4,
-  "ok": 4,
-  "seen": "12-24 04:56",
-  "fp": "2b7c74c957b25805ac5f1194ee5619e5",
-  "fp_ts": 1798051882,
-  "fp_age_h": 2.1
- },
- "https://raw.githubusercontent.com/Danialsamadi/v2go/main/AllConfigsSub.txt": {
+ "https://radarhub.top/clash.yaml": {
   "streak_bad": 0,
   "rate": 100,
   "total": 24,
   "ok": 24,
-  "seen": "12-24 04:56",
-  "fp": "de9050c721cb205178ec6bfb9d71bb4c",
+  "seen": "12-24 06:01",
+  "fp": "d05a09d3bcdb108aeb89bdc0414dcdc2",
   "fp_ts": 1798051882,
-  "fp_age_h": 2.1
+  "fp_age_h": 3.2
  },
- "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt": {
+ "https://blog.ermao.net/sub/v2ray/ermao.net": {
   "streak_bad": 0,
   "rate": 100,
   "total": 24,
   "ok": 24,
-  "seen": "12-24 04:56",
-  "fp": "3e27d8cfa463ff91bfdaac6581b40406",
+  "seen": "12-24 06:01",
+  "fp": "d11829d50d32aa388a08ab58c3b804f9",
   "fp_ts": 1798051882,
-  "fp_age_h": 2.1
+  "fp_age_h": 3.2
+ },
+ "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/clashmeta.yaml": {
+  "streak_bad": 0,
+  "rate": 83,
+  "total": 24,
+  "ok": 20,
+  "seen": "12-24 06:01",
+  "fp": "842e269fa7d6b0b361b5bc249c5f8569",
+  "fp_ts": 1798051882,
+  "fp_age_h": 3.2
+ },
+ "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub": {
+  "streak_bad": 0,
+  "rate": 100,
+  "total": 8,
+  "ok": 8,
+  "seen": "12-24 06:01",
+  "fp": "4a8f35ed88d21170bb69374ef4aecd7a",
+  "fp_ts": 1798063310,
+  "fp_age_h": 0.0
  },
  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml": {
   "streak_bad": 0,
   "rate": 100,
   "total": 24,
   "ok": 24,
-  "seen": "12-24 04:56",
-  "fp": "11675d189c7a1950cd49e593ae15dedb",
-  "fp_ts": 1798057393,
-  "fp_age_h": 0.6
+  "seen": "12-24 06:01",
+  "fp": "be07e5fbc570650da4c2d0778e345483",
+  "fp_ts": 1798063310,
+  "fp_age_h": 0.0
  },
- "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/all_sub.txt": {
+ "https://raw.githubusercontent.com/free18/v2ray/main/v.txt": {
   "streak_bad": 0,
-  "rate": 67,
-  "total": 24,
-  "ok": 16,
-  "seen": "12-24 04:56",
-  "fp": "72a1e802b666c503b844d1682b779589",
+  "rate": 100,
+  "total": 4,
+  "ok": 4,
+  "seen": "12-24 06:01",
+  "fp": "2b7c74c957b25805ac5f1194ee5619e5",
   "fp_ts": 1798051882,
-  "fp_age_h": 2.1
+  "fp_age_h": 3.2
+ },
+ "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt": {
+  "streak_bad": 0,
+  "rate": 100,
+  "total": 24,
+  "ok": 24,
+  "seen": "12-24 06:01",
+  "fp": "3e27d8cfa463ff91bfdaac6581b40406",
+  "fp_ts": 1798051882,
+  "fp_age_h": 3.2
  },
  "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt": {
   "streak_bad": 0,
   "rate": 100,
   "total": 24,
   "ok": 24,
-  "seen": "12-24 04:56",
-  "fp": "b4d7d9851e6550853c639c4b6787188f",
-  "fp_ts": 1798057393,
-  "fp_age_h": 0.6
- },
- "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt": {
-  "streak_bad": 0,
-  "rate": 75,
-  "total": 24,
-  "ok": 18,
-  "seen": "12-24 04:56",
-  "fp": "0ac3e968d70be8ef3d7f09d585d83a57",
-  "fp_ts": 1798059409,
-  "fp_age_h": null
+  "seen": "12-24 06:01",
+  "fp": "798903554ceb858fb0f5172d9f2ba629",
+  "fp_ts": 1798063310,
+  "fp_age_h": 0.0
  },
  "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt": {
   "streak_bad": 0,
   "rate": 75,
   "total": 24,
   "ok": 18,
-  "seen": "12-24 04:56",
-  "fp": "edbd21d241f4dc8ae1bd7cf22470f218",
-  "fp_ts": 1798059409,
+  "seen": "12-24 06:01",
+  "fp": "39a8f165e97dd60f7e997e7550504146",
+  "fp_ts": 1798063310,
   "fp_age_h": 0.0
+ },
+ "https://raw.githubusercontent.com/Danialsamadi/v2go/main/AllConfigsSub.txt": {
+  "streak_bad": 0,
+  "rate": 100,
+  "total": 24,
+  "ok": 24,
+  "seen": "12-24 06:01",
+  "fp": "0f4820dfba0a9bf44d91f8c7f3a72bc8",
+  "fp_ts": 1798063310,
+  "fp_age_h": 0.0
+ },
+ "https://raw.githubusercontent.com/cxddgtb/dljdsjq/main/output/easy_proxy_nodes.txt": {
+  "streak_bad": 0,
+  "rate": 100,
+  "total": 24,
+  "ok": 24,
+  "seen": "12-24 06:01",
+  "fp": "5e1b4a1be848b63dfabd1c49a53ffa09",
+  "fp_ts": 1798051882,
+  "fp_age_h": 3.2
+ },
+ "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/all_sub.txt": {
+  "streak_bad": 0,
+  "rate": 67,
+  "total": 24,
+  "ok": 16,
+  "seen": "12-24 06:01",
+  "fp": "72a1e802b666c503b844d1682b779589",
+  "fp_ts": 1798051882,
+  "fp_age_h": 3.2
+ },
+ "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt": {
+  "streak_bad": 0,
+  "rate": 75,
+  "total": 24,
+  "ok": 18,
+  "seen": "12-24 06:01",
+  "fp": "0ac3e968d70be8ef3d7f09d585d83a57",
+  "fp_ts": 1798059409,
+  "fp_age_h": 1.1
  },
  "https://raw.githubusercontent.com/Andrejewild/hiddify-singbox-configs-ru/main/sub.txt": {
   "streak_bad": 0,
-  "rate": 94,
+  "rate": 100,
   "total": 18,
-  "ok": 17,
-  "seen": "12-24 04:56",
-  "fp": "374a44937019f8fc5380a147bc99ccea",
-  "fp_ts": 1798059409,
+  "ok": 18,
+  "seen": "12-24 06:01",
+  "fp": "02605c252ff533f2d147385cf603eee7",
+  "fp_ts": 1798063310,
   "fp_age_h": 0.0
  },
  "https://radarhub.top/sing-box.json": {
@@ -164,82 +174,72 @@
   "rate": 100,
   "total": 24,
   "ok": 24,
-  "seen": "12-24 04:56",
+  "seen": "12-24 06:01",
   "fp": "2288ead08fbf14afe603e6aaad927179",
   "fp_ts": 1798051882,
-  "fp_age_h": 2.1
- },
- "https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/singBox.json": {
-  "streak_bad": 0,
-  "rate": 88,
-  "total": 24,
-  "ok": 21,
-  "seen": "12-24 04:56",
-  "fp": "69db54724379f9cfc7f84d514da830e3",
-  "fp_ts": 1798051882,
-  "fp_age_h": 2.1
- },
- "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/sing-box.json": {
-  "streak_bad": 0,
-  "rate": 95,
-  "total": 21,
-  "ok": 20,
-  "seen": "12-24 04:56",
-  "fp": "85241e7b8356b7a2ef5ecce3d5cb936b",
-  "fp_ts": 1798051882,
-  "fp_age_h": 2.1
- },
- "https://raw.githubusercontent.com/cxddgtb/dljdsjq/main/output/easy_proxy_nodes.txt": {
-  "streak_bad": 0,
-  "rate": 100,
-  "total": 24,
-  "ok": 24,
-  "seen": "12-24 04:56",
-  "fp": "5e1b4a1be848b63dfabd1c49a53ffa09",
-  "fp_ts": 1798051882,
-  "fp_age_h": 2.1
+  "fp_age_h": 3.2
  },
  "https://raw.githubusercontent.com/NiREvil/vless/main/sub/cf-for-pattng.txt": {
   "streak_bad": 0,
   "rate": 100,
   "total": 24,
   "ok": 24,
-  "seen": "12-24 04:56",
+  "seen": "12-24 06:01",
   "fp": "3a401784fee3afb28d3f3c7af06ee496",
   "fp_ts": 1798051882,
-  "fp_age_h": 2.1
+  "fp_age_h": 3.2
+ },
+ "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/sing-box.json": {
+  "streak_bad": 0,
+  "rate": 95,
+  "total": 21,
+  "ok": 20,
+  "seen": "12-24 06:01",
+  "fp": "85241e7b8356b7a2ef5ecce3d5cb936b",
+  "fp_ts": 1798051882,
+  "fp_age_h": 3.2
+ },
+ "https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/singBox.json": {
+  "streak_bad": 0,
+  "rate": 88,
+  "total": 24,
+  "ok": 21,
+  "seen": "12-24 06:01",
+  "fp": "69db54724379f9cfc7f84d514da830e3",
+  "fp_ts": 1798051882,
+  "fp_age_h": 3.2
  },
  "https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/sing-box.yml": {
   "streak_bad": 0,
   "rate": 100,
   "total": 24,
   "ok": 24,
-  "seen": "12-24 04:56",
+  "seen": "12-24 06:01",
   "fp": "43b061a6af3219c8185e2a90939eb5eb",
   "fp_ts": 1798051882,
-  "fp_age_h": 2.1
+  "fp_age_h": 3.2
  },
  "https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/converted/all_valid_proxies_singbox_config.json": {
   "streak_bad": 0,
-  "rate": 88,
+  "rate": 83,
   "total": 24,
-  "ok": 21,
-  "seen": "12-24 04:56",
+  "ok": 20,
+  "seen": "12-24 06:01",
   "fp": "7dc66e239e6ee0b3d747e5878ba6036b",
   "fp_ts": 1798059409,
-  "fp_age_h": null
+  "fp_age_h": 1.1
  },
  "sources": {
-  "updated": "2026-12-24 05:07",
+  "updated": "2026-12-24 06:13",
   "ewma_alpha": 0.3,
   "zero_parse_disable_rounds": 10,
   "items": {
    "ermao-clash-reachable": {
     "id": "ermao-clash-reachable",
     "name": "尔毛子·可连Clash",
-    "ewma": 0.2085,
+    "ewma": 0.224,
     "parse_rate": 0.8794,
-    "real_rate": 0.3636,
+    "real_rate": 0.2958,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -248,9 +248,9 @@
    "radarhub-clash": {
     "id": "radarhub-clash",
     "name": "radarhub",
-    "ewma": 0.2813,
+    "ewma": 0.3224,
     "parse_rate": 0.976,
-    "real_rate": 0.3205,
+    "real_rate": 0.4286,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -259,9 +259,9 @@
    "anaer": {
     "id": "anaer",
     "name": "anaer",
-    "ewma": 0.0461,
+    "ewma": 0.0537,
     "parse_rate": 0.9845,
-    "real_rate": 0.037,
+    "real_rate": 0.0725,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -270,9 +270,9 @@
    "barabama": {
     "id": "barabama",
     "name": "Barabama",
-    "ewma": 0.2463,
+    "ewma": 0.2529,
     "parse_rate": 0.9884,
-    "real_rate": 0.2436,
+    "real_rate": 0.2714,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -281,9 +281,9 @@
    "au1rxx-clash": {
     "id": "au1rxx-clash",
     "name": "Au1rxx·免费订阅",
-    "ewma": 0.3026,
+    "ewma": 0.2845,
     "parse_rate": 1.0,
-    "real_rate": 0.3247,
+    "real_rate": 0.2424,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -292,9 +292,9 @@
    "leilao-verified": {
     "id": "leilao-verified",
     "name": "LeilaoMi·verified",
-    "ewma": 0.1137,
+    "ewma": 0.1296,
     "parse_rate": 1.0,
-    "real_rate": 0.0,
+    "real_rate": 0.1667,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -303,9 +303,9 @@
    "pawdroid": {
     "id": "pawdroid",
     "name": "Pawdroid",
-    "ewma": 0.3433,
+    "ewma": 0.3403,
     "parse_rate": 1.0,
-    "real_rate": 0.5,
+    "real_rate": 0.3333,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -314,9 +314,9 @@
    "ermao-v2ray": {
     "id": "ermao-v2ray",
     "name": "尔毛子·V2Ray",
-    "ewma": 0.0931,
+    "ewma": 0.107,
     "parse_rate": 0.882,
-    "real_rate": 0.0921,
+    "real_rate": 0.1579,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -325,9 +325,9 @@
    "aliilapro": {
     "id": "aliilapro",
     "name": "ALIILAPRO",
-    "ewma": 0.0844,
-    "parse_rate": 0.9678,
-    "real_rate": 0.137,
+    "ewma": 0.0881,
+    "parse_rate": 0.9679,
+    "real_rate": 0.1,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -347,9 +347,9 @@
    "matinghanbari": {
     "id": "matinghanbari",
     "name": "v2ray-configs",
-    "ewma": 0.0213,
+    "ewma": 0.0344,
     "parse_rate": 0.976,
-    "real_rate": 0.038,
+    "real_rate": 0.0667,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -358,9 +358,9 @@
    "freeharbor-verified": {
     "id": "freeharbor-verified",
     "name": "FreeHarbor·verified",
-    "ewma": 0.2561,
-    "parse_rate": 1.0,
-    "real_rate": 0.375,
+    "ewma": 0.2837,
+    "parse_rate": 0.9989,
+    "real_rate": 0.3485,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -369,9 +369,9 @@
    "zixf-base64": {
     "id": "zixf-base64",
     "name": "node-sub-zixf",
-    "ewma": 0.2342,
+    "ewma": 0.2466,
     "parse_rate": 1.0,
-    "real_rate": 0.169,
+    "real_rate": 0.2754,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -380,9 +380,9 @@
    "v2go-all": {
     "id": "v2go-all",
     "name": "v2go",
-    "ewma": 0.1988,
-    "parse_rate": 0.9981,
-    "real_rate": 0.2468,
+    "ewma": 0.2048,
+    "parse_rate": 0.9985,
+    "real_rate": 0.2192,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -391,9 +391,9 @@
    "cxddgtb-easy": {
     "id": "cxddgtb-easy",
     "name": "cxddgtb",
-    "ewma": 0.0718,
+    "ewma": 0.0629,
     "parse_rate": 0.9964,
-    "real_rate": 0.0845,
+    "real_rate": 0.0423,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -402,9 +402,9 @@
    "nirevil-pattng": {
     "id": "nirevil-pattng",
     "name": "NiREvil",
-    "ewma": 0.1931,
+    "ewma": 0.2123,
     "parse_rate": 1.0,
-    "real_rate": 0.25,
+    "real_rate": 0.2571,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -424,9 +424,9 @@
    "radarhub-singbox": {
     "id": "radarhub-singbox",
     "name": "radarhub·singbox",
-    "ewma": 0.2777,
+    "ewma": 0.2294,
     "parse_rate": 0.9331,
-    "real_rate": 0.2727,
+    "real_rate": 0.125,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -435,9 +435,9 @@
    "awesome-vpn": {
     "id": "awesome-vpn",
     "name": "awesome-vpn",
-    "ewma": 0.1226,
+    "ewma": 0.13,
     "parse_rate": 0.8846,
-    "real_rate": 0.25,
+    "real_rate": 0.1667,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -446,9 +446,9 @@
    "andrejewild": {
     "id": "andrejewild",
     "name": "Andrejewild",
-    "ewma": 0.2213,
+    "ewma": 0.2502,
     "parse_rate": 0.9524,
-    "real_rate": 0.2667,
+    "real_rate": 0.3333,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -457,9 +457,9 @@
    "ruk1ng001-singbox": {
     "id": "ruk1ng001-singbox",
     "name": "Ruk1ng001",
-    "ewma": 0.0756,
+    "ewma": 0.064,
     "parse_rate": 0.2036,
-    "real_rate": 0.4545,
+    "real_rate": 0.1818,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -468,9 +468,9 @@
    "cbusifabcap-singbox": {
     "id": "cbusifabcap-singbox",
     "name": "daily_free_vpn",
-    "ewma": 0.2546,
+    "ewma": 0.2776,
     "parse_rate": 0.9811,
-    "real_rate": 0.2676,
+    "real_rate": 0.3378,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,
@@ -495,7 +495,7 @@
   "reason": "clean",
   "restored_from_prev": false,
   "prev_count": null,
-  "kept_count": 20928,
-  "updated": "2026-12-24 05:08"
+  "kept_count": 21436,
+  "updated": "2026-12-24 06:13"
  }
 }
