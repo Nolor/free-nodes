@@ -17,8 +17,6 @@ permissions:
 
 env:
   TZ: Asia/Shanghai
-  # 台账测试用离线 run_id,CI 的 GITHUB_RUN_ID 会让 mark() 误判不一致
-  GITHUB_RUN_ID: ''
 
 concurrency:
   group: test-${{ github.ref }}
@@ -35,4 +33,5 @@ jobs:
       - name: 安装依赖
         run: pip install -r requirements.txt
       - name: 运行全部测试
-        run: python -m unittest discover -s tests -v
+        # 台账测试用离线 run_id,GITHUB_RUN_ID 是 runner 默认变量改不掉,运行前摘除
+        run: env -u GITHUB_RUN_ID python -m unittest discover -s tests -v
