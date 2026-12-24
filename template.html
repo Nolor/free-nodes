@@ -361,7 +361,6 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
 .dm-row .v .sub{font-size:12px;color:#a39a8d}
 .ch-btn{min-height:32px;min-width:0;padding:7px 14px;border:0;background:#e6eee1;color:#4a6741;font-size:13px}
 @media(hover:hover){.ch-btn:hover{background:#dbe7d3}}
-.dm-chip{display:inline-block;background:#e6eee1;color:#4a6741;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;margin:0 6px 4px 0}
 .dm-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7d9b76;margin-right:7px}
 .dm-dot.warn{background:#d9954b}
 .dm-warn{font-size:12px;color:#a39a8d;line-height:1.6;margin:16px 2px 14px}
@@ -387,7 +386,6 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
 .dm-row .k{color:#d8d2c8}
 .dm-row .v .sub{color:#a09d96}
 .ch-btn{background:rgba(125,155,118,.22);color:#a9c49e}
-.dm-chip{background:rgba(125,155,118,.22);color:#a9c49e}
 .dm-warn{color:#a09d96}
 .dm-btn.ghost{background:#2b2823;color:#d8d2c8}
 }
@@ -475,6 +473,47 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
 @media(prefers-color-scheme:dark){@keyframes haloBreath{0%,100%{box-shadow:0 0 0 0 rgba(204,120,92,0);background:#2b2823}50%{box-shadow:0 0 0 4px rgba(204,120,92,.22);background:#38302a}}}
 @media(prefers-color-scheme:dark){.hero{background:#252320;border-color:#35322c;color:#faf9f5}.hero h1,.hero .vp-main{color:#faf9f5}}
 @media(prefers-reduced-motion:reduce){.seg>button{animation:none!important}.tab-pill{transition:none}.hero .brand .logo circle,.g-head .g-logo circle,.hero .hb i,.sc-copy.copied,.sc-copy .ck{animation:none}.sc-copy .ck{stroke-dashoffset:0}.seg-ind,.scard{transition:none}.scard:active,.sc-btn:active{transform:none}}
+/* ═══ 2026-12-24 详情 A 分级主备 + UIUX 同步（框架与奶油珊瑚/鼠尾草绿风格不动）═══ */
+.dm-head>div{min-width:0}
+.dm-title{word-break:break-all}
+.dm-row .k{width:90px;letter-spacing:-.2px}
+.dm-row .v .url{white-space:normal;overflow:visible;text-overflow:clip;word-break:break-all;line-height:1.55}
+.ch-btn{min-width:64px}
+.ch-btn.done{background:#7d9b76;color:#fff;animation:copyPop .35s ease}
+.dm-fold{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border:0;border-bottom:1px solid var(--d-line);background:none;color:#57534e;font-size:14px;font-weight:600;text-align:left;cursor:pointer;transition:opacity var(--t-press) var(--e-out)}
+.dm-fold:active{opacity:.6}
+.dm-fold-t{color:#4a6741;flex:none}
+.dm-alts .dm-row:last-child{border-bottom:1px solid var(--d-line)}
+.dm-stale{background:#f7e3d8;color:#9a4a2e;border-radius:14px;padding:10px 13px;font-size:13.5px;line-height:1.5;margin:8px 0 12px}
+.dm-btn.done{background:#7d9b76;color:#fff}
+.dm-btn:active,.ch-btn:active,.dm-close:active{transform:scale(.96)}
+/* 动画与主页同节奏：cardUp 入场交错、复制勾号描边、展开走胶囊滑动曲线 */
+.overlay.show .dm-note,.overlay.show .dm-stale{animation:cardUp .45s cubic-bezier(.32,.72,0,1) backwards}
+.overlay.show .dm-card .dm-row,.overlay.show .dm-fold{animation:cardUp .45s cubic-bezier(.32,.72,0,1) backwards}
+.overlay.show .dm-card>*:nth-child(1){animation-delay:.06s}
+.overlay.show .dm-card>*:nth-child(2){animation-delay:.09s}
+.overlay.show .dm-card>*:nth-child(3){animation-delay:.12s}
+.overlay.show .dm-card>*:nth-child(4){animation-delay:.15s}
+.overlay.show .dm-card>*:nth-child(5){animation-delay:.18s}
+.overlay.show .dm-card>*:nth-child(6){animation-delay:.21s}
+.overlay.show .dm-card>*:nth-child(n+7){animation-delay:.24s}
+.dm-alts .dm-row{animation:none!important}
+.dm-fold.open+.dm-alts .dm-row{animation:cardUp .45s cubic-bezier(.32,.72,0,1) backwards!important}
+.dm-fold.open+.dm-alts .dm-row:nth-child(2){animation-delay:.03s}
+.dm-fold.open+.dm-alts .dm-row:nth-child(3){animation-delay:.06s}
+.dm-chev{display:inline-block;font-style:normal;transition:transform .25s cubic-bezier(.3,.9,.3,1)}
+.dm-fold.open .dm-chev{transform:rotate(180deg)}
+.dm-btn.done{animation:copyPop .35s ease}
+.dm-btn.done svg{animation:none}
+.dm-btn .ck{stroke-dasharray:24;stroke-dashoffset:24;animation:ckDraw .45s ease forwards}
+@media(prefers-color-scheme:dark){
+.dm-fold{color:#d8d2c8}.dm-fold-t{color:#a9c49e}
+.dm-stale{background:rgba(204,120,92,.18);color:#e8a58c}
+.dm-row .v .sub{color:#b8b2a6}
+.dm-sub{color:#b8b2a6}
+.ch-btn.done,.dm-btn.done{background:#7d9b76;color:#fff}
+}
+@media(prefers-reduced-motion:reduce){.ch-btn.done,.dm-btn.done{animation:none}.dm-btn .ck{animation:none;stroke-dashoffset:0}.dm-chev{transition:none}.overlay.show .dm-note,.overlay.show .dm-stale,.overlay.show .dm-card .dm-row,.overlay.show .dm-fold,.dm-fold.open+.dm-alts .dm-row{animation:none!important}.dm-btn:active,.ch-btn:active,.dm-close:active{transform:none}.dm-fold{transition:none}}
 </style>
 </head>
 <body>
@@ -1016,7 +1055,12 @@ const GOVERNANCE = __GOVERNANCE__;
     if(note){ const n=document.createElement('span'); n.className='sub'; n.textContent=note; vv.appendChild(n); }
     const b=document.createElement('button'); b.type='button'; b.className='ch-btn'; b.textContent='复制'; if(hideCopy) b.hidden=true;
     b.setAttribute('aria-label','复制'+k);
-    b.addEventListener('click',()=>copyText(url,copyMsg));
+    b.addEventListener('click',async()=>{
+      if(!await copyText(url,copyMsg)) return;
+      b.classList.add('done'); b.textContent='已复制';
+      clearTimeout(b._t);
+      b._t=setTimeout(()=>{ b.classList.remove('done'); b.textContent='复制'; },1200);
+    });
     r.append(kk,vv); if(!hideCopy) r.append(b); return r;
   }
   function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -1064,25 +1108,52 @@ const GOVERNANCE = __GOVERNANCE__;
        主地址降为次选并注明，ghproxy 保留为另一个备用通道。 */
     const alt=altChannels(it.url);
     const rec=(cls==='singbox'&&alt)?alt.jsdelivr:null;
-    if (rec){
-      box.appendChild(linkRow('推荐链接',rec,'jsDelivr 镜像，国内可直连','已复制推荐订阅链接（jsDelivr）'));
-      box.appendChild(linkRow('主地址',it.url,'GitHub 原地址，可能打不开','已复制主地址订阅链接'));
-      box.appendChild(linkRow('备用链接',alt.ghproxy,'ghproxy 通道，内容相同','已复制 ghproxy 备用链接'));
-    } else {
-      box.appendChild(linkRow('订阅链接',it.url,'','已复制订阅链接', !alt));
-      if (alt){
-        box.appendChild(linkRow('备用链接',alt.jsdelivr,'jsDelivr 镜像，备用通道','已复制 jsDelivr 备用链接'));
-        box.appendChild(linkRow('备用链接',alt.ghproxy,'ghproxy 通道，内容相同','已复制 ghproxy 备用链接'));
-      }
+    /* A 分级主备：第一条是主链平铺完整显示，其余折叠；备用按通道命名不再同名。
+       通用模板：以后新源多一条通道往 links 里加一项，折叠计数自动跟上。 */
+    const links = rec ? [
+      {k:'推荐链接',url:rec,note:'国内可直连',msg:'已复制推荐订阅链接（jsDelivr）'},
+      {k:'备用 · GitHub',url:it.url,note:'GitHub 原地址，可能打不开',msg:'已复制主地址订阅链接'},
+      {k:'备用 · ghproxy',url:alt.ghproxy,note:'',msg:'已复制 ghproxy 备用链接'}
+    ] : [
+      {k:'订阅链接',url:it.url,note:'',msg:'已复制订阅链接'},
+      ...(alt ? [
+        {k:'备用 · jsDelivr',url:alt.jsdelivr,note:'',msg:'已复制 jsDelivr 备用链接'},
+        {k:'备用 · ghproxy',url:alt.ghproxy,note:'',msg:'已复制 ghproxy 备用链接'}
+      ] : [])
+    ];
+    box.appendChild(linkRow(links[0].k,links[0].url,links[0].note,links[0].msg, links.length===1));
+    if (links.length>1){
+      const fold=document.createElement('button');
+      fold.type='button'; fold.className='dm-fold'; fold.setAttribute('aria-expanded','false');
+      fold.innerHTML='<span>备用链接（'+(links.length-1)+' 条，内容相同）</span><span class="dm-fold-t">展开 <i class="dm-chev">∨</i></span>';
+      const altBox=document.createElement('div'); altBox.className='dm-alts'; altBox.hidden=true;
+      links.slice(1).forEach(l=>altBox.appendChild(linkRow(l.k,l.url,l.note,l.msg)));
+      fold.addEventListener('click',()=>{
+        const open=altBox.hidden; altBox.hidden=!open;
+        fold.setAttribute('aria-expanded',String(open));
+        fold.classList.toggle('open',open);
+        fold.querySelector('.dm-fold-t').firstChild.textContent=open?'收起 ':'展开 ';
+      });
+      box.append(fold,altBox);
     }
-    if (!(it.note && /国内|代理|直连/.test(it.note))) box.appendChild(row('国内更新','<span class="dm-dot'+(it.cnbad?' warn':'')+'"></span>'+(it.cnbad?'可能需要代理才能更新':'可直连更新')));
-    box.appendChild(row('客户端','<span class="sub">'+(it.ok&&it.ok.length?it.ok.map(esc).join('、'):'按分组内核选择')+'</span>'));
-    if (it.tag){ const chips=(it.tag+(it.freq?' · '+it.freq:'')).split('·').map(x=>x.trim()).filter(Boolean).map(x=>'<span class="dm-chip">'+esc(x)+'</span>').join(''); box.appendChild(row('特点',chips)); }
+    if (it.cnbad!==undefined && !(it.note && /国内直连可能下载失败|需要代理|挂代理/.test(it.note))) box.appendChild(row('国内更新','<span class="dm-dot'+(it.cnbad?' warn':'')+'"></span>'+(it.cnbad?'可能需要代理才能更新':'可直连更新')));
+    const okList=(it.ok&&it.ok.length)?it.ok:[];
+    const tautology = okList.length===1 && ((cls==='clash'&&okList[0]==='Clash')||(cls==='singbox'&&okList[0]==='sing-box'));
+    if (!tautology) box.appendChild(row('客户端','<span class="sub">'+(okList.length?okList.map(esc).join('、'):'按分组内核选择')+'</span>'));
+    if (it.freq) box.appendChild(row('更新频率',esc(it.freq)));
     /* P7：被自动标记停用的源，在详情卡里写清原因（只标不删，见 sources.yaml 注释） */
     if (gov&&gov.auto_disabled)
       box.appendChild(row('停用原因',esc(gov.auto_disabled_reason||'连续多轮解析为 0，已标记停用')));
-    /* note 放信息卡上方作描述（详情①版式）；与推荐链接说明重复时不重复念一遍 */
-    if (it.note && !(rec && it.note.includes('jsDelivr'))){ const p=document.createElement('p'); p.className='dm-note'; p.textContent=it.note; dmBody.appendChild(p); }
+    /* 陈旧警告：源 3 天以上没更新先说清，免得用户拿失效节点白折腾 */
+    if (typeof it.age_h==='number' && it.age_h>=72){
+      const wb=document.createElement('div'); wb.className='dm-stale';
+      wb.textContent='这个源 '+ageText(it.age_h).replace('前','')+'没更新了，节点可能大批失效，优先试别的。';
+      dmBody.appendChild(wb);
+    }
+    /* note 放信息卡上方作描述（详情①版式）；不再整段藏，只剔除与链接行重复的
+       「用 jsDelivr 推荐链接」分句，其余信息全显示 */
+    const noteText = it.note ? it.note.split('；').map(x=>x.trim()).filter(x=>x && !/jsDelivr|推荐链接/.test(x)).join('；') : '';
+    if (noteText){ const p=document.createElement('p'); p.className='dm-note'; p.textContent=noteText; dmBody.appendChild(p); }
     dmBody.appendChild(box);
     const w=document.createElement('div'); w.className='dm-warn';
     w.textContent='免费节点仅供学习测试，稳定性与安全性无法保证，请遵守当地法律法规。';
@@ -1141,13 +1212,13 @@ const GOVERNANCE = __GOVERNANCE__;
   }
   dmClose.addEventListener('click',closeDetail);
   dmOverlay.addEventListener('click',e=>{ if(e.target===dmOverlay) closeDetail(); });
-  dmCopy.addEventListener('click',()=>{
+  dmCopy.addEventListener('click',async()=>{
     if(!cur) return;
     const ru=recommendedUrl(cur.it, cur.cls);
-    copyText(ru,'已复制 '+cur.d.name+(ru!==cur.it.url?' 推荐订阅链接（jsDelivr）':' 订阅链接'));
+    if(!await copyText(ru,'已复制 '+cur.d.name+(ru!==cur.it.url?' 推荐订阅链接（jsDelivr）':' 订阅链接'))) return;
     if (!dmCopy._orig) dmCopy._orig=dmCopy.innerHTML;
     dmCopy.classList.add('done');
-    dmCopy.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>已复制';
+    dmCopy.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path class="ck" d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>已复制';
     clearTimeout(dmCopy._t);
     dmCopy._t=setTimeout(()=>{ dmCopy.classList.remove('done'); dmCopy.innerHTML=dmCopy._orig; },1200);
   });
@@ -1183,7 +1254,12 @@ const GOVERNANCE = __GOVERNANCE__;
   dmQr.addEventListener('click',()=>{ if(cur) openQr(recommendedUrl(cur.it, cur.cls), cur.d.name+' 订阅二维码', dmQr); });
   qrClose.addEventListener('click',closeQr);
   qrOverlay.addEventListener('click',e=>{ if(e.target===qrOverlay) closeQr(); });
-  qrCopy.addEventListener('click',()=>{ if(qrUrl) copyText(qrUrl,'已复制订阅链接'); });
+  qrCopy.addEventListener('click',async()=>{
+    if(!qrUrl || !await copyText(qrUrl,'已复制订阅链接')) return;
+    qrCopy.classList.add('done'); qrCopy.textContent='已复制';
+    clearTimeout(qrCopy._t);
+    qrCopy._t=setTimeout(()=>{ qrCopy.classList.remove('done'); qrCopy.textContent='复制订阅链接'; },1200);
+  });
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape') return;
     if(!qrOverlay.hidden) closeQr();
