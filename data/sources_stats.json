@@ -163,13 +163,13 @@
      "name": "新鲜度",
      "score": 10.0,
      "max": 10,
-     "note": "0 小时前更新"
+     "note": "1 小时前更新"
     },
     {
      "name": "稳定性",
-     "score": 13.0,
+     "score": 10.0,
      "max": 14,
-     "note": "连败 0 · 近 6 轮波动 13pp"
+     "note": "连败 1 · 近 6 轮波动 13pp"
     },
     {
      "name": "TCP 可连率",
@@ -284,12 +284,12 @@
    "effective": 298
   },
   {
-   "id": "zixf-base64",
-   "name": "node-sub-zixf",
-   "url": "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt",
+   "id": "v2go-all",
+   "name": "v2go",
+   "url": "https://raw.githubusercontent.com/Danialsamadi/v2go/main/AllConfigsSub.txt",
    "type": "aggregator",
-   "format": "v2ray-base64",
-   "license": null,
+   "format": "v2ray-plain",
+   "license": "GPL-3.0",
    "priority": 6,
    "checked_at": "12-25 05:13",
    "http": 200,
@@ -337,7 +337,7 @@
     },
     {
      "name": "独立新增",
-     "score": 8.3,
+     "score": 7.8,
      "max": 10,
      "note": "独立 433 条"
     },
@@ -357,7 +357,7 @@
      "name": "稳定性",
      "score": 12.0,
      "max": 14,
-     "note": "连败 0 · 近 6 轮波动 16pp"
+     "note": "连败 0 · 近 6 轮波动 20pp"
     },
     {
      "name": "TCP 可连率",
@@ -367,9 +367,9 @@
     },
     {
      "name": "合规/类型",
-     "score": 3.0,
+     "score": 6.0,
      "max": 6,
-     "note": "仓库未声明许可证 · 聚合"
+     "note": "有许可证 GPL-3.0 · 聚合"
     }
    ],
    "priority_penalty": 0,
@@ -625,9 +625,9 @@
     },
     {
      "name": "独立率",
-     "score": 4.9,
+     "score": 4.6,
      "max": 6,
-     "note": "独立率 41%"
+     "note": "独立率 39%"
     },
     {
      "name": "新鲜度",
@@ -848,11 +848,11 @@
    "effective": 12
   },
   {
-   "id": "andrejewild",
-   "name": "Andrejewild",
-   "url": "https://raw.githubusercontent.com/Andrejewild/hiddify-singbox-configs-ru/main/sub.txt",
-   "type": "original",
-   "format": "v2ray-plain",
+   "id": "radarhub-singbox",
+   "name": "radarhub·singbox",
+   "url": "https://radarhub.top/sing-box.json",
+   "type": "aggregator",
+   "format": "singbox-json",
    "license": null,
    "priority": 5,
    "checked_at": "12-25 05:13",
@@ -901,21 +901,21 @@
     },
     {
      "name": "独立新增",
-     "score": 4.0,
+     "score": 1.9,
      "max": 10,
-     "note": "独立 18 条"
+     "note": "独立 3 条"
     },
     {
      "name": "独立率",
-     "score": 6.0,
+     "score": 0.1,
      "max": 6,
-     "note": "独立率 90%"
+     "note": "独立率 1%"
     },
     {
      "name": "新鲜度",
-     "score": 10.0,
+     "score": 8.7,
      "max": 10,
-     "note": "0 小时前更新"
+     "note": "3 小时前更新"
     },
     {
      "name": "稳定性",
@@ -933,7 +933,7 @@
      "name": "合规/类型",
      "score": 3.0,
      "max": 6,
-     "note": "仓库未声明许可证 · 原创"
+     "note": "仓库未声明许可证 · 聚合"
     }
    ],
    "priority_penalty": 0,
@@ -942,11 +942,11 @@
    "effective": 7
   },
   {
-   "id": "radarhub-singbox",
-   "name": "radarhub·singbox",
-   "url": "https://radarhub.top/sing-box.json",
-   "type": "aggregator",
-   "format": "singbox-json",
+   "id": "pawdroid",
+   "name": "Pawdroid",
+   "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
+   "type": "original",
+   "format": "v2ray-base64",
    "license": null,
    "priority": 10,
    "checked_at": "12-25 05:13",
@@ -1197,7 +1197,7 @@
      "name": "新鲜度",
      "score": 10.0,
      "max": 10,
-     "note": "0 小时前更新"
+     "note": "1 小时前更新"
     },
     {
      "name": "稳定性",
@@ -1318,9 +1318,9 @@
    "effective": 0
   },
   {
-   "id": "ermao-clash-reachable",
-   "name": "尔毛子·可连Clash",
-   "url": "https://blog.ermao.net/sub/reachable/clash/ermao.net",
+   "id": "leilao-verified",
+   "name": "LeilaoMi·verified",
+   "url": "https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/verified.yaml",
    "type": "aggregator",
    "format": "clash",
    "license": "GPL-3.0",

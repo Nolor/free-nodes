@@ -16,6 +16,7 @@
 |---|---|---:|---:|---|
 | radarhub | radarhub·singbox | 409 | 100% | 高度重合 |
 | 尔毛子·可连Clash | 尔毛子·V2Ray | 260 | 85% | 高度重合 |
+| Au1rxx·免费订阅 | node-sub-zixf | 781 | 50% | 部分重合 |
 
 > 数据来自 source_keys.json（2026-12-25 05:13）。地址以 sha256 前 16 位存储（明文不落盘）。旧轮次无 source_keys.json 时用去重后的 nodes.json 兜底，那种口径下重合恒为 0，不能当成「没有重合」。样本 <20 条不判。
 

@@ -172,46 +172,46 @@
   {
    "key": "tw",
    "label": "中国台湾",
-   "count": 1,
+   "count": 4,
    "files": {
     "clash": {
      "file": "tw.yaml",
-     "verified": 1
+     "verified": 4
     },
     "singbox": {
      "file": "tw.json",
-     "verified": 1
+     "verified": 4
     },
     "uri": {
      "file": "tw.txt",
-     "verified": 1
+     "verified": 4
     },
     "b64": {
      "file": "tw.b64",
-     "verified": 1
+     "verified": 4
     }
    }
   },
   {
    "key": "jp",
    "label": "日本",
-   "count": 4,
+   "count": 10,
    "files": {
     "clash": {
      "file": "jp.yaml",
-     "verified": 4
+     "verified": 10
     },
     "singbox": {
      "file": "jp.json",
-     "verified": 4
+     "verified": 10
     },
     "uri": {
      "file": "jp.txt",
-     "verified": 4
+     "verified": 10
     },
     "b64": {
      "file": "jp.b64",
-     "verified": 4
+     "verified": 10
     }
    }
   },

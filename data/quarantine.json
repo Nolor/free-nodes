@@ -88,6 +88,14 @@
    }
   },
   {
+   "src": "cxddgtb",
+   "count": 19,
+   "by_reason": {
+    "条目结构异常（不是对象或字段类型不对）": 12,
+    "凭据不是合法 UUID（vmess/vless 无法握手）": 7
+   }
+  },
+  {
    "src": "Morpheus·lite",
    "count": 21,
    "by_reason": {
