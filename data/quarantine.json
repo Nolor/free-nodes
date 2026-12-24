@@ -576,23 +576,41 @@
    "server": "23.230.200.136",
    "port": 62000,
    "reason": "不支持的协议类型",
-   "src": "daily_free_vpn"
+   "src": "Ruk1ng001"
   },
   {
    "kind": "singbox",
    "type": "socks",
-   "name": "🇺🇸US_1073|795KB/s|B007-260618",
-   "server": "216.132.114.27",
-   "port": 62000,
+   "name": "D🔴🇵🇭hos_dokng.com_77ef5d81",
+   "server": "103.18.230.167",
+   "port": 42000,
    "reason": "不支持的协议类型",
-   "src": "daily_free_vpn"
+   "src": "Ruk1ng001"
   },
   {
    "kind": "singbox",
-   "type": "hysteria",
-   "name": "🇺🇸US_1378|776KB/s|S001-260618",
-   "server": "137.175.82.41",
-   "port": 25674,
+   "type": "socks",
+   "name": "D🔴🇮🇩hos_dokng.com_46094f91",
+   "server": "202.155.99.119",
+   "port": 62000,
+   "reason": "不支持的协议类型",
+   "src": "Ruk1ng001"
+  },
+  {
+   "kind": "singbox",
+   "type": "socks",
+   "name": "U⚪🇺🇸ukn_dokng.com_034ba6dd",
+   "server": "216.132.114.27",
+   "port": 62000,
+   "reason": "不支持的协议类型",
+   "src": "Ruk1ng001"
+  },
+  {
+   "kind": "singbox",
+   "type": "socks",
+   "name": "D🔴🇲🇽hos_dokng.com_445b01af",
+   "server": "144.225.47.8",
+   "port": 42000,
    "reason": "不支持的协议类型",
    "src": "daily_free_vpn"
   },

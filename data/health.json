@@ -11,7 +11,7 @@
  },
  "https://blog.ermao.net/sub/reachable/clash/ermao.net": {
   "streak_bad": 0,
-  "rate": 100,
+  "rate": 92,
   "total": 24,
   "ok": 24,
   "seen": "12-25 05:23",
@@ -459,7 +459,7 @@
     "name": "Ruk1ng001",
     "ewma": 0.0417,
     "parse_rate": 0.1588,
-    "real_rate": 0.2,
+    "real_rate": 0.1667,
     "zero_parse_streak": 0,
     "auto_disabled": false,
     "auto_disabled_reason": null,

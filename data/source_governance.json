@@ -873,7 +873,7 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 288,
@@ -1132,7 +1132,7 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 500,
@@ -1391,12 +1391,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 2423,
      "kept": 2398,
-     "dup_pct": 5.3,
+     "dup_pct": 5.8,
      "parse_rate": 0.9834,
      "real_rate": 0.0119,
      "round_score": 0.0117,
@@ -1650,12 +1650,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 2897,
      "kept": 2147,
-     "dup_pct": 65.7,
+     "dup_pct": 65.9,
      "parse_rate": 0.9884,
      "real_rate": 0.3294,
      "round_score": 0.3256,
@@ -1920,12 +1920,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
-     "ok": false,
-     "http": 503,
-     "parsed": 1993,
-     "kept": 822,
-     "dup_pct": 71.1,
+     "ts": "12-25 05:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 1992,
+     "kept": 829,
+     "dup_pct": 70.9,
      "parse_rate": 1.0,
      "real_rate": 0.378,
      "round_score": 0.378,
@@ -2190,12 +2190,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
-     "ok": false,
-     "http": 503,
+     "ts": "12-25 05:13",
+     "ok": true,
+     "http": 200,
      "parsed": 8,
-     "kept": 0,
-     "dup_pct": 100.0,
+     "kept": 8,
+     "dup_pct": 0.0,
      "parse_rate": 1.0,
      "real_rate": null,
      "round_score": null,
@@ -2449,12 +2449,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 7,
      "kept": 7,
-     "dup_pct": 28.6,
+     "dup_pct": 42.9,
      "parse_rate": 1.0,
      "real_rate": 0.2857,
      "round_score": 0.2857,
@@ -2708,12 +2708,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 389,
-     "kept": 193,
-     "dup_pct": 57.1,
+     "kept": 192,
+     "dup_pct": 75.1,
      "parse_rate": 0.9131,
      "real_rate": 0.1299,
      "round_score": 0.1186,
@@ -2967,7 +2967,7 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 6759,
@@ -3226,7 +3226,7 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 4,
@@ -3485,7 +3485,7 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 3887,
@@ -3744,12 +3744,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 33,
-     "kept": 24,
-     "dup_pct": 33.3,
+     "kept": 25,
+     "dup_pct": 39.4,
      "parse_rate": 1.0,
      "real_rate": 0.381,
      "round_score": 0.381,
@@ -4003,12 +4003,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 1491,
-     "kept": 0,
-     "dup_pct": 100.0,
+     "kept": 529,
+     "dup_pct": 71.0,
      "parse_rate": 1.0,
      "real_rate": null,
      "round_score": null,
@@ -4262,12 +4262,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 1577,
-     "kept": 428,
-     "dup_pct": 80.8,
+     "kept": 418,
+     "dup_pct": 80.1,
      "parse_rate": 0.9981,
      "real_rate": 0.2683,
      "round_score": 0.2678,
@@ -4521,12 +4521,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 2376,
-     "kept": 1647,
-     "dup_pct": 31.1,
+     "kept": 1575,
+     "dup_pct": 34.1,
      "parse_rate": 0.9921,
      "real_rate": 0.0759,
      "round_score": 0.0753,
@@ -4780,12 +4780,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 527,
-     "kept": 204,
-     "dup_pct": 61.3,
+     "kept": 216,
+     "dup_pct": 59.0,
      "parse_rate": 1.0,
      "real_rate": 0.1325,
      "round_score": 0.1325,
@@ -5013,7 +5013,7 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 285,
@@ -5272,7 +5272,7 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 500,
@@ -5531,7 +5531,7 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 48,
@@ -5801,12 +5801,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
-     "ok": false,
-     "http": 503,
+     "ts": "12-25 05:13",
+     "ok": true,
+     "http": 200,
      "parsed": 20,
-     "kept": 17,
-     "dup_pct": 15.0,
+     "kept": 18,
+     "dup_pct": 10.0,
      "parse_rate": 0.9524,
      "real_rate": 0.3571,
      "round_score": 0.3401,
@@ -5869,8 +5869,8 @@
    "ewma_base": null,
    "ewma_alpha": 0.3,
    "parse_rate": 0.1588,
-   "real_rate": 0.2,
-   "round_score": 0.0318,
+   "real_rate": 0.1667,
+   "round_score": 0.0265,
    "zero_parse_streak": 0,
    "auto_disabled": false,
    "auto_disabled_reason": null,
@@ -6060,7 +6060,7 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 27,
@@ -6319,12 +6319,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 2883,
-     "kept": 821,
-     "dup_pct": 75.3,
+     "kept": 806,
+     "dup_pct": 75.8,
      "parse_rate": 0.9746,
      "real_rate": 0.3659,
      "round_score": 0.3566,
@@ -6552,11 +6552,11 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 4021,
-     "kept": 2451,
+     "kept": 2452,
      "dup_pct": 39.0,
      "parse_rate": 0.8717,
      "real_rate": 0.1538,
@@ -6813,7 +6813,7 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 288,
@@ -7072,7 +7072,7 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 500,
@@ -7331,12 +7331,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 2423,
      "kept": 2398,
-     "dup_pct": 5.3,
+     "dup_pct": 5.8,
      "parse_rate": 0.9834,
      "real_rate": 0.0119,
      "round_score": 0.0117,
@@ -7590,12 +7590,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 2897,
      "kept": 2147,
-     "dup_pct": 65.7,
+     "dup_pct": 65.9,
      "parse_rate": 0.9884,
      "real_rate": 0.3294,
      "round_score": 0.3256,
@@ -7860,12 +7860,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
-     "ok": false,
-     "http": 503,
-     "parsed": 1993,
-     "kept": 822,
-     "dup_pct": 71.1,
+     "ts": "12-25 05:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 1992,
+     "kept": 829,
+     "dup_pct": 70.9,
      "parse_rate": 1.0,
      "real_rate": 0.378,
      "round_score": 0.378,
@@ -8130,12 +8130,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
-     "ok": false,
-     "http": 503,
+     "ts": "12-25 05:13",
+     "ok": true,
+     "http": 200,
      "parsed": 8,
-     "kept": 0,
-     "dup_pct": 100.0,
+     "kept": 8,
+     "dup_pct": 0.0,
      "parse_rate": 1.0,
      "real_rate": null,
      "round_score": null,
@@ -8389,12 +8389,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 7,
      "kept": 7,
-     "dup_pct": 28.6,
+     "dup_pct": 42.9,
      "parse_rate": 1.0,
      "real_rate": 0.2857,
      "round_score": 0.2857,
@@ -8648,12 +8648,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 389,
-     "kept": 193,
-     "dup_pct": 57.1,
+     "kept": 192,
+     "dup_pct": 75.1,
      "parse_rate": 0.9131,
      "real_rate": 0.1299,
      "round_score": 0.1186,
@@ -8907,7 +8907,7 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 6759,
@@ -9166,7 +9166,7 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 4,
@@ -9425,7 +9425,7 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 3887,
@@ -9684,12 +9684,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 33,
-     "kept": 24,
-     "dup_pct": 33.3,
+     "kept": 25,
+     "dup_pct": 39.4,
      "parse_rate": 1.0,
      "real_rate": 0.381,
      "round_score": 0.381,
@@ -9943,12 +9943,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 1491,
-     "kept": 0,
-     "dup_pct": 100.0,
+     "kept": 529,
+     "dup_pct": 71.0,
      "parse_rate": 1.0,
      "real_rate": null,
      "round_score": null,
@@ -10202,12 +10202,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 1577,
-     "kept": 428,
-     "dup_pct": 80.8,
+     "kept": 418,
+     "dup_pct": 80.1,
      "parse_rate": 0.9981,
      "real_rate": 0.2683,
      "round_score": 0.2678,
@@ -10461,12 +10461,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 2376,
-     "kept": 1647,
-     "dup_pct": 31.1,
+     "kept": 1575,
+     "dup_pct": 34.1,
      "parse_rate": 0.9921,
      "real_rate": 0.0759,
      "round_score": 0.0753,
@@ -10720,12 +10720,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 527,
-     "kept": 204,
-     "dup_pct": 61.3,
+     "kept": 216,
+     "dup_pct": 59.0,
      "parse_rate": 1.0,
      "real_rate": 0.1325,
      "round_score": 0.1325,
@@ -10953,7 +10953,7 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 285,
@@ -11212,7 +11212,7 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 500,
@@ -11471,7 +11471,7 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 48,
@@ -11741,12 +11741,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
-     "ok": false,
-     "http": 503,
+     "ts": "12-25 05:13",
+     "ok": true,
+     "http": 200,
      "parsed": 20,
-     "kept": 17,
-     "dup_pct": 15.0,
+     "kept": 18,
+     "dup_pct": 10.0,
      "parse_rate": 0.9524,
      "real_rate": 0.3571,
      "round_score": 0.3401,
@@ -11809,8 +11809,8 @@
    "ewma_base": null,
    "ewma_alpha": 0.3,
    "parse_rate": 0.1588,
-   "real_rate": 0.2,
-   "round_score": 0.0318,
+   "real_rate": 0.1667,
+   "round_score": 0.0265,
    "zero_parse_streak": 0,
    "auto_disabled": false,
    "auto_disabled_reason": null,
@@ -12000,7 +12000,7 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 27,
@@ -12259,12 +12259,12 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 2883,
-     "kept": 821,
-     "dup_pct": 75.3,
+     "kept": 806,
+     "dup_pct": 75.8,
      "parse_rate": 0.9746,
      "real_rate": 0.3659,
      "round_score": 0.3566,
@@ -12492,11 +12492,11 @@
      "run_id": "51642294981"
     },
     {
-     "ts": "12-25 05:02",
+     "ts": "12-25 05:13",
      "ok": true,
      "http": 200,
      "parsed": 4021,
-     "kept": 2451,
+     "kept": 2452,
      "dup_pct": 39.0,
      "parse_rate": 0.8717,
      "real_rate": 0.1538,

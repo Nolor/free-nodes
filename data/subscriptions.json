@@ -264,23 +264,23 @@
   {
    "key": "kr",
    "label": "韩国",
-   "count": 3,
+   "count": 4,
    "files": {
     "clash": {
      "file": "kr.yaml",
-     "verified": 3
+     "verified": 4
     },
     "singbox": {
      "file": "kr.json",
-     "verified": 3
+     "verified": 4
     },
     "uri": {
      "file": "kr.txt",
-     "verified": 3
+     "verified": 4
     },
     "b64": {
      "file": "kr.b64",
-     "verified": 3
+     "verified": 4
     }
    }
   },
