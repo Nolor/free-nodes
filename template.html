@@ -527,6 +527,11 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
 .seg>button{font-size:14px;padding:9px 0}
 @media(prefers-color-scheme:dark){#dmOverlay .dm-alt .k{color:#a09d96}#dmOverlay .dm-alt .v.mono{color:#b8b2a6}}
 @media(prefers-reduced-motion:reduce){#dmOverlay .dmodal{transition:none}}
+/* 详情下滑关闭 */
+#dmOverlay .dmodal{touch-action:pan-y;will-change:transform}
+#dmOverlay.dragging .dmodal{transition:none!important}
+#dmOverlay.dragging{transition:none!important}
+#dmOverlay.dragging .dm-head{cursor:grabbing}
 </style>
 </head>
 <body>
@@ -1288,6 +1293,91 @@ const GOVERNANCE = __GOVERNANCE__;
   /* 首屏入场播完后标记，之后切 tab 不再重播入场动画 */
   setTimeout(()=>document.documentElement.classList.add('entered'), 700);
 
+})();
+</script>
+<script>
+/* 详情悬空卡下滑关闭（用户实滑批准 2026-12-25）（原生 Pointer Events，Vaul 思路）
+   - 跟手：translateY 1:1，遮罩同步变淡
+   - 阈值：下滑 >110px 或速度 >0.55px/ms 且 >40px 关闭；否则回弹
+   - 冲突处理：按钮/链接上不起拖（复制点击不受影响）；卡内已滚动时不起拖，
+     只有 scrollTop=0 且向下才接管；横向为主不接管；拖过后吞掉随后的 click */
+(() => {
+  const ov=document.getElementById('dmOverlay');
+  const card=ov.querySelector('.dmodal');
+  const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(REDUCE) return;
+  let st=null;
+  const SCRIM=0.45;
+  function setY(dy){
+    const p=Math.min(dy/420,1);
+    card.style.transform='translateY('+dy+'px) scale('+(1-p*0.02)+')';
+    card.style.opacity=String(1-p*0.25);
+    ov.style.backgroundColor='rgba(24,27,26,'+(SCRIM*(1-p)).toFixed(3)+')';
+  }
+  function clearInline(){
+    card.style.transform='';card.style.opacity='';card.style.transition='';
+    ov.style.backgroundColor='';ov.style.transition='';
+    ov.classList.remove('dragging');
+  }
+  card.addEventListener('pointerdown',e=>{
+    if(!ov.classList.contains('show')) return;
+    if(e.pointerType==='mouse' && e.button!==0) return;
+    if(e.target.closest('button,a,input,textarea,select')) return; /* 复制/关闭按钮不抢 */
+    st={id:e.pointerId,x0:e.clientX,y0:e.clientY,dy:0,locked:false,
+        scrollTop:card.scrollTop,pts:[{t:performance.now(),y:e.clientY}]};
+  });
+  card.addEventListener('pointermove',e=>{
+    if(!st||e.pointerId!==st.id) return;
+    const dx=e.clientX-st.x0, dy=e.clientY-st.y0;
+    if(!st.locked){
+      if(st.scrollTop>0) { st=null; return; }        /* 卡内滚动中：不接管 */
+      if(Math.abs(dx)>10 && Math.abs(dx)>=Math.abs(dy)){ st=null; return; } /* 横向为主 */
+      if(dy<8) return;                                /* 未过方向锁 */
+      st.locked=true;
+      ov.classList.add('dragging');
+      try{card.setPointerCapture(e.pointerId)}catch(_){}
+    }
+    st.dy=Math.max(0,dy);
+    st.pts.push({t:performance.now(),y:e.clientY});
+    if(st.pts.length>6) st.pts.shift();
+    setY(st.dy);
+    e.preventDefault();
+  });
+  /* 触摸滚动拦截：接管后阻止页面/卡内滚动与下拉刷新 */
+  card.addEventListener('touchmove',e=>{ if(st&&st.locked) e.preventDefault(); },{passive:false});
+  function finish(cancelled){
+    if(!st) return;
+    const wasLocked=st.locked, dy=st.dy;
+    let vel=0;
+    if(st.pts.length>=2){
+      const a=st.pts[0], b=st.pts[st.pts.length-1];
+      if(b.t>a.t) vel=(b.y-a.y)/(b.t-a.t);
+    }
+    st=null;
+    if(!wasLocked) return;
+    /* 拖过就吞掉随后的 click，防误触遮罩/按钮 */
+    const swallow=ev=>{if(!ev.isTrusted)return;ev.stopPropagation();ev.preventDefault();};
+    document.addEventListener('click',swallow,{capture:true,once:true});
+    setTimeout(()=>document.removeEventListener('click',swallow,{capture:true}),350);
+    const dismiss=!cancelled && (dy>110 || (dy>40 && vel>0.55));
+    if(dismiss){
+      card.style.transition='transform .26s cubic-bezier(.32,.72,0,1),opacity .26s ease';
+      ov.style.transition='background-color .26s ease,opacity .2s ease';
+      card.style.transform='translateY(72vh) scale(.98)';
+      card.style.opacity='0';
+      ov.style.backgroundColor='rgba(24,27,26,0)';
+      document.getElementById('dmClose').click(); /* 走原关闭逻辑（焦点恢复/隐藏） */
+      setTimeout(clearInline,420);
+    }else{
+      card.style.transition='transform .34s cubic-bezier(.22,1.36,.36,1),opacity .25s ease';
+      ov.style.transition='background-color .3s ease';
+      card.style.transform='';card.style.opacity='';ov.style.backgroundColor='';
+      setTimeout(clearInline,380);
+    }
+    ov.classList.remove('dragging');
+  }
+  card.addEventListener('pointerup',()=>finish(false));
+  card.addEventListener('pointercancel',()=>finish(true));
 })();
 </script>
 </body>
