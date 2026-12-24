@@ -438,6 +438,38 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
 .g-dl a{background:rgba(204,120,92,.24);color:#e8a58c}
 .g-a{color:#c9c2b6}
 }
+
+/* ═══ 2026-12-24 UIUX 增补 6 项（用户批准全实施）═══ */
+/* ② logo 三节点呼吸：外圈三点轮流亮，6s 一轮克制 */
+@keyframes logoBreathe{0%,100%{opacity:.45}50%{opacity:1}}
+.hero .brand .logo circle:nth-of-type(1),.g-head .g-logo circle:nth-of-type(1){animation:logoBreathe 6s ease-in-out infinite}
+.hero .brand .logo circle:nth-of-type(2),.g-head .g-logo circle:nth-of-type(2){animation:logoBreathe 6s ease-in-out 2s infinite}
+.hero .brand .logo circle:nth-of-type(3),.g-head .g-logo circle:nth-of-type(3){animation:logoBreathe 6s ease-in-out 4s infinite}
+/* ④ 新鲜度绿点呼吸；数据旧（>12h）变灰停呼吸，JS 加 .stale */
+@keyframes dotPulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.45)}50%{box-shadow:0 0 0 6px rgba(74,222,128,0)}}
+.hero .hb i{animation:dotPulse 2.4s ease-in-out infinite}
+.hero .hb.stale i{background:#b0a696;animation:none}
+/* ③ 卡片/按钮按压；cardUp 改 backwards 填充，入场后 transform 还给按压态 */
+.scard{animation-fill-mode:backwards;transition:transform .15s var(--e-out),box-shadow .15s var(--e-out)}
+.scard:active{transform:scale(.98);box-shadow:0 0 2px rgba(60,40,20,.08)}
+.sc-btn:active{transform:scale(.96)}
+/* ① 复制成功勾号描边+轻弹 */
+@keyframes ckDraw{to{stroke-dashoffset:0}}
+@keyframes copyPop{40%{transform:scale(1.04)}}
+.sc-copy.copied{animation:copyPop .35s ease}
+.sc-copy .ck{stroke-dasharray:24;stroke-dashoffset:24;animation:ckDraw .45s ease forwards}
+/* ⑤ Tab 白胶囊滑动指示器：指示器滑、内容即时切（整页位移仍禁用） */
+.seg{position:relative}
+.seg-ind{position:absolute;left:0;top:0;background:#fff;border-radius:999px;box-shadow:0 3px 10px rgba(60,40,20,.16),0 1px 3px rgba(60,40,20,.10);z-index:0;pointer-events:none;transition:transform .25s cubic-bezier(.3,.9,.3,1),width .25s cubic-bezier(.3,.9,.3,1),height .25s cubic-bezier(.3,.9,.3,1)}
+.seg>button{position:relative;z-index:1}
+.seg>button.on{background:transparent;box-shadow:none}
+@media(prefers-color-scheme:dark){.seg-ind{background:#3a362f;box-shadow:0 3px 10px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.35)}.seg>button.on{background:transparent;box-shadow:none}}
+/* ⑥ 底栏玻璃拟态，低端回退纯色 */
+.tabbar{background:rgba(250,249,245,.72);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+@media(prefers-color-scheme:dark){.tabbar{background:rgba(24,23,21,.72)}}
+@supports not (backdrop-filter:blur(1px)){.tabbar{background:var(--surface)}}
+@media(prefers-color-scheme:dark){.hero{background:#252320;border-color:#35322c;color:#faf9f5}.hero h1,.hero .vp-main{color:#faf9f5}}
+@media(prefers-reduced-motion:reduce){.hero .brand .logo circle,.g-head .g-logo circle,.hero .hb i,.sc-copy.copied,.sc-copy .ck{animation:none}.sc-copy .ck{stroke-dashoffset:0}.seg-ind,.scard{transition:none}.scard:active,.sc-btn:active{transform:none}}
 </style>
 </head>
 <body>
@@ -838,6 +870,8 @@ const GOVERNANCE = __GOVERNANCE__;
     /* 顶栏时间显示完整年月日：数据只给“月-日 时:分”，补当年年份（数据每 3 小时刷新，年份即当年） */
     const updFull = /^\d{2}-\d{2} \d{2}:\d{2}$/.test(updVal) ? new Date().getFullYear()+'-'+updVal : updVal;
     document.getElementById('upd').textContent = updFull;
+    (function(){ const t=Date.parse(updFull.replace(' ','T')); const hb=document.querySelector('.hero .hb');
+      if(hb && !isNaN(t) && Date.now()-t>12*3600*1000) hb.classList.add('stale'); })();
     const hn=document.getElementById('heroNodes'), hsrc=document.getElementById('heroSrcs');
     if(hn && DATA.stats) hn.textContent = Number(DATA.stats.dedup||0).toLocaleString('en-US');
     if(hsrc && DATA.stats) hsrc.textContent = DATA.stats.sources;
@@ -858,6 +892,11 @@ const GOVERNANCE = __GOVERNANCE__;
   const TAB_NAME = {clash:'Clash', v2ray:'V2Ray', singbox:'Sing-box'};
   const seg = document.createElement('div');
   seg.className='seg'; seg.setAttribute('role','tablist'); seg.setAttribute('aria-label','协议分组');
+  const segInd=document.createElement('span'); segInd.className='seg-ind'; segInd.setAttribute('aria-hidden','true'); seg.appendChild(segInd);
+  function moveSegInd(){ const on=seg.querySelector('button.on'); if(!on) return;
+    segInd.style.width=on.offsetWidth+'px'; segInd.style.height=on.offsetHeight+'px';
+    segInd.style.transform='translate('+on.offsetLeft+'px,'+on.offsetTop+'px)'; }
+  window.addEventListener('resize', moveSegInd);
   const panels=[];
   DATA.groups.forEach((g, gi) => {
     const cls = GROUP_CLASS[gi] || 'clash';
@@ -865,6 +904,7 @@ const GOVERNANCE = __GOVERNANCE__;
       ((b.grade_score||0)-(a.grade_score||0)) || ((a.age_h??999)-(b.age_h??999)));
     const tab=document.createElement('button');
     tab.type='button'; tab.setAttribute('role','tab');
+    tab.dataset.key=cls;
     tab.setAttribute('aria-selected', gi===0?'true':'false');
     if (gi===0) tab.className='on';
     tab.append(document.createTextNode(TAB_NAME[cls]||g.title));
@@ -876,6 +916,7 @@ const GOVERNANCE = __GOVERNANCE__;
         b.setAttribute('aria-selected', i===gi?'true':'false');
       });
       panels.forEach((p,i)=>{ p.hidden = i!==gi; });
+      moveSegInd();
     });
     seg.appendChild(tab);
     const list=document.createElement('div');
@@ -921,7 +962,7 @@ const GOVERNANCE = __GOVERNANCE__;
           copyText(ru, '已复制 '+d.name+(ru!==it.url?' 推荐订阅链接（jsDelivr）':' 订阅链接'));
           const b=e.target.closest('.sc-btn');
           if (!b._copied) b._copied=b.textContent;
-          b.classList.add('copied'); b.textContent='已复制';
+          b.classList.add('copied'); b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="ck" d="M4 12.5l5 5L20 6.5"/></svg>已复制';
           clearTimeout(b._copyT);
           b._copyT=setTimeout(()=>{ b.classList.remove('copied'); b.textContent=b._copied; },1200);
           return;
@@ -943,6 +984,7 @@ const GOVERNANCE = __GOVERNANCE__;
   });
   var _lh=document.getElementById('loadHint');if(_lh)_lh.remove();
   groupsEl.appendChild(seg);
+  requestAnimationFrame(moveSegInd);
   panels.forEach(p=>groupsEl.appendChild(p));
   /* ── 详情弹层 ── */
   const dmOverlay=document.getElementById('dmOverlay');
