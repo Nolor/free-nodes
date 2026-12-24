@@ -330,11 +330,10 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
 .seg .pill{font-size:11px;font-weight:600;line-height:1;padding:3px 7px;border-radius:999px;background:#e2d9c8;color:#6c6558;font-variant-numeric:tabular-nums}
 .seg .on .pill{background:#f3ddd2;color:#b45a3c}
 .plist2[hidden]{display:none}
-.scard{background:#fff;border-radius:20px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(60,40,20,.06);animation:cardUp .45s cubic-bezier(.32,.72,0,1) both;animation-delay:calc(var(--ri,0)*30ms)}
+.scard{cursor:pointer;background:#fff;border-radius:20px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(60,40,20,.06);animation:cardUp .45s cubic-bezier(.32,.72,0,1) both;animation-delay:calc(var(--ri,0)*30ms)}
 .scard.dim{opacity:.75}
 .sc-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0}
 .sc-name{font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:#292524}
-.sc-badge{font-size:12px;padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:2px;background:#f3ddd2;color:#b45a3c;font-weight:600}
 .sc-meta{font-size:12px;color:#8a8178;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
 .sc-acts{display:flex;gap:10px;margin-top:10px}
 .sc-btn{border:0;font-size:15px;border-radius:12px;height:42px;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform var(--t-press) var(--e-out),background var(--t-press) var(--e-out)}
@@ -377,7 +376,6 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
 .seg .on .pill{background:rgba(204,120,92,.28);color:#e8a58c}
 .scard{background:#252320;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .sc-name{color:#faf9f5}
-.sc-badge{background:rgba(204,120,92,.24);color:#e8a58c}
 .sc-meta{color:#a09d96}
 .sc-qr{background:#2b2823;color:#d8d2c8}
 .sc-dt{background:rgba(125,155,118,.22);color:#a9c49e}
@@ -394,7 +392,7 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
 .dm-btn.ghost{background:#2b2823;color:#d8d2c8}
 }
 @media(prefers-reduced-motion:reduce){.scard{animation:none}}.hero{margin:4px 0 14px;padding:16px 20px 14px;border-radius:20px;color:#141413;background:#efe9de;border:1px solid #e6dfd8;--hero-bg:#efe9de}.hero .brand{align-items:center;gap:9px}.hero .brand .logo{background:transparent;color:#cc785c;width:28px;height:28px;border-radius:0}
-.hero .brand .logo svg{width:28px;height:28px;display:block}.hero h1{font-size:36px;letter-spacing:-1px;color:#141413;font-family:Georgia,'Noto Serif SC','Songti SC',serif;font-weight:500;line-height:1}.hero .tag{color:#6c6a64;font-size:13px;letter-spacing:1px}.hero .vp-main{margin:16px 0 0;font-family:Georgia,'Noto Serif SC','Songti SC',serif;font-size:clamp(17px,5.4vw,21px);line-height:1.28;font-weight:500;color:#141413;animation-delay:.05s;margin-top:14px}.hero .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center;animation-delay:.15s;row-gap:6px}.hero .hb{font-size:clamp(11px,3.2vw,12.5px);font-weight:600;padding:7px 10px;border-radius:999px;background:#faf9f5;color:#3d3d3a;white-space:nowrap;border:1px solid #e6dfd8;max-width:100%}.hero .vp-sub{margin:0 0 0 auto;font-size:clamp(11px,3.2vw,12.5px);line-height:1.6;color:#8a8578;animation-delay:.1s;margin-top:12px;text-align:right}.hero .head-hint{color:#8a8578;margin-top:12px;animation-delay:.2s;font-size:clamp(11px,3vw,11.5px);line-height:1.55}
+.hero .brand .logo svg{width:28px;height:28px;display:block}.hero h1{font-size:36px;letter-spacing:-1px;color:#141413;font-family:Georgia,'Noto Serif SC','Songti SC',serif;font-weight:500;line-height:1}.hero .tag{color:#6c6a64;font-size:13px;letter-spacing:1px}.hero .vp-main{margin:16px 0 0;font-family:Georgia,'Noto Serif SC','Songti SC',serif;font-size:clamp(17px,5.4vw,21px);line-height:1.28;font-weight:500;color:#141413;animation-delay:.05s;margin-top:14px}.hero .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center;animation-delay:.15s;row-gap:6px}.hero .hb{font-size:clamp(11px,3.2vw,12.5px);font-weight:600;padding:7px 10px;border-radius:999px;background:#faf9f5;color:#3d3d3a;white-space:nowrap;border:1px solid #e6dfd8;max-width:100%}.hero .vp-sub{margin:0 0 0 auto;font-size:clamp(11px,3.2vw,12.5px);line-height:1.6;color:#8a8578;animation-delay:.1s;margin-top:12px;text-align:right}.hero .head-hint{color:#8a8578;margin-top:12px;animation-delay:.2s;font-size:clamp(11px,3vw,11.5px);line-height:1.55;text-wrap:balance}
 @media(max-width:379px){.hero{padding:14px 16px 12px}.hero h1{font-size:32px}.hero .tag{font-size:11px}}
 @media(prefers-color-scheme:dark){.hero{--hero-bg:#252320}.hero .hb{background:#1f1e1b;border-color:#35322c}.hero .vp-sub{color:#a09d96}}
 
@@ -485,7 +483,7 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
     </div>
     <p class="vp-main"><b id="heroNodes">加载中…</b> 个节点 · 每 6 小时验一遍</p>
     <div class="badges"><span class="hb"><i></i>数据更新 <b id="upd">加载中…</b></span><span class="degraded-badge" id="degradedBadge" hidden></span><span class="vp-sub"><span id="heroSrcs">加载中…</span> 个订阅源</span></div>
-    <p class="head-hint">选分组点<b>「复制」</b>导入；直连失败挂代理，或点详情用备用链接。</p>
+    <p class="head-hint">选同系分组点<b>「复制订阅」</b>；失败点详情换备用链接</p>
   </header>
   <div id="groups"><p id="loadHint" style="text-align:center;color:var(--ink-3,#8a7f72);padding:32px 0">正在加载节点列表…</p></div>
 <script>setTimeout(function(){var h=document.getElementById("loadHint");if(h){h.textContent="加载失败，请刷新页面重试";["heroNodes","heroSrcs","upd"].forEach(function(i){var e=document.getElementById(i);if(e&&e.textContent==="加载中…")e.textContent="—";});}},8000);</script>
@@ -901,7 +899,7 @@ const GOVERNANCE = {"by_source_id": {"ermao-clash-reachable": {"ewma": 0.2041, "
   DATA.groups.forEach((g, gi) => {
     const cls = GROUP_CLASS[gi] || 'clash';
     const items = g.items.slice().sort((a,b)=>
-      ((b.grade_score||0)-(a.grade_score||0)) || ((a.age_h??999)-(b.age_h??999)));
+      ((a.age_h??9999)-(b.age_h??9999)) || ((b.grade_score||0)-(a.grade_score||0)));
     const tab=document.createElement('button');
     tab.type='button'; tab.setAttribute('role','tab');
     tab.dataset.key=cls;
@@ -927,12 +925,11 @@ const GOVERNANCE = {"by_source_id": {"ermao-clash-reachable": {"ewma": 0.2041, "
       const isolated = it.src_state==='isolated';
       const card=document.createElement('article');
       card.className='scard '+cls+(isolated?' dim':'');
+      card.tabIndex=0; card.setAttribute('role','button');
+      card.setAttribute('aria-label','查看 '+d.name+' 详情');
       card.style.setProperty('--ri', Math.min(ii,8));
       const top=document.createElement('div'); top.className='sc-top';
       const name=document.createElement('div'); name.className='sc-name'; name.textContent=d.name;
-      if (ii===0 && !isolated && (it.age_h??999)<=24){
-        const bd=document.createElement('span'); bd.className='sc-badge'; bd.textContent='首选'; name.appendChild(bd);
-      }
       if (isolated){
         const st=document.createElement('span'); st.className='r-status bad';
         st.innerHTML='<i></i>'; st.appendChild(document.createTextNode('已隔离')); name.appendChild(st);
@@ -971,7 +968,11 @@ const GOVERNANCE = {"by_source_id": {"ermao-clash-reachable": {"ewma": 0.2041, "
           openQr(recommendedUrl(it, cls), d.name+' 订阅二维码', e.target.closest('.sc-btn'));
           return;
         }
-        if (e.target.closest('[data-act="detail"]')) openDetail(it, d, cls, card);
+        if (e.target.closest('[data-act="detail"]')) { openDetail(it, d, cls, card); return; }
+        if (!e.target.closest('button')) openDetail(it, d, cls, card);
+      });
+      card.addEventListener('keydown', e=>{
+        if ((e.key==='Enter'||e.key===' ') && e.target===card){ e.preventDefault(); openDetail(it, d, cls, card); }
       });
       list.appendChild(card);
     });
