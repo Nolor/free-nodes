@@ -542,7 +542,7 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
     </div>
     <p class="vp-main"><b id="heroNodes">加载中…</b> 个节点 · 每 6 小时验一遍</p>
     <div class="badges"><span class="hb"><i></i>数据更新 <b id="upd">加载中…</b></span><span class="degraded-badge" id="degradedBadge" hidden></span><span class="vp-sub"><span id="heroSrcs">加载中…</span> 个订阅源</span></div>
-    <p class="head-hint">选同系分组点<b>「复制订阅」</b>；失败点详情换备用链接</p>
+    <p class="head-hint">复制订阅链接，导入相应客户端，国内直联导入失败点击详情换备用链接导入</p>
   </header>
   <div id="groups"><p id="loadHint" style="text-align:center;color:var(--ink-3,#8a7f72);padding:32px 0">正在加载节点列表…</p></div>
 <script>setTimeout(function(){var h=document.getElementById("loadHint");if(h){h.textContent="加载失败，请刷新页面重试";["heroNodes","heroSrcs","upd"].forEach(function(i){var e=document.getElementById(i);if(e&&e.textContent==="加载中…")e.textContent="—";});}},8000);</script>
