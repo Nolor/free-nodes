@@ -227,8 +227,6 @@ header{padding:16px 2px 10px}
 @media (hover:hover){ .ch-btn:hover{border-color:var(--d-ink)} }
 .dm-row .v .sub{display:block;margin-top:2px}
 .dm-note{font-size:12px;color:var(--d-ink-2);line-height:1.6;margin:12px 0 4px;text-wrap:pretty}
-.dm-warn{color:var(--ink-3);font-size:11px;margin:10px 2px 4px;text-wrap:pretty}
-.dm-acts{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;background:var(--d-bg);border-top:1px solid var(--d-line)}
 /* 主按钮：Cohere button-primary——near-black pill（深色下反白），32px 圆角 */
 .dm-btn{
   min-height:44px;border-radius:32px;border:1px solid transparent;padding:12px 24px;
@@ -363,8 +361,6 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
 @media(hover:hover){.ch-btn:hover{background:#dbe7d3}}
 .dm-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7d9b76;margin-right:7px}
 .dm-dot.warn{background:#d9954b}
-.dm-warn{font-size:12px;color:#a39a8d;line-height:1.6;margin:16px 2px 14px}
-.dm-acts{gap:12px;padding:4px 20px calc(20px + env(safe-area-inset-bottom,0px));border-top:0}
 .dm-btn{min-height:50px;border-radius:14px;font-size:16px;font-weight:700}
 .dm-btn.ghost{background:#efe9de;color:#57534e;border-color:transparent;font-weight:500}
 .qr-sheet{border-radius:26px}
@@ -386,7 +382,6 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
 .dm-row .k{color:#d8d2c8}
 .dm-row .v .sub{color:#a09d96}
 .ch-btn{background:rgba(125,155,118,.22);color:#a9c49e}
-.dm-warn{color:#a09d96}
 .dm-btn.ghost{background:#2b2823;color:#d8d2c8}
 }
 @media(prefers-reduced-motion:reduce){.scard{animation:none}}.hero{margin:4px 0 14px;padding:16px 20px 14px;border-radius:20px;color:#141413;background:#efe9de;border:1px solid #e6dfd8;--hero-bg:#efe9de}.hero .brand{align-items:center;gap:9px}.hero .brand .logo{background:transparent;color:#cc785c;width:28px;height:28px;border-radius:0}
@@ -480,16 +475,12 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
 .dm-row .v .url{white-space:normal;overflow:visible;text-overflow:clip;word-break:break-all;line-height:1.55}
 .ch-btn{min-width:64px}
 .ch-btn.done{background:#7d9b76;color:#fff;animation:copyPop .35s ease}
-.dm-fold{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border:0;border-bottom:1px solid var(--d-line);background:none;color:#57534e;font-size:14px;font-weight:600;text-align:left;cursor:pointer;transition:opacity var(--t-press) var(--e-out)}
-.dm-fold:active{opacity:.6}
-.dm-fold-t{color:#4a6741;flex:none}
-.dm-alts .dm-row:last-child{border-bottom:1px solid var(--d-line)}
 .dm-stale{background:#f7e3d8;color:#9a4a2e;border-radius:14px;padding:10px 13px;font-size:13.5px;line-height:1.5;margin:8px 0 12px}
 .dm-btn.done{background:#7d9b76;color:#fff}
 .dm-btn:active,.ch-btn:active,.dm-close:active{transform:scale(.96)}
 /* 动画与主页同节奏：cardUp 入场交错、复制勾号描边、展开走胶囊滑动曲线 */
 .overlay.show .dm-note,.overlay.show .dm-stale{animation:cardUp .45s cubic-bezier(.32,.72,0,1) backwards}
-.overlay.show .dm-card .dm-row,.overlay.show .dm-fold{animation:cardUp .45s cubic-bezier(.32,.72,0,1) backwards}
+.overlay.show .dm-card .dm-row{animation:cardUp .45s cubic-bezier(.32,.72,0,1) backwards}
 .overlay.show .dm-card>*:nth-child(1){animation-delay:.06s}
 .overlay.show .dm-card>*:nth-child(2){animation-delay:.09s}
 .overlay.show .dm-card>*:nth-child(3){animation-delay:.12s}
@@ -497,23 +488,45 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
 .overlay.show .dm-card>*:nth-child(5){animation-delay:.18s}
 .overlay.show .dm-card>*:nth-child(6){animation-delay:.21s}
 .overlay.show .dm-card>*:nth-child(n+7){animation-delay:.24s}
-.dm-alts .dm-row{animation:none!important}
-.dm-fold.open+.dm-alts .dm-row{animation:cardUp .45s cubic-bezier(.32,.72,0,1) backwards!important}
-.dm-fold.open+.dm-alts .dm-row:nth-child(2){animation-delay:.03s}
-.dm-fold.open+.dm-alts .dm-row:nth-child(3){animation-delay:.06s}
-.dm-chev{display:inline-block;font-style:normal;transition:transform .25s cubic-bezier(.3,.9,.3,1)}
-.dm-fold.open .dm-chev{transform:rotate(180deg)}
 .dm-btn.done{animation:copyPop .35s ease}
 .dm-btn.done svg{animation:none}
 .dm-btn .ck{stroke-dasharray:24;stroke-dashoffset:24;animation:ckDraw .45s ease forwards}
 @media(prefers-color-scheme:dark){
-.dm-fold{color:#d8d2c8}.dm-fold-t{color:#a9c49e}
 .dm-stale{background:rgba(204,120,92,.18);color:#e8a58c}
 .dm-row .v .sub{color:#b8b2a6}
 .dm-sub{color:#b8b2a6}
 .ch-btn.done,.dm-btn.done{background:#7d9b76;color:#fff}
 }
-@media(prefers-reduced-motion:reduce){.ch-btn.done,.dm-btn.done{animation:none}.dm-btn .ck{animation:none;stroke-dashoffset:0}.dm-chev{transition:none}.overlay.show .dm-note,.overlay.show .dm-stale,.overlay.show .dm-card .dm-row,.overlay.show .dm-fold,.dm-fold.open+.dm-alts .dm-row{animation:none!important}.dm-btn:active,.ch-btn:active,.dm-close:active{transform:none}.dm-fold{transition:none}}
+@media(prefers-reduced-motion:reduce){.ch-btn.done,.dm-btn.done{animation:none}.dm-btn .ck{animation:none;stroke-dashoffset:0}.overlay.show .dm-note,.overlay.show .dm-stale,.overlay.show .dm-card .dm-row{animation:none!important}.dm-btn:active,.ch-btn:active,.dm-close:active{transform:none}}
+
+/* ═══ 2026-12-24 详情悬空居中紧凑小卡（用户批准上线）═══ */
+#dmOverlay{align-items:center;padding:calc(14px + env(safe-area-inset-bottom,0px)) 12px;box-sizing:border-box}
+#dmOverlay .dmodal{width:100%;max-width:520px;border-radius:26px;max-height:calc(100dvh - 28px - 2*env(safe-area-inset-bottom,0px));box-shadow:0 24px 60px rgba(41,37,36,.28),0 4px 16px rgba(41,37,36,.16);opacity:0;transform:translateY(56px) scale(.98);transition:transform var(--t-sheet) var(--e-out),opacity var(--t-sheet) var(--e-out)}
+#dmOverlay.show .dmodal{opacity:1;transform:translateY(0) scale(1)}
+#dmOverlay:not(.show) .dmodal{transition:transform .25s var(--e-in),opacity .2s var(--e-in)}
+@media(min-width:560px){#dmOverlay{padding:32px}#dmOverlay .dmodal{max-height:calc(100dvh - 64px)}}
+@media(prefers-color-scheme:dark){#dmOverlay .dmodal{box-shadow:0 24px 60px rgba(0,0,0,.55),0 4px 16px rgba(0,0,0,.4)}}
+#dmOverlay .dm-head{padding:14px 16px 2px}
+#dmOverlay .dm-body{padding:2px 14px 14px}
+#dmOverlay .dm-note{margin:4px 0 10px;font-size:13px;line-height:1.5}
+#dmOverlay .dm-card{padding:2px 14px}
+#dmOverlay .dm-row{padding:8px 0;gap:8px}
+#dmOverlay .dm-title{font-size:22px}
+#dmOverlay .dm-sub{font-size:12px}
+#dmOverlay .dm-row .k{width:78px;font-size:12.5px}
+#dmOverlay .dm-row .v{font-size:13px}
+#dmOverlay .dm-row .v.mono{font-size:11.5px;line-height:1.45;letter-spacing:-.2px}
+#dmOverlay .dm-row .v .url{line-height:1.45}
+#dmOverlay .dm-alt .k{font-size:11.5px;color:#a39a8d;font-weight:500}
+#dmOverlay .dm-alt .v.mono{font-size:10.5px;color:#8a8178}
+#dmOverlay .dm-alt .ch-btn{font-size:11.5px;padding:5px 11px;opacity:.85}
+#dmOverlay .ch-btn{font-size:12px;padding:6px 12px;min-height:30px}
+.sc-name{font-size:16.5px}
+.sc-meta{font-size:11.5px}
+.sc-btn{font-size:14px;height:40px}
+.seg>button{font-size:14px;padding:9px 0}
+@media(prefers-color-scheme:dark){#dmOverlay .dm-alt .k{color:#a09d96}#dmOverlay .dm-alt .v.mono{color:#b8b2a6}}
+@media(prefers-reduced-motion:reduce){#dmOverlay .dmodal{transition:none}}
 </style>
 </head>
 <body>
@@ -586,10 +599,6 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
       <button class="dm-close" id="dmClose" type="button" aria-label="关闭详情">✕</button>
     </div>
     <div class="dm-body" id="dmBody"></div>
-    <div class="dm-acts">
-      <button class="dm-btn" id="dmCopy" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>复制订阅</button>
-      <button class="dm-btn ghost" id="dmQr" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/></svg>二维码</button>
-    </div>
   </div>
 </div>
 
@@ -1037,7 +1046,6 @@ const GOVERNANCE = {"by_source_id": {"ermao-clash-reachable": {"ewma": 0.2226, "
   const dmOverlay=document.getElementById('dmOverlay');
   const dmTitle=document.getElementById('dmTitle'), dmSub=document.getElementById('dmSub');
   const dmBody=document.getElementById('dmBody'), dmClose=document.getElementById('dmClose');
-  const dmCopy=document.getElementById('dmCopy'), dmQr=document.getElementById('dmQr');
   let cur=null, lastFocus=null;
 
   function row(k, vHtml, mono){
@@ -1048,7 +1056,7 @@ const GOVERNANCE = {"by_source_id": {"ermao-clash-reachable": {"ewma": 0.2226, "
   }
   /* 链接行：标签 + 一行省略的地址 + 说明 + 自己的复制按钮，复制哪条一目了然 */
   function linkRow(k, url, note, copyMsg, hideCopy){
-    const r=document.createElement('div'); r.className='dm-row';
+    const r=document.createElement('div'); r.className='dm-row'+(k.startsWith('备用')?' dm-alt':'');
     const kk=document.createElement('span'); kk.className='k'; kk.textContent=k;
     const vv=document.createElement('div'); vv.className='v mono';
     const u=document.createElement('span'); u.className='url'; u.textContent=url; u.title=url; vv.appendChild(u);
@@ -1121,26 +1129,11 @@ const GOVERNANCE = {"by_source_id": {"ermao-clash-reachable": {"ewma": 0.2226, "
         {k:'备用 · ghproxy',url:alt.ghproxy,note:'',msg:'已复制 ghproxy 备用链接'}
       ] : [])
     ];
-    box.appendChild(linkRow(links[0].k,links[0].url,links[0].note,links[0].msg, links.length===1));
-    if (links.length>1){
-      const fold=document.createElement('button');
-      fold.type='button'; fold.className='dm-fold'; fold.setAttribute('aria-expanded','false');
-      fold.innerHTML='<span>备用链接（'+(links.length-1)+' 条，内容相同）</span><span class="dm-fold-t">展开 <i class="dm-chev">∨</i></span>';
-      const altBox=document.createElement('div'); altBox.className='dm-alts'; altBox.hidden=true;
-      links.slice(1).forEach(l=>altBox.appendChild(linkRow(l.k,l.url,l.note,l.msg)));
-      fold.addEventListener('click',()=>{
-        const open=altBox.hidden; altBox.hidden=!open;
-        fold.setAttribute('aria-expanded',String(open));
-        fold.classList.toggle('open',open);
-        fold.querySelector('.dm-fold-t').firstChild.textContent=open?'收起 ':'展开 ';
-      });
-      box.append(fold,altBox);
-    }
-    if (it.cnbad!==undefined && !(it.note && /国内直连可能下载失败|需要代理|挂代理/.test(it.note))) box.appendChild(row('国内更新','<span class="dm-dot'+(it.cnbad?' warn':'')+'"></span>'+(it.cnbad?'可能需要代理才能更新':'可直连更新')));
-    const okList=(it.ok&&it.ok.length)?it.ok:[];
-    const tautology = okList.length===1 && ((cls==='clash'&&okList[0]==='Clash')||(cls==='singbox'&&okList[0]==='sing-box'));
-    if (!tautology) box.appendChild(row('客户端','<span class="sub">'+(okList.length?okList.map(esc).join('、'):'按分组内核选择')+'</span>'));
-    if (it.freq) box.appendChild(row('更新频率',esc(it.freq)));
+    links.forEach(l=>box.appendChild(linkRow(l.k,l.url,l.note,l.msg)));
+    /* 客户端按类合并写：Clash Meta 与 Verge Rev 同类不分开列；只标注哪些软件能用 */
+    const CLIENTS={clash:['Clash Meta / Verge Rev','FlClash','Hiddify'],v2ray:['v2rayNG / v2rayN','小火箭','Hiddify'],singbox:['sing-box','Hiddify']};
+    const okList=CLIENTS[cls]||it.ok||[];
+    box.appendChild(row('客户端','<span class="sub">'+okList.map(esc).join('、')+'</span>'));
     /* P7：被自动标记停用的源，在详情卡里写清原因（只标不删，见 sources.yaml 注释） */
     if (gov&&gov.auto_disabled)
       box.appendChild(row('停用原因',esc(gov.auto_disabled_reason||'连续多轮解析为 0，已标记停用')));
@@ -1155,11 +1148,6 @@ const GOVERNANCE = {"by_source_id": {"ermao-clash-reachable": {"ewma": 0.2226, "
     const noteText = it.note ? it.note.split('；').map(x=>x.trim()).filter(x=>x && !/jsDelivr|推荐链接/.test(x)).join('；') : '';
     if (noteText){ const p=document.createElement('p'); p.className='dm-note'; p.textContent=noteText; dmBody.appendChild(p); }
     dmBody.appendChild(box);
-    const w=document.createElement('div'); w.className='dm-warn';
-    w.textContent='免费节点仅供学习测试，稳定性与安全性无法保证，请遵守当地法律法规。';
-    /* 底部主按钮写清复制的是哪条 */
-    dmCopy.lastChild.textContent = rec ? '复制推荐链接' : '复制订阅链接';
-    dmBody.appendChild(w);
     /* 展开：优先 View Transitions（共享元素行名 → 标题），不支持则回退现有上滑；
        关闭沿原路返回（CSS 反向滑出），不在 VT 里做，避免新旧快照缺元素 */
     const rowName = fromRow ? fromRow.querySelector('.sc-name') : null;
@@ -1212,17 +1200,6 @@ const GOVERNANCE = {"by_source_id": {"ermao-clash-reachable": {"ewma": 0.2226, "
   }
   dmClose.addEventListener('click',closeDetail);
   dmOverlay.addEventListener('click',e=>{ if(e.target===dmOverlay) closeDetail(); });
-  dmCopy.addEventListener('click',async()=>{
-    if(!cur) return;
-    const ru=recommendedUrl(cur.it, cur.cls);
-    if(!await copyText(ru,'已复制 '+cur.d.name+(ru!==cur.it.url?' 推荐订阅链接（jsDelivr）':' 订阅链接'))) return;
-    if (!dmCopy._orig) dmCopy._orig=dmCopy.innerHTML;
-    dmCopy.classList.add('done');
-    dmCopy.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path class="ck" d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>已复制';
-    clearTimeout(dmCopy._t);
-    dmCopy._t=setTimeout(()=>{ dmCopy.classList.remove('done'); dmCopy.innerHTML=dmCopy._orig; },1200);
-  });
-
   /* ── 二维码（复用 QR 编码器）── */
   const qrOverlay=document.getElementById('qrOverlay');
   const qrTitle=document.getElementById('qrTitle'), qrCanvas=document.getElementById('qrCanvas');
@@ -1251,7 +1228,6 @@ const GOVERNANCE = {"by_source_id": {"ermao-clash-reachable": {"ewma": 0.2226, "
     requestAnimationFrame(()=>qrOverlay.classList.add('show'));
     sheet.focus({preventScroll:true});
   }
-  dmQr.addEventListener('click',()=>{ if(cur) openQr(recommendedUrl(cur.it, cur.cls), cur.d.name+' 订阅二维码', dmQr); });
   qrClose.addEventListener('click',closeQr);
   qrOverlay.addEventListener('click',e=>{ if(e.target===qrOverlay) closeQr(); });
   qrCopy.addEventListener('click',async()=>{
