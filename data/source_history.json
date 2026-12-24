@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 09:00",
+ "updated": "2026-12-24 09:21",
  "rounds": 30,
  "sources": {
   "cxddgtb-easy": [
@@ -122,6 +122,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 69.0,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 2287,
+    "unique": 1455,
+    "alive_pct": 100,
+    "real_pct": 11.7,
+    "rtest": 77,
+    "rok": 9,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "au1rxx-clash": [
@@ -244,6 +259,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 70.2,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 1993,
+    "unique": 547,
+    "alive_pct": 100,
+    "real_pct": 22.5,
+    "rtest": 80,
+    "rok": 18,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "cbusifabcap-singbox": [
@@ -366,6 +396,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 65.0,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 2661,
+    "unique": 523,
+    "alive_pct": 100,
+    "real_pct": 24.0,
+    "rtest": 75,
+    "rok": 18,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "zixf-base64": [
@@ -488,6 +533,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 65.6,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 1421,
+    "unique": 340,
+    "alive_pct": 100,
+    "real_pct": 26.0,
+    "rtest": 73,
+    "rok": 19,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "radarhub-clash": [
@@ -610,6 +670,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 60.1,
+    "grade": "C",
+    "state": "ok",
+    "parsed": 496,
+    "unique": 9,
+    "alive_pct": 100,
+    "real_pct": 30.0,
+    "rtest": 70,
+    "rok": 21,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "v2go-all": [
@@ -732,6 +807,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 68.9,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 1965,
+    "unique": 350,
+    "alive_pct": 100,
+    "real_pct": 28.4,
+    "rtest": 74,
+    "rok": 21,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "nirevil-pattng": [
@@ -854,6 +944,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 64.9,
+    "grade": "C",
+    "state": "ok",
+    "parsed": 450,
+    "unique": 145,
+    "alive_pct": 100,
+    "real_pct": 21.0,
+    "rtest": 81,
+    "rok": 17,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "freeharbor-verified": [
@@ -976,6 +1081,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 63.2,
+    "grade": "C",
+    "state": "ok",
+    "parsed": 945,
+    "unique": 407,
+    "alive_pct": 100,
+    "real_pct": 18.2,
+    "rtest": 22,
+    "rok": 4,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "radarhub-singbox": [
@@ -1098,6 +1218,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 44.5,
+    "grade": "D",
+    "state": "ok",
+    "parsed": 496,
+    "unique": 3,
+    "alive_pct": 100,
+    "real_pct": 14.3,
+    "rtest": 7,
+    "rok": 1,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "leilao-verified": [
@@ -1220,6 +1355,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 41.2,
+    "grade": "D",
+    "state": "ok",
+    "parsed": 8,
+    "unique": 8,
+    "alive_pct": 100,
+    "real_pct": 0.0,
+    "rtest": 8,
+    "rok": 0,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "pawdroid": [
@@ -1342,6 +1492,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 50.2,
+    "grade": "C",
+    "state": "ok",
+    "parsed": 18,
+    "unique": 15,
+    "alive_pct": 100,
+    "real_pct": 10.0,
+    "rtest": 10,
+    "rok": 1,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "free18": [
@@ -1464,6 +1629,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 51.1,
+    "grade": "C",
+    "state": "ok",
+    "parsed": 4,
+    "unique": 4,
+    "alive_pct": 100,
+    "real_pct": 33.3,
+    "rtest": 3,
+    "rok": 1,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "ermao-clash-reachable": [
@@ -1586,6 +1766,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 68.8,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 234,
+    "unique": 50,
+    "alive_pct": 100,
+    "real_pct": 29.7,
+    "rtest": 74,
+    "rok": 22,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "ermao-v2ray": [
@@ -1708,6 +1903,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 60.1,
+    "grade": "C",
+    "state": "ok",
+    "parsed": 351,
+    "unique": 75,
+    "alive_pct": 100,
+    "real_pct": 11.0,
+    "rtest": 73,
+    "rok": 8,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "andrejewild": [
@@ -1830,6 +2040,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 66.6,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 20,
+    "unique": 17,
+    "alive_pct": 100,
+    "real_pct": 41.7,
+    "rtest": 12,
+    "rok": 5,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "anaer": [
@@ -1952,6 +2177,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 59.3,
+    "grade": "C",
+    "state": "ok",
+    "parsed": 2416,
+    "unique": 2294,
+    "alive_pct": 92,
+    "real_pct": 6.8,
+    "rtest": 74,
+    "rok": 5,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "ruk1ng001-singbox": [
@@ -2074,6 +2314,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 43.0,
+    "grade": "D",
+    "state": "ok",
+    "parsed": 34,
+    "unique": 9,
+    "alive_pct": 83,
+    "real_pct": 9.1,
+    "rtest": 11,
+    "rok": 1,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "awesome-vpn": [
@@ -2196,6 +2451,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 43.6,
+    "grade": "D",
+    "state": "ok",
+    "parsed": 23,
+    "unique": 2,
+    "alive_pct": 95,
+    "real_pct": 10.0,
+    "rtest": 10,
+    "rok": 1,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "barabama": [
@@ -2318,6 +2588,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 66.8,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 2897,
+    "unique": 978,
+    "alive_pct": 83,
+    "real_pct": 22.9,
+    "rtest": 70,
+    "rok": 16,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "aliilapro": [
@@ -2440,6 +2725,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 69.3,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 7869,
+    "unique": 4377,
+    "alive_pct": 71,
+    "real_pct": 13.7,
+    "rtest": 73,
+    "rok": 10,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "matinghanbari": [
@@ -2562,6 +2862,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 55.5,
+    "grade": "C",
+    "state": "ok",
+    "parsed": 3888,
+    "unique": 1264,
+    "alive_pct": 46,
+    "real_pct": 2.5,
+    "rtest": 81,
+    "rok": 2,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "openray-singbox": [
@@ -2654,6 +2969,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 53.8,
+    "grade": "C",
+    "state": "ok",
+    "parsed": 4021,
+    "unique": 2452,
+    "alive_pct": 88,
+    "real_pct": 9.9,
+    "rtest": 71,
+    "rok": 7,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ],
   "morpheus-lite": [
@@ -2746,6 +3076,21 @@
     "fails_streak": 0,
     "penalty": 0,
     "run_id": "51478289968"
+   },
+   {
+    "ts": "2026-12-24 09:21",
+    "score": 61.7,
+    "grade": "C",
+    "state": "ok",
+    "parsed": 289,
+    "unique": 82,
+    "alive_pct": 100,
+    "real_pct": 15.5,
+    "rtest": 71,
+    "rok": 11,
+    "fails_streak": 0,
+    "penalty": 0,
+    "run_id": "51481626677"
    }
   ]
  },
