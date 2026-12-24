@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 23:00",
+ "updated": "2026-12-25 02:18",
  "sources": [
   {
    "id": "cxddgtb-easy",
@@ -9,27 +9,27 @@
    "format": "v2ray-plain",
    "license": "MIT",
    "priority": 6,
-   "checked_at": "12-24 23:00",
+   "checked_at": "12-25 02:18",
    "http": 200,
-   "http_ms": 76,
-   "source_age_h": 2.7,
+   "http_ms": 34,
+   "source_age_h": 6.0,
    "parsed": 2366,
    "declared": 2382,
-   "kept": 1664,
-   "unique": 1656,
-   "dup": 710,
+   "kept": 1665,
+   "unique": 1658,
+   "dup": 708,
    "probe_total": 24,
    "probe_ok": 24,
    "alive_pct": 100,
-   "rtest": 78,
+   "rtest": 73,
    "rok": 1,
-   "real_pct": 1.3,
+   "real_pct": 1.4,
    "fails_total": 0,
    "fails_streak": 0,
    "last_error": null,
    "quality": 100,
    "observation_cap": null,
-   "score": 58.0,
+   "score": 58.1,
    "grade": "C",
    "grade_raw": "C",
    "state": "ok",
@@ -37,9 +37,9 @@
    "dims": [
     {
      "name": "真实可用率",
-     "score": 1.3,
+     "score": 1.4,
      "max": 32,
-     "note": "1/78 = 1%"
+     "note": "1/73 = 1%"
     },
     {
      "name": "真实可用条数",
@@ -51,13 +51,13 @@
      "name": "样本置信",
      "score": 4.0,
      "max": 4,
-     "note": "样本 78 条"
+     "note": "样本 73 条"
     },
     {
      "name": "独立新增",
      "score": 10.0,
      "max": 10,
-     "note": "独立 1656 条"
+     "note": "独立 1658 条"
     },
     {
      "name": "独立率",
@@ -69,7 +69,7 @@
      "name": "新鲜度",
      "score": 8.7,
      "max": 10,
-     "note": "3 小时前更新"
+     "note": "6 小时前更新"
     },
     {
      "name": "稳定性",
@@ -92,102 +92,8 @@
    ],
    "priority_penalty": 0,
    "priority_eff": 6,
-   "dup_rate": 30.0,
-   "effective": 22
-  },
-  {
-   "id": "cbusifabcap-singbox",
-   "name": "daily_free_vpn",
-   "url": "https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/sing-box.yml",
-   "type": "aggregator",
-   "format": "singbox-json",
-   "license": null,
-   "priority": 6,
-   "checked_at": "12-24 23:00",
-   "http": 200,
-   "http_ms": 73,
-   "source_age_h": 0.1,
-   "parsed": 3046,
-   "declared": 3115,
-   "kept": 837,
-   "unique": 679,
-   "dup": 2367,
-   "probe_total": 24,
-   "probe_ok": 24,
-   "alive_pct": 100,
-   "rtest": 76,
-   "rok": 16,
-   "real_pct": 21.1,
-   "fails_total": 0,
-   "fails_streak": 0,
-   "last_error": null,
-   "quality": 100,
-   "observation_cap": null,
-   "score": 64.0,
-   "grade": "C",
-   "grade_raw": "C",
-   "state": "ok",
-   "state_label": "正常",
-   "dims": [
-    {
-     "name": "真实可用率",
-     "score": 12.2,
-     "max": 32,
-     "note": "16/76 = 21%"
-    },
-    {
-     "name": "真实可用条数",
-     "score": 4.2,
-     "max": 10,
-     "note": "可用 16 条"
-    },
-    {
-     "name": "样本置信",
-     "score": 4.0,
-     "max": 4,
-     "note": "样本 76 条"
-    },
-    {
-     "name": "独立新增",
-     "score": 8.9,
-     "max": 10,
-     "note": "独立 679 条"
-    },
-    {
-     "name": "独立率",
-     "score": 2.7,
-     "max": 6,
-     "note": "独立率 22%"
-    },
-    {
-     "name": "新鲜度",
-     "score": 10.0,
-     "max": 10,
-     "note": "0 小时前更新"
-    },
-    {
-     "name": "稳定性",
-     "score": 11.0,
-     "max": 14,
-     "note": "连败 0 · 近 6 轮波动 28pp"
-    },
-    {
-     "name": "TCP 可连率",
-     "score": 8.0,
-     "max": 8,
-     "note": "可连 100%"
-    },
-    {
-     "name": "合规/类型",
-     "score": 3.0,
-     "max": 6,
-     "note": "仓库未声明许可证 · 聚合"
-    }
-   ],
-   "priority_penalty": 0,
-   "priority_eff": 6,
-   "dup_rate": 77.7,
-   "effective": 143
+   "dup_rate": 29.9,
+   "effective": 23
   },
   {
    "id": "au1rxx-clash",
@@ -197,27 +103,27 @@
    "format": "clash",
    "license": "MIT",
    "priority": 8,
-   "checked_at": "12-24 23:00",
+   "checked_at": "12-25 02:18",
    "http": 200,
-   "http_ms": 81,
-   "source_age_h": 0.7,
-   "parsed": 1995,
-   "declared": 1995,
-   "kept": 829,
-   "unique": 584,
+   "http_ms": 31,
+   "source_age_h": 0.0,
+   "parsed": 1994,
+   "declared": 1994,
+   "kept": 814,
+   "unique": 583,
    "dup": 1411,
    "probe_total": 24,
    "probe_ok": 24,
    "alive_pct": 100,
-   "rtest": 81,
-   "rok": 17,
-   "real_pct": 21.0,
+   "rtest": 77,
+   "rok": 18,
+   "real_pct": 23.4,
    "fails_total": 0,
    "fails_streak": 0,
    "last_error": null,
    "quality": 100,
    "observation_cap": null,
-   "score": 69.7,
+   "score": 70.9,
    "grade": "B",
    "grade_raw": "B",
    "state": "ok",
@@ -225,27 +131,27 @@
    "dims": [
     {
      "name": "真实可用率",
-     "score": 12.2,
+     "score": 13.3,
      "max": 32,
-     "note": "17/81 = 21%"
+     "note": "18/77 = 23%"
     },
     {
      "name": "真实可用条数",
-     "score": 4.3,
+     "score": 4.4,
      "max": 10,
-     "note": "可用 17 条"
+     "note": "可用 18 条"
     },
     {
      "name": "样本置信",
      "score": 4.0,
      "max": 4,
-     "note": "样本 81 条"
+     "note": "样本 77 条"
     },
     {
      "name": "独立新增",
      "score": 8.7,
      "max": 10,
-     "note": "独立 584 条"
+     "note": "独立 583 条"
     },
     {
      "name": "独立率",
@@ -257,7 +163,7 @@
      "name": "新鲜度",
      "score": 10.0,
      "max": 10,
-     "note": "1 小时前更新"
+     "note": "0 小时前更新"
     },
     {
      "name": "稳定性",
@@ -280,38 +186,38 @@
    ],
    "priority_penalty": 0,
    "priority_eff": 8,
-   "dup_rate": 70.7,
-   "effective": 123
+   "dup_rate": 70.8,
+   "effective": 136
   },
   {
-   "id": "zixf-base64",
-   "name": "node-sub-zixf",
-   "url": "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt",
+   "id": "cbusifabcap-singbox",
+   "name": "daily_free_vpn",
+   "url": "https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/sing-box.yml",
    "type": "aggregator",
-   "format": "v2ray-base64",
+   "format": "singbox-json",
    "license": null,
    "priority": 6,
-   "checked_at": "12-24 23:00",
+   "checked_at": "12-25 02:18",
    "http": 200,
-   "http_ms": 75,
-   "source_age_h": 8.6,
-   "parsed": 1404,
-   "declared": 1406,
-   "kept": 558,
-   "unique": 418,
-   "dup": 986,
+   "http_ms": 34,
+   "source_age_h": 0.1,
+   "parsed": 2896,
+   "declared": 2951,
+   "kept": 758,
+   "unique": 644,
+   "dup": 2252,
    "probe_total": 24,
    "probe_ok": 24,
    "alive_pct": 100,
-   "rtest": 69,
-   "rok": 10,
-   "real_pct": 14.5,
+   "rtest": 78,
+   "rok": 15,
+   "real_pct": 19.2,
    "fails_total": 0,
    "fails_streak": 0,
    "last_error": null,
    "quality": 100,
    "observation_cap": null,
-   "score": 58.3,
+   "score": 64.0,
    "grade": "C",
    "grade_raw": "C",
    "state": "ok",
@@ -319,39 +225,39 @@
    "dims": [
     {
      "name": "真实可用率",
-     "score": 9.1,
+     "score": 11.4,
      "max": 32,
-     "note": "10/69 = 14%"
+     "note": "15/78 = 19%"
     },
     {
      "name": "真实可用条数",
-     "score": 3.6,
+     "score": 4.1,
      "max": 10,
-     "note": "可用 10 条"
+     "note": "可用 15 条"
     },
     {
      "name": "样本置信",
      "score": 4.0,
      "max": 4,
-     "note": "样本 69 条"
+     "note": "样本 78 条"
     },
     {
      "name": "独立新增",
-     "score": 8.3,
+     "score": 8.8,
      "max": 10,
-     "note": "独立 418 条"
+     "note": "独立 644 条"
     },
     {
      "name": "独立率",
-     "score": 3.6,
+     "score": 2.7,
      "max": 6,
-     "note": "独立率 30%"
+     "note": "独立率 22%"
     },
     {
      "name": "新鲜度",
-     "score": 6.7,
+     "score": 10.0,
      "max": 10,
-     "note": "9 小时前更新"
+     "note": "0 小时前更新"
     },
     {
      "name": "稳定性",
@@ -374,38 +280,38 @@
    ],
    "priority_penalty": 0,
    "priority_eff": 6,
-   "dup_rate": 70.2,
-   "effective": 61
+   "dup_rate": 77.8,
+   "effective": 124
   },
   {
-   "id": "v2go-all",
-   "name": "v2go",
-   "url": "https://raw.githubusercontent.com/Danialsamadi/v2go/main/AllConfigsSub.txt",
+   "id": "zixf-base64",
+   "name": "node-sub-zixf",
+   "url": "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt",
    "type": "aggregator",
-   "format": "v2ray-plain",
-   "license": "GPL-3.0",
+   "format": "v2ray-base64",
+   "license": null,
    "priority": 6,
-   "checked_at": "12-24 23:00",
+   "checked_at": "12-25 02:18",
    "http": 200,
-   "http_ms": 75,
-   "source_age_h": 9.1,
-   "parsed": 1604,
-   "declared": 1608,
-   "kept": 449,
-   "unique": 312,
-   "dup": 1292,
+   "http_ms": 38,
+   "source_age_h": 11.9,
+   "parsed": 1404,
+   "declared": 1406,
+   "kept": 562,
+   "unique": 427,
+   "dup": 977,
    "probe_total": 24,
    "probe_ok": 24,
    "alive_pct": 100,
-   "rtest": 73,
-   "rok": 10,
-   "real_pct": 13.7,
+   "rtest": 81,
+   "rok": 19,
+   "real_pct": 23.5,
    "fails_total": 0,
    "fails_streak": 0,
    "last_error": null,
    "quality": 100,
    "observation_cap": null,
-   "score": 59.2,
+   "score": 63.4,
    "grade": "C",
    "grade_raw": "C",
    "state": "ok",
@@ -413,45 +319,45 @@
    "dims": [
     {
      "name": "真实可用率",
-     "score": 8.7,
+     "score": 13.3,
      "max": 32,
-     "note": "10/73 = 14%"
+     "note": "19/81 = 23%"
     },
     {
      "name": "真实可用条数",
-     "score": 3.6,
+     "score": 4.5,
      "max": 10,
-     "note": "可用 10 条"
+     "note": "可用 19 条"
     },
     {
      "name": "样本置信",
      "score": 4.0,
      "max": 4,
-     "note": "样本 73 条"
+     "note": "样本 81 条"
     },
     {
      "name": "独立新增",
-     "score": 7.9,
+     "score": 8.3,
      "max": 10,
-     "note": "独立 312 条"
+     "note": "独立 427 条"
     },
     {
      "name": "独立率",
-     "score": 2.3,
+     "score": 3.6,
      "max": 6,
-     "note": "独立率 19%"
+     "note": "独立率 30%"
     },
     {
      "name": "新鲜度",
      "score": 6.7,
      "max": 10,
-     "note": "9 小时前更新"
+     "note": "12 小时前更新"
     },
     {
      "name": "稳定性",
      "score": 12.0,
      "max": 14,
-     "note": "连败 0 · 近 6 轮波动 20pp"
+     "note": "连败 0 · 近 6 轮波动 16pp"
     },
     {
      "name": "TCP 可连率",
@@ -461,15 +367,15 @@
     },
     {
      "name": "合规/类型",
-     "score": 6.0,
+     "score": 3.0,
      "max": 6,
-     "note": "有许可证 GPL-3.0 · 聚合"
+     "note": "仓库未声明许可证 · 聚合"
     }
    ],
    "priority_penalty": 0,
    "priority_eff": 6,
-   "dup_rate": 80.5,
-   "effective": 43
+   "dup_rate": 69.6,
+   "effective": 100
   },
   {
    "id": "radarhub-clash",
@@ -479,27 +385,27 @@
    "format": "clash",
    "license": null,
    "priority": 9,
-   "checked_at": "12-24 23:00",
+   "checked_at": "12-25 02:18",
    "http": 200,
-   "http_ms": 152,
+   "http_ms": 215,
    "source_age_h": 0.0,
    "parsed": 500,
    "declared": 500,
-   "kept": 403,
+   "kept": 408,
    "unique": 10,
    "dup": 490,
    "probe_total": 24,
    "probe_ok": 24,
    "alive_pct": 100,
-   "rtest": 77,
-   "rok": 13,
-   "real_pct": 16.9,
+   "rtest": 75,
+   "rok": 29,
+   "real_pct": 38.7,
    "fails_total": 0,
    "fails_streak": 0,
    "last_error": null,
    "quality": 100,
    "observation_cap": null,
-   "score": 53.7,
+   "score": 64.5,
    "grade": "C",
    "grade_raw": "C",
    "state": "ok",
@@ -507,21 +413,21 @@
    "dims": [
     {
      "name": "真实可用率",
-     "score": 10.3,
+     "score": 19.9,
      "max": 32,
-     "note": "13/77 = 17%"
+     "note": "29/75 = 39%"
     },
     {
      "name": "真实可用条数",
-     "score": 3.9,
+     "score": 5.1,
      "max": 10,
-     "note": "可用 13 条"
+     "note": "可用 29 条"
     },
     {
      "name": "样本置信",
      "score": 4.0,
      "max": 4,
-     "note": "样本 77 条"
+     "note": "样本 75 条"
     },
     {
      "name": "独立新增",
@@ -563,37 +469,37 @@
    "priority_penalty": 0,
    "priority_eff": 9,
    "dup_rate": 98.0,
-   "effective": 2
+   "effective": 4
   },
   {
-   "id": "nirevil-pattng",
-   "name": "NiREvil",
-   "url": "https://raw.githubusercontent.com/NiREvil/vless/main/sub/cf-for-pattng.txt",
+   "id": "v2go-all",
+   "name": "v2go",
+   "url": "https://raw.githubusercontent.com/Danialsamadi/v2go/main/AllConfigsSub.txt",
    "type": "aggregator",
-   "format": "v2ray-base64",
+   "format": "v2ray-plain",
    "license": "GPL-3.0",
    "priority": 6,
-   "checked_at": "12-24 23:00",
+   "checked_at": "12-25 02:18",
    "http": 200,
-   "http_ms": 75,
-   "source_age_h": 1.3,
-   "parsed": 527,
-   "declared": 527,
-   "kept": 218,
-   "unique": 218,
-   "dup": 309,
+   "http_ms": 32,
+   "source_age_h": 2.5,
+   "parsed": 1577,
+   "declared": 1580,
+   "kept": 303,
+   "unique": 207,
+   "dup": 1370,
    "probe_total": 24,
    "probe_ok": 24,
    "alive_pct": 100,
-   "rtest": 82,
-   "rok": 11,
-   "real_pct": 13.4,
+   "rtest": 77,
+   "rok": 21,
+   "real_pct": 27.3,
    "fails_total": 0,
    "fails_streak": 0,
    "last_error": null,
    "quality": 100,
    "observation_cap": null,
-   "score": 65.6,
+   "score": 67.3,
    "grade": "B",
    "grade_raw": "B",
    "state": "ok",
@@ -601,45 +507,45 @@
    "dims": [
     {
      "name": "真实可用率",
-     "score": 8.5,
+     "score": 15.1,
      "max": 32,
-     "note": "11/82 = 13%"
+     "note": "21/77 = 27%"
     },
     {
      "name": "真实可用条数",
-     "score": 3.7,
+     "score": 4.6,
      "max": 10,
-     "note": "可用 11 条"
+     "note": "可用 21 条"
     },
     {
      "name": "样本置信",
      "score": 4.0,
      "max": 4,
-     "note": "样本 82 条"
+     "note": "样本 77 条"
     },
     {
      "name": "独立新增",
-     "score": 7.4,
+     "score": 7.3,
      "max": 10,
-     "note": "独立 218 条"
+     "note": "独立 207 条"
     },
     {
      "name": "独立率",
-     "score": 5.0,
+     "score": 1.6,
      "max": 6,
-     "note": "独立率 41%"
+     "note": "独立率 13%"
     },
     {
      "name": "新鲜度",
-     "score": 10.0,
+     "score": 8.7,
      "max": 10,
-     "note": "1 小时前更新"
+     "note": "2 小时前更新"
     },
     {
      "name": "稳定性",
-     "score": 13.0,
+     "score": 12.0,
      "max": 14,
-     "note": "连败 0 · 近 6 轮波动 15pp"
+     "note": "连败 0 · 近 6 轮波动 20pp"
     },
     {
      "name": "TCP 可连率",
@@ -656,38 +562,38 @@
    ],
    "priority_penalty": 0,
    "priority_eff": 6,
-   "dup_rate": 58.6,
-   "effective": 29
+   "dup_rate": 86.9,
+   "effective": 57
   },
   {
-   "id": "ermao-v2ray",
-   "name": "尔毛子·V2Ray",
-   "url": "https://blog.ermao.net/sub/v2ray/ermao.net",
+   "id": "nirevil-pattng",
+   "name": "NiREvil",
+   "url": "https://raw.githubusercontent.com/NiREvil/vless/main/sub/cf-for-pattng.txt",
    "type": "aggregator",
-   "format": "v2ray-plain",
+   "format": "v2ray-base64",
    "license": "GPL-3.0",
-   "priority": 9,
-   "checked_at": "12-24 23:00",
+   "priority": 6,
+   "checked_at": "12-25 02:18",
    "http": 200,
-   "http_ms": 479,
-   "source_age_h": 0.0,
-   "parsed": 389,
-   "declared": 426,
-   "kept": 193,
-   "unique": 126,
-   "dup": 263,
+   "http_ms": 35,
+   "source_age_h": 4.6,
+   "parsed": 527,
+   "declared": 527,
+   "kept": 215,
+   "unique": 215,
+   "dup": 312,
    "probe_total": 24,
    "probe_ok": 24,
    "alive_pct": 100,
-   "rtest": 73,
-   "rok": 2,
-   "real_pct": 2.7,
+   "rtest": 76,
+   "rok": 11,
+   "real_pct": 14.5,
    "fails_total": 0,
    "fails_streak": 0,
    "last_error": null,
    "quality": 100,
    "observation_cap": null,
-   "score": 55.5,
+   "score": 64.7,
    "grade": "C",
    "grade_raw": "C",
    "state": "ok",
@@ -695,45 +601,45 @@
    "dims": [
     {
      "name": "真实可用率",
-     "score": 2.4,
+     "score": 9.1,
      "max": 32,
-     "note": "2/73 = 3%"
+     "note": "11/76 = 14%"
     },
     {
      "name": "真实可用条数",
-     "score": 1.6,
+     "score": 3.7,
      "max": 10,
-     "note": "可用 2 条"
+     "note": "可用 11 条"
     },
     {
      "name": "样本置信",
      "score": 4.0,
      "max": 4,
-     "note": "样本 73 条"
+     "note": "样本 76 条"
     },
     {
      "name": "独立新增",
-     "score": 6.6,
+     "score": 7.3,
      "max": 10,
-     "note": "独立 126 条"
+     "note": "独立 215 条"
     },
     {
      "name": "独立率",
-     "score": 3.9,
+     "score": 4.9,
      "max": 6,
-     "note": "独立率 32%"
+     "note": "独立率 41%"
     },
     {
      "name": "新鲜度",
-     "score": 10.0,
+     "score": 8.7,
      "max": 10,
-     "note": "0 小时前更新"
+     "note": "5 小时前更新"
     },
     {
      "name": "稳定性",
      "score": 13.0,
      "max": 14,
-     "note": "连败 0 · 近 6 轮波动 11pp"
+     "note": "连败 0 · 近 6 轮波动 12pp"
     },
     {
      "name": "TCP 可连率",
@@ -749,9 +655,9 @@
     }
    ],
    "priority_penalty": 0,
-   "priority_eff": 9,
-   "dup_rate": 67.6,
-   "effective": 3
+   "priority_eff": 6,
+   "dup_rate": 59.2,
+   "effective": 31
   },
   {
    "id": "morpheus-lite",
@@ -761,27 +667,27 @@
    "format": "v2ray-plain",
    "license": "MIT",
    "priority": 6,
-   "checked_at": "12-24 23:00",
+   "checked_at": "12-25 02:18",
    "http": 200,
-   "http_ms": 74,
-   "source_age_h": 1.1,
-   "parsed": 284,
+   "http_ms": 31,
+   "source_age_h": 1.3,
+   "parsed": 285,
    "declared": 301,
-   "kept": 60,
-   "unique": 53,
-   "dup": 231,
+   "kept": 54,
+   "unique": 44,
+   "dup": 241,
    "probe_total": 24,
    "probe_ok": 24,
    "alive_pct": 100,
-   "rtest": 58,
+   "rtest": 52,
    "rok": 6,
-   "real_pct": 10.3,
+   "real_pct": 11.5,
    "fails_total": 0,
    "fails_streak": 0,
    "last_error": null,
    "quality": 100,
    "observation_cap": null,
-   "score": 57.4,
+   "score": 57.1,
    "grade": "C",
    "grade_raw": "C",
    "state": "ok",
@@ -789,9 +695,9 @@
    "dims": [
     {
      "name": "真实可用率",
-     "score": 6.9,
+     "score": 7.6,
      "max": 32,
-     "note": "6/58 = 10%"
+     "note": "6/52 = 12%"
     },
     {
      "name": "真实可用条数",
@@ -801,21 +707,21 @@
     },
     {
      "name": "样本置信",
-     "score": 3.9,
+     "score": 3.5,
      "max": 4,
-     "note": "样本 58 条"
+     "note": "样本 52 条"
     },
     {
      "name": "独立新增",
-     "score": 5.5,
+     "score": 5.2,
      "max": 10,
-     "note": "独立 53 条"
+     "note": "独立 44 条"
     },
     {
      "name": "独立率",
-     "score": 2.2,
+     "score": 1.9,
      "max": 6,
-     "note": "独立率 19%"
+     "note": "独立率 15%"
     },
     {
      "name": "新鲜度",
@@ -827,7 +733,7 @@
      "name": "稳定性",
      "score": 12.0,
      "max": 14,
-     "note": "连败 0 · 近 6 轮波动 23pp"
+     "note": "连败 0 · 近 6 轮波动 24pp"
     },
     {
      "name": "TCP 可连率",
@@ -844,7 +750,7 @@
    ],
    "priority_penalty": 0,
    "priority_eff": 6,
-   "dup_rate": 81.3,
+   "dup_rate": 84.6,
    "effective": 5
   },
   {
@@ -855,27 +761,27 @@
    "format": "v2ray-plain",
    "license": "MIT",
    "priority": 7,
-   "checked_at": "12-24 23:00",
+   "checked_at": "12-25 02:18",
    "http": 200,
-   "http_ms": 76,
-   "source_age_h": 0.6,
-   "parsed": 34,
-   "declared": 34,
-   "kept": 21,
-   "unique": 18,
-   "dup": 16,
+   "http_ms": 33,
+   "source_age_h": 0.9,
+   "parsed": 38,
+   "declared": 38,
+   "kept": 20,
+   "unique": 17,
+   "dup": 21,
    "probe_total": 24,
    "probe_ok": 24,
    "alive_pct": 100,
-   "rtest": 20,
+   "rtest": 18,
    "rok": 5,
-   "real_pct": 25.0,
+   "real_pct": 27.8,
    "fails_total": 0,
    "fails_streak": 0,
    "last_error": null,
    "quality": 100,
    "observation_cap": null,
-   "score": 63.0,
+   "score": 64.6,
    "grade": "C",
    "grade_raw": "C",
    "state": "ok",
@@ -883,9 +789,9 @@
    "dims": [
     {
      "name": "真实可用率",
-     "score": 14.0,
+     "score": 15.3,
      "max": 32,
-     "note": "5/20 = 25%"
+     "note": "5/18 = 28%"
     },
     {
      "name": "真实可用条数",
@@ -895,21 +801,21 @@
     },
     {
      "name": "样本置信",
-     "score": 1.3,
+     "score": 1.2,
      "max": 4,
-     "note": "样本 20 条"
+     "note": "样本 18 条"
     },
     {
      "name": "独立新增",
      "score": 4.0,
      "max": 10,
-     "note": "独立 18 条"
+     "note": "独立 17 条"
     },
     {
      "name": "独立率",
-     "score": 6.0,
+     "score": 5.4,
      "max": 6,
-     "note": "独立率 53%"
+     "note": "独立率 45%"
     },
     {
      "name": "新鲜度",
@@ -919,9 +825,9 @@
     },
     {
      "name": "稳定性",
-     "score": 11.0,
+     "score": 12.0,
      "max": 14,
-     "note": "连败 0 · 近 6 轮波动 25pp"
+     "note": "连败 0 · 近 6 轮波动 19pp"
     },
     {
      "name": "TCP 可连率",
@@ -938,8 +844,8 @@
    ],
    "priority_penalty": 0,
    "priority_eff": 7,
-   "dup_rate": 47.1,
-   "effective": 4
+   "dup_rate": 55.3,
+   "effective": 5
   },
   {
    "id": "andrejewild",
@@ -949,27 +855,27 @@
    "format": "v2ray-plain",
    "license": null,
    "priority": 5,
-   "checked_at": "12-24 23:00",
+   "checked_at": "12-25 02:18",
    "http": 200,
-   "http_ms": 71,
-   "source_age_h": 1.1,
+   "http_ms": 32,
+   "source_age_h": 0.0,
    "parsed": 20,
    "declared": 21,
-   "kept": 17,
-   "unique": 17,
-   "dup": 3,
+   "kept": 18,
+   "unique": 18,
+   "dup": 2,
    "probe_total": 18,
    "probe_ok": 18,
    "alive_pct": 100,
-   "rtest": 10,
-   "rok": 1,
-   "real_pct": 10.0,
+   "rtest": 14,
+   "rok": 2,
+   "real_pct": 14.3,
    "fails_total": 0,
    "fails_streak": 0,
    "last_error": null,
    "quality": 100,
    "observation_cap": null,
-   "score": 50.4,
+   "score": 53.5,
    "grade": "C",
    "grade_raw": "C",
    "state": "ok",
@@ -977,45 +883,45 @@
    "dims": [
     {
      "name": "真实可用率",
-     "score": 6.7,
+     "score": 9.0,
      "max": 32,
-     "note": "1/10 = 10%"
+     "note": "2/14 = 14%"
     },
     {
      "name": "真实可用条数",
-     "score": 1.0,
+     "score": 1.6,
      "max": 10,
-     "note": "可用 1 条"
+     "note": "可用 2 条"
     },
     {
      "name": "样本置信",
-     "score": 0.7,
+     "score": 0.9,
      "max": 4,
-     "note": "样本 10 条"
+     "note": "样本 14 条"
     },
     {
      "name": "独立新增",
      "score": 4.0,
      "max": 10,
-     "note": "独立 17 条"
+     "note": "独立 18 条"
     },
     {
      "name": "独立率",
      "score": 6.0,
      "max": 6,
-     "note": "独立率 85%"
+     "note": "独立率 90%"
     },
     {
      "name": "新鲜度",
      "score": 10.0,
      "max": 10,
-     "note": "1 小时前更新"
+     "note": "0 小时前更新"
     },
     {
      "name": "稳定性",
      "score": 11.0,
      "max": 14,
-     "note": "连败 0 · 近 6 轮波动 42pp"
+     "note": "连败 0 · 近 6 轮波动 32pp"
     },
     {
      "name": "TCP 可连率",
@@ -1032,8 +938,8 @@
    ],
    "priority_penalty": 0,
    "priority_eff": 5,
-   "dup_rate": 15.0,
-   "effective": 2
+   "dup_rate": 10.0,
+   "effective": 3
   },
   {
    "id": "radarhub-singbox",
@@ -1043,61 +949,61 @@
    "format": "singbox-json",
    "license": null,
    "priority": 10,
-   "checked_at": "12-24 23:00",
+   "checked_at": "12-25 02:18",
    "http": 200,
-   "http_ms": 147,
+   "http_ms": 124,
    "source_age_h": 0.0,
    "parsed": 500,
    "declared": 523,
-   "kept": 10,
-   "unique": 2,
-   "dup": 498,
+   "kept": 12,
+   "unique": 4,
+   "dup": 496,
    "probe_total": 24,
    "probe_ok": 24,
    "alive_pct": 100,
-   "rtest": 4,
-   "rok": 0,
-   "real_pct": 0.0,
+   "rtest": 8,
+   "rok": 2,
+   "real_pct": 25.0,
    "fails_total": 0,
    "fails_streak": 0,
    "last_error": null,
    "quality": 100,
    "observation_cap": null,
-   "score": 34.8,
-   "grade": "D",
-   "grade_raw": "D",
+   "score": 50.4,
+   "grade": "C",
+   "grade_raw": "C",
    "state": "ok",
    "state_label": "正常",
    "dims": [
     {
      "name": "真实可用率",
-     "score": 0.0,
+     "score": 14.0,
      "max": 32,
-     "note": "0/4 = 0%"
+     "note": "2/8 = 25%"
     },
     {
      "name": "真实可用条数",
-     "score": 0.0,
+     "score": 1.6,
      "max": 10,
-     "note": "可用 0 条"
+     "note": "可用 2 条"
     },
     {
      "name": "样本置信",
-     "score": 0.3,
+     "score": 0.5,
      "max": 4,
-     "note": "样本 4 条"
+     "note": "样本 8 条"
     },
     {
      "name": "独立新增",
-     "score": 1.5,
+     "score": 2.2,
      "max": 10,
-     "note": "独立 2 条"
+     "note": "独立 4 条"
     },
     {
      "name": "独立率",
-     "score": 0.0,
+     "score": 0.1,
      "max": 6,
-     "note": "独立率 0%"
+     "note": "独立率 1%"
     },
     {
      "name": "新鲜度",
@@ -1107,9 +1013,9 @@
     },
     {
      "name": "稳定性",
-     "score": 12.0,
+     "score": 11.0,
      "max": 14,
-     "note": "连败 0 · 近 6 轮波动 23pp"
+     "note": "连败 0 · 近 6 轮波动 38pp"
     },
     {
      "name": "TCP 可连率",
@@ -1126,8 +1032,8 @@
    ],
    "priority_penalty": 0,
    "priority_eff": 10,
-   "dup_rate": 99.6,
-   "effective": 0
+   "dup_rate": 99.2,
+   "effective": 1
   },
   {
    "id": "leilao-verified",
@@ -1137,10 +1043,10 @@
    "format": "clash",
    "license": "MIT",
    "priority": 7,
-   "checked_at": "12-24 23:00",
+   "checked_at": "12-25 02:18",
    "http": 200,
-   "http_ms": 73,
-   "source_age_h": 0.7,
+   "http_ms": 35,
+   "source_age_h": 4.0,
    "parsed": 8,
    "declared": 8,
    "kept": 8,
@@ -1148,6 +1054,100 @@
    "dup": 0,
    "probe_total": 8,
    "probe_ok": 8,
+   "alive_pct": 100,
+   "rtest": 6,
+   "rok": 1,
+   "real_pct": 16.7,
+   "fails_total": 0,
+   "fails_streak": 0,
+   "last_error": null,
+   "quality": 100,
+   "observation_cap": null,
+   "score": 55.3,
+   "grade": "C",
+   "grade_raw": "C",
+   "state": "ok",
+   "state_label": "正常",
+   "dims": [
+    {
+     "name": "真实可用率",
+     "score": 10.2,
+     "max": 32,
+     "note": "1/6 = 17%"
+    },
+    {
+     "name": "真实可用条数",
+     "score": 1.0,
+     "max": 10,
+     "note": "可用 1 条"
+    },
+    {
+     "name": "样本置信",
+     "score": 0.4,
+     "max": 4,
+     "note": "样本 6 条"
+    },
+    {
+     "name": "独立新增",
+     "score": 3.0,
+     "max": 10,
+     "note": "独立 8 条"
+    },
+    {
+     "name": "独立率",
+     "score": 6.0,
+     "max": 6,
+     "note": "独立率 100%"
+    },
+    {
+     "name": "新鲜度",
+     "score": 8.7,
+     "max": 10,
+     "note": "4 小时前更新"
+    },
+    {
+     "name": "稳定性",
+     "score": 12.0,
+     "max": 14,
+     "note": "连败 0 · 近 6 轮波动 20pp"
+    },
+    {
+     "name": "TCP 可连率",
+     "score": 8.0,
+     "max": 8,
+     "note": "可连 100%"
+    },
+    {
+     "name": "合规/类型",
+     "score": 6.0,
+     "max": 6,
+     "note": "有许可证 MIT · 聚合"
+    }
+   ],
+   "priority_penalty": 0,
+   "priority_eff": 7,
+   "dup_rate": 0.0,
+   "effective": 1
+  },
+  {
+   "id": "pawdroid",
+   "name": "Pawdroid",
+   "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
+   "type": "original",
+   "format": "v2ray-base64",
+   "license": null,
+   "priority": 10,
+   "checked_at": "12-25 02:18",
+   "http": 200,
+   "http_ms": 30,
+   "source_age_h": 0.2,
+   "parsed": 9,
+   "declared": 9,
+   "kept": 8,
+   "unique": 5,
+   "dup": 4,
+   "probe_total": 7,
+   "probe_ok": 7,
    "alive_pct": 100,
    "rtest": 7,
    "rok": 0,
@@ -1157,7 +1157,7 @@
    "last_error": null,
    "quality": 100,
    "observation_cap": null,
-   "score": 45.5,
+   "score": 40.9,
    "grade": "D",
    "grade_raw": "D",
    "state": "ok",
@@ -1183,115 +1183,21 @@
     },
     {
      "name": "独立新增",
-     "score": 3.0,
+     "score": 2.4,
      "max": 10,
-     "note": "独立 8 条"
+     "note": "独立 5 条"
     },
     {
      "name": "独立率",
      "score": 6.0,
      "max": 6,
-     "note": "独立率 100%"
+     "note": "独立率 56%"
     },
     {
      "name": "新鲜度",
      "score": 10.0,
      "max": 10,
-     "note": "1 小时前更新"
-    },
-    {
-     "name": "稳定性",
-     "score": 12.0,
-     "max": 14,
-     "note": "连败 0 · 近 6 轮波动 20pp"
-    },
-    {
-     "name": "TCP 可连率",
-     "score": 8.0,
-     "max": 8,
-     "note": "可连 100%"
-    },
-    {
-     "name": "合规/类型",
-     "score": 6.0,
-     "max": 6,
-     "note": "有许可证 MIT · 聚合"
-    }
-   ],
-   "priority_penalty": 0,
-   "priority_eff": 7,
-   "dup_rate": 0.0,
-   "effective": 0
-  },
-  {
-   "id": "pawdroid",
-   "name": "Pawdroid",
-   "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
-   "type": "original",
-   "format": "v2ray-base64",
-   "license": null,
-   "priority": 10,
-   "checked_at": "12-24 23:00",
-   "http": 200,
-   "http_ms": 72,
-   "source_age_h": 0.9,
-   "parsed": 7,
-   "declared": 7,
-   "kept": 7,
-   "unique": 4,
-   "dup": 3,
-   "probe_total": 5,
-   "probe_ok": 5,
-   "alive_pct": 100,
-   "rtest": 9,
-   "rok": 2,
-   "real_pct": 22.2,
-   "fails_total": 0,
-   "fails_streak": 0,
-   "last_error": null,
-   "quality": 100,
-   "observation_cap": null,
-   "score": 55.2,
-   "grade": "C",
-   "grade_raw": "C",
-   "state": "ok",
-   "state_label": "正常",
-   "dims": [
-    {
-     "name": "真实可用率",
-     "score": 12.8,
-     "max": 32,
-     "note": "2/9 = 22%"
-    },
-    {
-     "name": "真实可用条数",
-     "score": 1.6,
-     "max": 10,
-     "note": "可用 2 条"
-    },
-    {
-     "name": "样本置信",
-     "score": 0.6,
-     "max": 4,
-     "note": "样本 9 条"
-    },
-    {
-     "name": "独立新增",
-     "score": 2.2,
-     "max": 10,
-     "note": "独立 4 条"
-    },
-    {
-     "name": "独立率",
-     "score": 6.0,
-     "max": 6,
-     "note": "独立率 57%"
-    },
-    {
-     "name": "新鲜度",
-     "score": 10.0,
-     "max": 10,
-     "note": "1 小时前更新"
+     "note": "0 小时前更新"
     },
     {
      "name": "稳定性",
@@ -1314,8 +1220,8 @@
    ],
    "priority_penalty": 0,
    "priority_eff": 10,
-   "dup_rate": 42.9,
-   "effective": 1
+   "dup_rate": 44.4,
+   "effective": 0
   },
   {
    "id": "free18",
@@ -1325,10 +1231,10 @@
    "format": "v2ray-base64",
    "license": null,
    "priority": 6,
-   "checked_at": "12-24 23:00",
+   "checked_at": "12-25 02:18",
    "http": 200,
-   "http_ms": 73,
-   "source_age_h": 93.7,
+   "http_ms": 38,
+   "source_age_h": 97.0,
    "parsed": 4,
    "declared": 4,
    "kept": 4,
@@ -1337,7 +1243,7 @@
    "probe_total": 4,
    "probe_ok": 4,
    "alive_pct": 100,
-   "rtest": 3,
+   "rtest": 4,
    "rok": 0,
    "real_pct": 0.0,
    "fails_total": 0,
@@ -1345,7 +1251,7 @@
    "last_error": null,
    "quality": 100,
    "observation_cap": null,
-   "score": 32.4,
+   "score": 32.5,
    "grade": "D",
    "grade_raw": "D",
    "state": "ok",
@@ -1355,7 +1261,7 @@
      "name": "真实可用率",
      "score": 0.0,
      "max": 32,
-     "note": "0/3 = 0%"
+     "note": "0/4 = 0%"
     },
     {
      "name": "真实可用条数",
@@ -1365,9 +1271,9 @@
     },
     {
      "name": "样本置信",
-     "score": 0.2,
+     "score": 0.3,
      "max": 4,
-     "note": "样本 3 条"
+     "note": "样本 4 条"
     },
     {
      "name": "独立新增",
@@ -1385,7 +1291,7 @@
      "name": "新鲜度",
      "score": 2.0,
      "max": 10,
-     "note": "94 小时前更新"
+     "note": "97 小时前更新"
     },
     {
      "name": "稳定性",
@@ -1419,27 +1325,27 @@
    "format": "clash",
    "license": "GPL-3.0",
    "priority": 10,
-   "checked_at": "12-24 23:00",
+   "checked_at": "12-25 02:18",
    "http": 200,
-   "http_ms": 470,
-   "source_age_h": 0.0,
+   "http_ms": 473,
+   "source_age_h": 3.3,
    "parsed": 288,
    "declared": 313,
    "kept": 285,
-   "unique": 76,
-   "dup": 212,
+   "unique": 72,
+   "dup": 216,
    "probe_total": 24,
    "probe_ok": 23,
    "alive_pct": 96,
-   "rtest": 74,
-   "rok": 10,
-   "real_pct": 13.5,
+   "rtest": 73,
+   "rok": 8,
+   "real_pct": 11.0,
    "fails_total": 0,
    "fails_streak": 0,
    "last_error": null,
    "quality": 96,
    "observation_cap": null,
-   "score": 61.3,
+   "score": 58.2,
    "grade": "C",
    "grade_raw": "C",
    "state": "ok",
@@ -1447,39 +1353,39 @@
    "dims": [
     {
      "name": "真实可用率",
-     "score": 8.6,
+     "score": 7.3,
      "max": 32,
-     "note": "10/74 = 14%"
+     "note": "8/73 = 11%"
     },
     {
      "name": "真实可用条数",
-     "score": 3.6,
+     "score": 3.3,
      "max": 10,
-     "note": "可用 10 条"
+     "note": "可用 8 条"
     },
     {
      "name": "样本置信",
      "score": 4.0,
      "max": 4,
-     "note": "样本 74 条"
+     "note": "样本 73 条"
     },
     {
      "name": "独立新增",
      "score": 5.9,
      "max": 10,
-     "note": "独立 76 条"
+     "note": "独立 72 条"
     },
     {
      "name": "独立率",
-     "score": 3.2,
+     "score": 3.0,
      "max": 6,
-     "note": "独立率 26%"
+     "note": "独立率 25%"
     },
     {
      "name": "新鲜度",
-     "score": 10.0,
+     "score": 8.7,
      "max": 10,
-     "note": "0 小时前更新"
+     "note": "3 小时前更新"
     },
     {
      "name": "稳定性",
@@ -1502,8 +1408,8 @@
    ],
    "priority_penalty": 0,
    "priority_eff": 10,
-   "dup_rate": 73.6,
-   "effective": 10
+   "dup_rate": 75.0,
+   "effective": 8
   },
   {
    "id": "awesome-vpn",
@@ -1513,73 +1419,73 @@
    "format": "singbox-json",
    "license": "GPL-3.0",
    "priority": 7,
-   "checked_at": "12-24 23:00",
+   "checked_at": "12-25 02:18",
    "http": 200,
-   "http_ms": 74,
-   "source_age_h": 10.7,
+   "http_ms": 32,
+   "source_age_h": 14.0,
    "parsed": 48,
    "declared": 51,
-   "kept": 30,
-   "unique": 16,
-   "dup": 32,
+   "kept": 34,
+   "unique": 19,
+   "dup": 29,
    "probe_total": 24,
    "probe_ok": 23,
    "alive_pct": 96,
-   "rtest": 26,
-   "rok": 2,
-   "real_pct": 7.7,
+   "rtest": 23,
+   "rok": 3,
+   "real_pct": 13.0,
    "fails_total": 0,
    "fails_streak": 0,
    "last_error": null,
    "quality": 96,
    "observation_cap": null,
-   "score": 49.4,
-   "grade": "D",
-   "grade_raw": "D",
+   "score": 53.5,
+   "grade": "C",
+   "grade_raw": "C",
    "state": "ok",
    "state_label": "正常",
    "dims": [
     {
      "name": "真实可用率",
-     "score": 5.5,
+     "score": 8.3,
      "max": 32,
-     "note": "2/26 = 8%"
+     "note": "3/23 = 13%"
     },
     {
      "name": "真实可用条数",
-     "score": 1.6,
+     "score": 2.1,
      "max": 10,
-     "note": "可用 2 条"
+     "note": "可用 3 条"
     },
     {
      "name": "样本置信",
-     "score": 1.7,
+     "score": 1.5,
      "max": 4,
-     "note": "样本 26 条"
+     "note": "样本 23 条"
     },
     {
      "name": "独立新增",
-     "score": 3.9,
+     "score": 4.1,
      "max": 10,
-     "note": "独立 16 条"
+     "note": "独立 19 条"
     },
     {
      "name": "独立率",
-     "score": 4.0,
+     "score": 4.8,
      "max": 6,
-     "note": "独立率 33%"
+     "note": "独立率 40%"
     },
     {
      "name": "新鲜度",
      "score": 6.7,
      "max": 10,
-     "note": "11 小时前更新"
+     "note": "14 小时前更新"
     },
     {
      "name": "稳定性",
      "score": 12.0,
      "max": 14,
-     "note": "连败 0 · 近 6 轮波动 18pp"
+     "note": "连败 0 · 近 6 轮波动 17pp"
     },
     {
      "name": "TCP 可连率",
@@ -1596,8 +1502,102 @@
    ],
    "priority_penalty": 0,
    "priority_eff": 7,
-   "dup_rate": 66.7,
-   "effective": 1
+   "dup_rate": 60.4,
+   "effective": 2
+  },
+  {
+   "id": "anaer",
+   "name": "anaer",
+   "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
+   "type": "aggregator",
+   "format": "clash",
+   "license": null,
+   "priority": 7,
+   "checked_at": "12-25 02:18",
+   "http": 200,
+   "http_ms": 28,
+   "source_age_h": 1.2,
+   "parsed": 2423,
+   "declared": 2464,
+   "kept": 2398,
+   "unique": 2282,
+   "dup": 141,
+   "probe_total": 24,
+   "probe_ok": 22,
+   "alive_pct": 92,
+   "rtest": 81,
+   "rok": 1,
+   "real_pct": 1.2,
+   "fails_total": 0,
+   "fails_streak": 0,
+   "last_error": null,
+   "quality": 92,
+   "observation_cap": null,
+   "score": 57.3,
+   "grade": "C",
+   "grade_raw": "C",
+   "state": "ok",
+   "state_label": "正常",
+   "dims": [
+    {
+     "name": "真实可用率",
+     "score": 1.3,
+     "max": 32,
+     "note": "1/81 = 1%"
+    },
+    {
+     "name": "真实可用条数",
+     "score": 1.0,
+     "max": 10,
+     "note": "可用 1 条"
+    },
+    {
+     "name": "样本置信",
+     "score": 4.0,
+     "max": 4,
+     "note": "样本 81 条"
+    },
+    {
+     "name": "独立新增",
+     "score": 10.0,
+     "max": 10,
+     "note": "独立 2282 条"
+    },
+    {
+     "name": "独立率",
+     "score": 6.0,
+     "max": 6,
+     "note": "独立率 94%"
+    },
+    {
+     "name": "新鲜度",
+     "score": 10.0,
+     "max": 10,
+     "note": "1 小时前更新"
+    },
+    {
+     "name": "稳定性",
+     "score": 14.0,
+     "max": 14,
+     "note": "连败 0 · 近 6 轮波动 6pp"
+    },
+    {
+     "name": "TCP 可连率",
+     "score": 8.0,
+     "max": 8,
+     "note": "可连 92%"
+    },
+    {
+     "name": "合规/类型",
+     "score": 3.0,
+     "max": 6,
+     "note": "仓库未声明许可证 · 聚合"
+    }
+   ],
+   "priority_penalty": 0,
+   "priority_eff": 7,
+   "dup_rate": 5.8,
+   "effective": 27
   },
   {
    "id": "openray-singbox",
@@ -1607,27 +1607,215 @@
    "format": "singbox-json",
    "license": null,
    "priority": 6,
-   "checked_at": "12-24 23:00",
+   "checked_at": "12-25 02:18",
    "http": 200,
-   "http_ms": 80,
-   "source_age_h": 164.2,
+   "http_ms": 32,
+   "source_age_h": 167.5,
    "parsed": 4021,
    "declared": 4613,
-   "kept": 2398,
-   "unique": 2398,
-   "dup": 1623,
+   "kept": 2440,
+   "unique": 2440,
+   "dup": 1581,
    "probe_total": 24,
    "probe_ok": 21,
    "alive_pct": 88,
+   "rtest": 81,
+   "rok": 5,
+   "real_pct": 6.2,
+   "fails_total": 0,
+   "fails_streak": 0,
+   "last_error": null,
+   "quality": 88,
+   "observation_cap": null,
+   "score": 53.3,
+   "grade": "C",
+   "grade_raw": "C",
+   "state": "ok",
+   "state_label": "正常",
+   "dims": [
+    {
+     "name": "真实可用率",
+     "score": 4.6,
+     "max": 32,
+     "note": "5/81 = 6%"
+    },
+    {
+     "name": "真实可用条数",
+     "score": 2.7,
+     "max": 10,
+     "note": "可用 5 条"
+    },
+    {
+     "name": "样本置信",
+     "score": 4.0,
+     "max": 4,
+     "note": "样本 81 条"
+    },
+    {
+     "name": "独立新增",
+     "score": 10.0,
+     "max": 10,
+     "note": "独立 2440 条"
+    },
+    {
+     "name": "独立率",
+     "score": 6.0,
+     "max": 6,
+     "note": "独立率 61%"
+    },
+    {
+     "name": "新鲜度",
+     "score": 2.0,
+     "max": 10,
+     "note": "168 小时前更新"
+    },
+    {
+     "name": "稳定性",
+     "score": 13.0,
+     "max": 14,
+     "note": "连败 0 · 近 6 轮波动 13pp"
+    },
+    {
+     "name": "TCP 可连率",
+     "score": 8.0,
+     "max": 8,
+     "note": "可连 88%"
+    },
+    {
+     "name": "合规/类型",
+     "score": 3.0,
+     "max": 6,
+     "note": "仓库未声明许可证 · 聚合"
+    }
+   ],
+   "priority_penalty": 0,
+   "priority_eff": 6,
+   "dup_rate": 39.3,
+   "effective": 151
+  },
+  {
+   "id": "barabama",
+   "name": "Barabama",
+   "url": "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/clashmeta.yaml",
+   "type": "aggregator",
+   "format": "clash",
+   "license": "MIT",
+   "priority": 6,
+   "checked_at": "12-25 02:18",
+   "http": 200,
+   "http_ms": 29,
+   "source_age_h": 55.3,
+   "parsed": 2897,
+   "declared": 2931,
+   "kept": 2147,
+   "unique": 979,
+   "dup": 1918,
+   "probe_total": 24,
+   "probe_ok": 20,
+   "alive_pct": 83,
+   "rtest": 78,
+   "rok": 9,
+   "real_pct": 11.5,
+   "fails_total": 0,
+   "fails_streak": 0,
+   "last_error": null,
+   "quality": 83,
+   "observation_cap": null,
+   "score": 59.5,
+   "grade": "C",
+   "grade_raw": "C",
+   "state": "ok",
+   "state_label": "正常",
+   "dims": [
+    {
+     "name": "真实可用率",
+     "score": 7.6,
+     "max": 32,
+     "note": "9/78 = 12%"
+    },
+    {
+     "name": "真实可用条数",
+     "score": 3.4,
+     "max": 10,
+     "note": "可用 9 条"
+    },
+    {
+     "name": "样本置信",
+     "score": 4.0,
+     "max": 4,
+     "note": "样本 78 条"
+    },
+    {
+     "name": "独立新增",
+     "score": 9.4,
+     "max": 10,
+     "note": "独立 979 条"
+    },
+    {
+     "name": "独立率",
+     "score": 4.1,
+     "max": 6,
+     "note": "独立率 34%"
+    },
+    {
+     "name": "新鲜度",
+     "score": 4.0,
+     "max": 10,
+     "note": "55 小时前更新"
+    },
+    {
+     "name": "稳定性",
+     "score": 13.0,
+     "max": 14,
+     "note": "连败 0 · 近 6 轮波动 10pp"
+    },
+    {
+     "name": "TCP 可连率",
+     "score": 8.0,
+     "max": 8,
+     "note": "可连 83%"
+    },
+    {
+     "name": "合规/类型",
+     "score": 6.0,
+     "max": 6,
+     "note": "有许可证 MIT · 聚合"
+    }
+   ],
+   "priority_penalty": 0,
+   "priority_eff": 6,
+   "dup_rate": 66.2,
+   "effective": 113
+  },
+  {
+   "id": "ermao-v2ray",
+   "name": "尔毛子·V2Ray",
+   "url": "https://blog.ermao.net/sub/v2ray/ermao.net",
+   "type": "aggregator",
+   "format": "v2ray-plain",
+   "license": "GPL-3.0",
+   "priority": 9,
+   "checked_at": "12-25 02:18",
+   "http": 200,
+   "http_ms": 423,
+   "source_age_h": 3.3,
+   "parsed": 389,
+   "declared": 426,
+   "kept": 192,
+   "unique": 124,
+   "dup": 265,
+   "probe_total": 24,
+   "probe_ok": 20,
+   "alive_pct": 83,
    "rtest": 73,
    "rok": 9,
    "real_pct": 12.3,
    "fails_total": 0,
    "fails_streak": 0,
    "last_error": null,
-   "quality": 88,
+   "quality": 83,
    "observation_cap": null,
-   "score": 57.4,
+   "score": 61.5,
    "grade": "C",
    "grade_raw": "C",
    "state": "ok",
@@ -1653,309 +1841,27 @@
     },
     {
      "name": "独立新增",
-     "score": 10.0,
+     "score": 6.6,
      "max": 10,
-     "note": "独立 2398 条"
+     "note": "独立 124 条"
     },
     {
      "name": "独立率",
-     "score": 6.0,
+     "score": 3.8,
      "max": 6,
-     "note": "独立率 60%"
+     "note": "独立率 32%"
     },
     {
      "name": "新鲜度",
-     "score": 2.0,
+     "score": 8.7,
      "max": 10,
-     "note": "164 小时前更新"
+     "note": "3 小时前更新"
     },
     {
      "name": "稳定性",
      "score": 13.0,
      "max": 14,
-     "note": "连败 0 · 近 6 轮波动 13pp"
-    },
-    {
-     "name": "TCP 可连率",
-     "score": 8.0,
-     "max": 8,
-     "note": "可连 88%"
-    },
-    {
-     "name": "合规/类型",
-     "score": 3.0,
-     "max": 6,
-     "note": "仓库未声明许可证 · 聚合"
-    }
-   ],
-   "priority_penalty": 0,
-   "priority_eff": 6,
-   "dup_rate": 40.4,
-   "effective": 295
-  },
-  {
-   "id": "anaer",
-   "name": "anaer",
-   "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
-   "type": "aggregator",
-   "format": "clash",
-   "license": null,
-   "priority": 7,
-   "checked_at": "12-24 23:00",
-   "http": 200,
-   "http_ms": 81,
-   "source_age_h": 21.9,
-   "parsed": 2416,
-   "declared": 2454,
-   "kept": 2396,
-   "unique": 2289,
-   "dup": 127,
-   "probe_total": 24,
-   "probe_ok": 21,
-   "alive_pct": 88,
-   "rtest": 80,
-   "rok": 2,
-   "real_pct": 2.5,
-   "fails_total": 0,
-   "fails_streak": 0,
-   "last_error": null,
-   "quality": 88,
-   "observation_cap": null,
-   "score": 55.5,
-   "grade": "C",
-   "grade_raw": "C",
-   "state": "ok",
-   "state_label": "正常",
-   "dims": [
-    {
-     "name": "真实可用率",
-     "score": 2.2,
-     "max": 32,
-     "note": "2/80 = 2%"
-    },
-    {
-     "name": "真实可用条数",
-     "score": 1.6,
-     "max": 10,
-     "note": "可用 2 条"
-    },
-    {
-     "name": "样本置信",
-     "score": 4.0,
-     "max": 4,
-     "note": "样本 80 条"
-    },
-    {
-     "name": "独立新增",
-     "score": 10.0,
-     "max": 10,
-     "note": "独立 2289 条"
-    },
-    {
-     "name": "独立率",
-     "score": 6.0,
-     "max": 6,
-     "note": "独立率 95%"
-    },
-    {
-     "name": "新鲜度",
-     "score": 6.7,
-     "max": 10,
-     "note": "22 小时前更新"
-    },
-    {
-     "name": "稳定性",
-     "score": 14.0,
-     "max": 14,
-     "note": "连败 0 · 近 6 轮波动 6pp"
-    },
-    {
-     "name": "TCP 可连率",
-     "score": 8.0,
-     "max": 8,
-     "note": "可连 88%"
-    },
-    {
-     "name": "合规/类型",
-     "score": 3.0,
-     "max": 6,
-     "note": "仓库未声明许可证 · 聚合"
-    }
-   ],
-   "priority_penalty": 0,
-   "priority_eff": 7,
-   "dup_rate": 5.3,
-   "effective": 57
-  },
-  {
-   "id": "ruk1ng001-singbox",
-   "name": "Ruk1ng001",
-   "url": "https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/singBox.json",
-   "type": "aggregator",
-   "format": "singbox-json",
-   "license": null,
-   "priority": 6,
-   "checked_at": "12-24 23:00",
-   "http": 200,
-   "http_ms": 73,
-   "source_age_h": 10.9,
-   "parsed": 27,
-   "declared": 170,
-   "kept": 5,
-   "unique": 5,
-   "dup": 22,
-   "probe_total": 22,
-   "probe_ok": 19,
-   "alive_pct": 86,
-   "rtest": 6,
-   "rok": 1,
-   "real_pct": 16.7,
-   "fails_total": 0,
-   "fails_streak": 0,
-   "last_error": null,
-   "quality": 86,
-   "observation_cap": null,
-   "score": 44.9,
-   "grade": "D",
-   "grade_raw": "D",
-   "state": "ok",
-   "state_label": "正常",
-   "dims": [
-    {
-     "name": "真实可用率",
-     "score": 10.2,
-     "max": 32,
-     "note": "1/6 = 17%"
-    },
-    {
-     "name": "真实可用条数",
-     "score": 1.0,
-     "max": 10,
-     "note": "可用 1 条"
-    },
-    {
-     "name": "样本置信",
-     "score": 0.4,
-     "max": 4,
-     "note": "样本 6 条"
-    },
-    {
-     "name": "独立新增",
-     "score": 2.4,
-     "max": 10,
-     "note": "独立 5 条"
-    },
-    {
-     "name": "独立率",
-     "score": 2.2,
-     "max": 6,
-     "note": "独立率 19%"
-    },
-    {
-     "name": "新鲜度",
-     "score": 6.7,
-     "max": 10,
-     "note": "11 小时前更新"
-    },
-    {
-     "name": "稳定性",
-     "score": 11.0,
-     "max": 14,
-     "note": "连败 0 · 近 6 轮波动 33pp"
-    },
-    {
-     "name": "TCP 可连率",
-     "score": 8.0,
-     "max": 8,
-     "note": "可连 86%"
-    },
-    {
-     "name": "合规/类型",
-     "score": 3.0,
-     "max": 6,
-     "note": "仓库未声明许可证 · 聚合"
-    }
-   ],
-   "priority_penalty": 0,
-   "priority_eff": 6,
-   "dup_rate": 81.5,
-   "effective": 1
-  },
-  {
-   "id": "barabama",
-   "name": "Barabama",
-   "url": "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/clashmeta.yaml",
-   "type": "aggregator",
-   "format": "clash",
-   "license": "MIT",
-   "priority": 6,
-   "checked_at": "12-24 23:00",
-   "http": 200,
-   "http_ms": 80,
-   "source_age_h": 52.0,
-   "parsed": 2897,
-   "declared": 2931,
-   "kept": 2164,
-   "unique": 980,
-   "dup": 1917,
-   "probe_total": 24,
-   "probe_ok": 20,
-   "alive_pct": 83,
-   "rtest": 66,
-   "rok": 14,
-   "real_pct": 21.2,
-   "fails_total": 0,
-   "fails_streak": 0,
-   "last_error": null,
-   "quality": 83,
-   "observation_cap": null,
-   "score": 64.9,
-   "grade": "C",
-   "grade_raw": "C",
-   "state": "ok",
-   "state_label": "正常",
-   "dims": [
-    {
-     "name": "真实可用率",
-     "score": 12.3,
-     "max": 32,
-     "note": "14/66 = 21%"
-    },
-    {
-     "name": "真实可用条数",
-     "score": 4.1,
-     "max": 10,
-     "note": "可用 14 条"
-    },
-    {
-     "name": "样本置信",
-     "score": 4.0,
-     "max": 4,
-     "note": "样本 66 条"
-    },
-    {
-     "name": "独立新增",
-     "score": 9.4,
-     "max": 10,
-     "note": "独立 980 条"
-    },
-    {
-     "name": "独立率",
-     "score": 4.1,
-     "max": 6,
-     "note": "独立率 34%"
-    },
-    {
-     "name": "新鲜度",
-     "score": 4.0,
-     "max": 10,
-     "note": "52 小时前更新"
-    },
-    {
-     "name": "稳定性",
-     "score": 13.0,
-     "max": 14,
-     "note": "连败 0 · 近 6 轮波动 10pp"
+     "note": "连败 0 · 近 6 轮波动 11pp"
     },
     {
      "name": "TCP 可连率",
@@ -1967,13 +1873,107 @@
      "name": "合规/类型",
      "score": 6.0,
      "max": 6,
-     "note": "有许可证 MIT · 聚合"
+     "note": "有许可证 GPL-3.0 · 聚合"
+    }
+   ],
+   "priority_penalty": 0,
+   "priority_eff": 9,
+   "dup_rate": 68.1,
+   "effective": 15
+  },
+  {
+   "id": "ruk1ng001-singbox",
+   "name": "Ruk1ng001",
+   "url": "https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/singBox.json",
+   "type": "aggregator",
+   "format": "singbox-json",
+   "license": null,
+   "priority": 6,
+   "checked_at": "12-25 02:18",
+   "http": 200,
+   "http_ms": 27,
+   "source_age_h": 14.2,
+   "parsed": 27,
+   "declared": 170,
+   "kept": 6,
+   "unique": 6,
+   "dup": 21,
+   "probe_total": 22,
+   "probe_ok": 17,
+   "alive_pct": 77,
+   "rtest": 4,
+   "rok": 2,
+   "real_pct": 50.0,
+   "fails_total": 0,
+   "fails_streak": 0,
+   "last_error": null,
+   "quality": 77,
+   "observation_cap": null,
+   "score": 60.4,
+   "grade": "C",
+   "grade_raw": "C",
+   "state": "ok",
+   "state_label": "正常",
+   "dims": [
+    {
+     "name": "真实可用率",
+     "score": 24.4,
+     "max": 32,
+     "note": "2/4 = 50%"
+    },
+    {
+     "name": "真实可用条数",
+     "score": 1.6,
+     "max": 10,
+     "note": "可用 2 条"
+    },
+    {
+     "name": "样本置信",
+     "score": 0.3,
+     "max": 4,
+     "note": "样本 4 条"
+    },
+    {
+     "name": "独立新增",
+     "score": 2.7,
+     "max": 10,
+     "note": "独立 6 条"
+    },
+    {
+     "name": "独立率",
+     "score": 2.7,
+     "max": 6,
+     "note": "独立率 22%"
+    },
+    {
+     "name": "新鲜度",
+     "score": 6.7,
+     "max": 10,
+     "note": "14 小时前更新"
+    },
+    {
+     "name": "稳定性",
+     "score": 11.0,
+     "max": 14,
+     "note": "连败 0 · 近 6 轮波动 33pp"
+    },
+    {
+     "name": "TCP 可连率",
+     "score": 8.0,
+     "max": 8,
+     "note": "可连 77%"
+    },
+    {
+     "name": "合规/类型",
+     "score": 3.0,
+     "max": 6,
+     "note": "仓库未声明许可证 · 聚合"
     }
    ],
    "priority_penalty": 0,
    "priority_eff": 6,
-   "dup_rate": 66.2,
-   "effective": 208
+   "dup_rate": 77.8,
+   "effective": 3
   },
   {
    "id": "aliilapro",
@@ -1983,61 +1983,61 @@
    "format": "v2ray-plain",
    "license": "GPL-3.0",
    "priority": 8,
-   "checked_at": "12-24 23:00",
+   "checked_at": "12-25 02:18",
    "http": 200,
-   "http_ms": 76,
-   "source_age_h": 0.5,
-   "parsed": 6695,
-   "declared": 6905,
-   "kept": 6519,
-   "unique": 3620,
-   "dup": 3075,
+   "http_ms": 36,
+   "source_age_h": 0.2,
+   "parsed": 6711,
+   "declared": 6921,
+   "kept": 6528,
+   "unique": 3710,
+   "dup": 3001,
    "probe_total": 24,
    "probe_ok": 16,
    "alive_pct": 67,
-   "rtest": 72,
-   "rok": 5,
-   "real_pct": 6.9,
+   "rtest": 74,
+   "rok": 7,
+   "real_pct": 9.5,
    "fails_total": 0,
    "fails_streak": 0,
    "last_error": null,
    "quality": 67,
    "observation_cap": null,
-   "score": 64.4,
-   "grade": "C",
-   "grade_raw": "C",
+   "score": 66.3,
+   "grade": "B",
+   "grade_raw": "B",
    "state": "ok",
    "state_label": "正常",
    "dims": [
     {
      "name": "真实可用率",
-     "score": 5.0,
+     "score": 6.5,
      "max": 32,
-     "note": "5/72 = 7%"
+     "note": "7/74 = 9%"
     },
     {
      "name": "真实可用条数",
-     "score": 2.7,
+     "score": 3.1,
      "max": 10,
-     "note": "可用 5 条"
+     "note": "可用 7 条"
     },
     {
      "name": "样本置信",
      "score": 4.0,
      "max": 4,
-     "note": "样本 72 条"
+     "note": "样本 74 条"
     },
     {
      "name": "独立新增",
      "score": 10.0,
      "max": 10,
-     "note": "独立 3620 条"
+     "note": "独立 3710 条"
     },
     {
      "name": "独立率",
      "score": 6.0,
      "max": 6,
-     "note": "独立率 54%"
+     "note": "独立率 55%"
     },
     {
      "name": "新鲜度",
@@ -2066,8 +2066,8 @@
    ],
    "priority_penalty": 0,
    "priority_eff": 8,
-   "dup_rate": 45.9,
-   "effective": 250
+   "dup_rate": 44.7,
+   "effective": 352
   },
   {
    "id": "matinghanbari",
@@ -2077,19 +2077,19 @@
    "format": "v2ray-base64",
    "license": "MIT",
    "priority": 4,
-   "checked_at": "12-24 23:00",
+   "checked_at": "12-25 02:18",
    "http": 200,
-   "http_ms": 75,
-   "source_age_h": 1.8,
+   "http_ms": 42,
+   "source_age_h": 5.1,
    "parsed": 3911,
    "declared": 4001,
-   "kept": 1376,
-   "unique": 1340,
-   "dup": 2571,
+   "kept": 1547,
+   "unique": 1469,
+   "dup": 2442,
    "probe_total": 24,
    "probe_ok": 13,
    "alive_pct": 54,
-   "rtest": 83,
+   "rtest": 67,
    "rok": 0,
    "real_pct": 0.0,
    "fails_total": 0,
@@ -2097,7 +2097,7 @@
    "last_error": null,
    "quality": 54,
    "observation_cap": null,
-   "score": 54.1,
+   "score": 53.4,
    "grade": "C",
    "grade_raw": "C",
    "state": "ok",
@@ -2107,7 +2107,7 @@
      "name": "真实可用率",
      "score": 0.0,
      "max": 32,
-     "note": "0/83 = 0%"
+     "note": "0/67 = 0%"
     },
     {
      "name": "真实可用条数",
@@ -2119,25 +2119,25 @@
      "name": "样本置信",
      "score": 4.0,
      "max": 4,
-     "note": "样本 83 条"
+     "note": "样本 67 条"
     },
     {
      "name": "独立新增",
-     "score": 9.8,
+     "score": 10.0,
      "max": 10,
-     "note": "独立 1340 条"
+     "note": "独立 1469 条"
     },
     {
      "name": "独立率",
-     "score": 4.1,
+     "score": 4.5,
      "max": 6,
-     "note": "独立率 34%"
+     "note": "独立率 38%"
     },
     {
      "name": "新鲜度",
-     "score": 10.0,
+     "score": 8.7,
      "max": 10,
-     "note": "2 小时前更新"
+     "note": "5 小时前更新"
     },
     {
      "name": "稳定性",
@@ -2160,7 +2160,7 @@
    ],
    "priority_penalty": 0,
    "priority_eff": 4,
-   "dup_rate": 65.7,
+   "dup_rate": 62.4,
    "effective": 0
   }
  ]
