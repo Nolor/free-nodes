@@ -1,121 +1,121 @@
 {
- "updated": "12-25 05:23",
- "ts": 1798147425,
+ "updated": "12-25 11:00",
+ "ts": 1798167615,
  "sources": [
   {
    "url": "https://blog.ermao.net/sub/reachable/clash/ermao.net",
    "code": 200,
-   "ms": 307
+   "ms": 458
   },
   {
    "url": "https://radarhub.top/clash.yaml",
    "code": 200,
-   "ms": 94
+   "ms": 96
   },
   {
    "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
    "code": 200,
-   "ms": 13
+   "ms": 73
   },
   {
    "url": "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/clashmeta.yaml",
    "code": 200,
-   "ms": 398
+   "ms": 63
   },
   {
    "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml",
    "code": 200,
-   "ms": 13
+   "ms": 101
   },
   {
    "url": "https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/verified.yaml",
    "code": 200,
-   "ms": 8
+   "ms": 119
   },
   {
    "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
    "code": 200,
-   "ms": 15
+   "ms": 51
   },
   {
    "url": "https://blog.ermao.net/sub/v2ray/ermao.net",
    "code": 200,
-   "ms": 301
+   "ms": 419
   },
   {
    "url": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
    "code": 200,
-   "ms": 8
+   "ms": 67
   },
   {
    "url": "https://raw.githubusercontent.com/free18/v2ray/main/v.txt",
    "code": 200,
-   "ms": 9
+   "ms": 85
   },
   {
    "url": "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/all_sub.txt",
    "code": 200,
-   "ms": 30
+   "ms": 42
   },
   {
    "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt",
    "code": 200,
-   "ms": 198
+   "ms": 120
   },
   {
    "url": "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt",
    "code": 200,
-   "ms": 9
+   "ms": 40
   },
   {
    "url": "https://raw.githubusercontent.com/Danialsamadi/v2go/main/AllConfigsSub.txt",
    "code": 200,
-   "ms": 16
+   "ms": 122
   },
   {
    "url": "https://raw.githubusercontent.com/cxddgtb/dljdsjq/main/output/easy_proxy_nodes.txt",
    "code": 200,
-   "ms": 468
+   "ms": 53
   },
   {
    "url": "https://raw.githubusercontent.com/NiREvil/vless/main/sub/cf-for-pattng.txt",
    "code": 200,
-   "ms": 478
+   "ms": 59
   },
   {
    "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt",
    "code": 200,
-   "ms": 245
+   "ms": 37
   },
   {
    "url": "https://raw.githubusercontent.com/Andrejewild/hiddify-singbox-configs-ru/main/sub.txt",
    "code": 200,
-   "ms": 220
+   "ms": 38
   },
   {
    "url": "https://radarhub.top/sing-box.json",
    "code": 200,
-   "ms": 82
+   "ms": 98
   },
   {
    "url": "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/sing-box.json",
    "code": 200,
-   "ms": 9
+   "ms": 51
   },
   {
    "url": "https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/singBox.json",
    "code": 200,
-   "ms": 272
+   "ms": 106
   },
   {
    "url": "https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/sing-box.yml",
    "code": 200,
-   "ms": 18
+   "ms": 156
   },
   {
    "url": "https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/converted/all_valid_proxies_singbox_config.json",
    "code": 200,
-   "ms": 584
+   "ms": 69
   }
  ]
 }
